@@ -1,0 +1,71 @@
+title: Root Scene
+new-page: true
+go-to: main if started = 1; start_menu if started = 0
+
+@start_menu
+new-page: true
+on-arrival: danube = 0; chapter = 0
+
+= Red Hungary
+
+- @begin: Start game
+- @credits: Picture credits
+
+# Picture credits
+
+@begin
+new-page: true
+on-arrival: {!
+Q.right_strength = 30;
+Q.center_strength = 45;
+Q.left_strength = 25;
+Q.right_dissent = 12;
+Q.center_dissent = 12;
+Q.left_dissent = 12;
+Q.crisis_cooldown = 0;
+Q.right_crises = 0;
+Q.center_crises = 0;
+Q.left_crises = 0;
+Q.started = 1;
+Q.step = 1;
+Q.workers = 5;
+Q.peasants = 2;
+Q.legitimacy = 5;
+Q.entente = 4;
+Q.army = 1;
+Q.kmp = 1;
+Q.unity = 7;
+Q.order = 4;
+Q.sd_influence = 0;
+Q.path = 0;
+Q.kun_contact = 0;
+Q.trade_union_gov = 0;
+Q.danube=0;Q.land = 0;
+Q.kun_policy = 1;
+Q.path_sd = 0;
+Q.stance = 0;
+Q.exile_prep = 0;
+Q.smuts = 0;
+Q.north = 0;
+Q.terror_hard = 0;
+Q.szeged_deal = 0;
+Q.ending = 0;
+Q.talks_text = 0;
+Q.actions_left = 2;
+Q.advisor_timer = 0;
+Q.peidl_advisor = 0;
+Q.landler_advisor = 0;
+Q.garami_advisor = 1;
+Q.kunfi_advisor = 1;
+Q.bohm_advisor = 1;
+Q.weltner_advisor = 1;
+window.Caucus.reset(Q);
+!}
+
+= The party executive
+
+The party executive meets to consider Károlyi's offer. Garami wants to know which ministries we will receive. Kunfi, just back from a meeting of factory delegates, doubts that Károlyi is in a position to offer anything.
+
+Much depends on how the trade unions vote. So far, most of their delegates have said very little.
+
+- @tick: Open the meeting.

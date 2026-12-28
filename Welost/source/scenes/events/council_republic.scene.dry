@@ -1,0 +1,206 @@
+# Scene: first_decrees
+# Scene ID: v_decrees
+title: The Decrees
+face-image: https://upload.wikimedia.org/wikipedia/commons/0/0a/Bela-kun-republica-sovi%C3%A9tica--outlawsdiary00tormuoft.jpg
+subtitle: The Soviet Republic begins to govern
+new-page: true
+
+= The Decrees
+
+The Hungarian Soviet Republic has been proclaimed. Béla Kun is Commissar for Foreign Affairs, and in practice the most powerful man in it. Social Democrats hold most of the ministries and control the unions. The Council nationalizes the banks and large firms, takes over the church schools and bans the sale of alcohol. [? if land = 1 : The new smallholders keep their land. ?][? if land = 2 : The cooperatives keep their elected boards. ?][? if land = 0 : The Council has yet to decide what to do with the estates. ?]
+
+Tibor Szamuely's detachment, the "Lenin Boys", travels through the provinces with revolutionary tribunals.
+
+[? if path = 2 : The conditions in our merger agreement are still on paper, but it is getting harder to enforce them. ?][? if path = 3 : We merged without conditions, so our objections carry little weight at the table. ?]
+
+- @nationalize: Support the nationalizations and workers' control of the factories.
+- @landcall: Demand that the land be given to the peasants, and that the economic program be moderated.
+- @limit: Demand limits on the powers of the revolutionary tribunals.
+- @supervision: Ask the shop stewards to hear disputes over the decrees.
+
+@supervision
+view-if: land != 0 and left_strength < 30 and right_strength < 25
+on-arrival: sd_influence += 1; order -= 1
+
+The shop stewards begin hearing appeals from the mills. Several of the men sent to take charge have never worked there, and disputes over the decrees continue.
+
+- @work: Continue
+
+@nationalize
+choose-if: left_strength >= 30
+unavailable-subtitle: The Left lacks the support to carry this motion.
+on-arrival: left_strength += 5; workers += 1; order -= 1; peasants -= 1; kmp += 1; right_dissent += 8; left_dissent -= 5; left_strength += 2
+
+Workers' committees take over the management of the factories. Output falls, and the peasants refuse to send food to the cities for paper money. The Right calls for a halt to further takeovers.
+
+- @work: Continue
+
+@landcall
+view-if: land = 0
+on-arrival: center_strength += 5; peasants += 2; sd_influence += 1; kmp -= 1; left_dissent += 6; right_dissent -= 3
+
+The peasant delegates back us. In the Council the Communists ask how we propose to build socialism on small private farms.
+
+- @work: Continue
+
+@limit
+choose-if: right_strength >= 25
+unavailable-subtitle: The Right lacks the support to carry this motion.
+on-arrival: right_strength += 5; legitimacy += 1; sd_influence += 2; order -= 1; left_dissent += 8; right_dissent -= 5; right_strength += 2
+
+Kun refuses to limit the powers of the tribunals. The unions take up the cases of the men already under arrest.
+
+- @work: Continue
+
+# Scene: red_army
+# Scene ID: v_front
+title: The Fronts
+face-image: https://upload.wikimedia.org/wikipedia/commons/7/71/Fegyverbe!.png
+subtitle: The Red Army
+new-page: true
+
+= The Red Army
+
+The Romanian and Czechoslovak armies are pressing on Hungary. War Commissar Vilmos Böhm has recruited union guards and former army officers into the Red Army. At the end of May, the northern campaign begins. Hungarian troops push the Czechoslovak army back, and in June the Slovak Soviet Republic is proclaimed.
+
+On June 13, a note arrives from French Prime Minister Clemenceau. If the Hungarian army withdraws from Slovakia, the Romanians will also withdraw from the Tisza.
+
+- @north: Continue the northern campaign.
+- @hold: Stay on the defensive, and keep negotiating with the Entente.
+- @clemenceau: Accept Clemenceau's condition, and withdraw from Slovakia.
+
+@north
+choose-if: left_strength >= 25
+unavailable-subtitle: The Left lacks the support to carry this motion.
+on-arrival: left_strength += 5; army += 1; workers += 1; entente -= 2; peasants -= 1; north = 1; right_dissent += 4; left_dissent -= 3
+
+We continue the offensive. The Red Army's victories are celebrated in the Budapest factories. The Entente says that this is Bolshevik expansionism.
+
+- @work: Continue
+
+@hold
+on-arrival: center_strength += 5; entente += 1; north = 0
+
+We hold our positions while the talks continue. The long wait has done little for morale.
+
+- @work: Continue
+
+@clemenceau
+choose-if: right_strength >= 25
+unavailable-subtitle: The Right lacks the support to carry this motion.
+on-arrival: right_strength += 5; entente += 1; army -= 2; workers -= 1; north = 0; left_dissent += 10; right_dissent -= 3
+
+We order the army to withdraw from Slovakia. The soldiers are angry, and morale falls sharply. It is not clear whether the Romanians will withdraw from the Tisza as promised. The left wing of the party calls it a betrayal.
+
+- @work: Continue
+
+# Scene: ludovika
+# Scene ID: v_summer
+title: Summer
+face-image: https://upload.wikimedia.org/wikipedia/commons/4/49/Miklos_Horthy_in_Budapest_in_1919.png
+subtitle: Counter-revolution
+new-page: true
+
+= Summer
+
+On June 23, the Soviet Republic adopts a constitution. The next day, cadets of the Ludovika Academy rise in Budapest, and the uprising is put down. Most of the villages are hostile to the Council. Shortages, paper money and the black market make everyday life difficult.
+
+At the next meeting our delegates demand a vote on the arrests.
+
+- @harsh: Crack down hard on the counter-revolution.
+- @mod: Declare an amnesty, and limit the powers of the tribunals.
+- @prepare_tu: Prepare a trade union government to take over if the Council falls.
+
+@harsh
+choose-if: left_strength >= 35
+unavailable-subtitle: The Left lacks the support to carry this motion.
+on-arrival: left_strength += 5; order += 1; legitimacy -= 1; sd_influence -= 1; workers -= 1; terror_hard = 1; right_dissent += 8; center_dissent += 4
+
+The streets are quiet for a few days. Our ministers share the blame for the arrests, and both the Right and the Center protest.
+
+- @work: Continue
+
+@mod
+on-arrival: right_strength += 5; legitimacy += 1; sd_influence += 1; order -= 1; terror_hard = 0; left_dissent += 8; right_dissent -= 4
+
+The unions secure an amnesty for many of the prisoners. Some of the men who put down the rising are furious to see the cadets go free.
+
+- @work: Continue
+
+@prepare_tu
+choose-if: center_strength >= 25
+unavailable-subtitle: The Center lacks the support to carry this motion.
+on-arrival: center_strength += 5; trade_union_gov = 1; kmp -= 1; center_dissent -= 5; center_strength += 2; left_dissent += 2
+
+Union leaders prepare a list of men who can take over the administration if the Council collapses.
+
+- @work: Continue
+
+# Scene: tisza_crossing
+# Scene ID: v_july
+title: The Collapse
+face-image: https://www.marxists.org/subject/art/posters/hungary/red-soldiers-advance-2.jpg
+subtitle: The Tisza front breaks
+new-page: true
+
+= The Tisza Is Crossed
+
+Our offensive across the Tisza began on July 20. Within days our troops were back on the west bank. The Romanians have now crossed in pursuit. Soldiers are leaving the front. The Governing Council meets in Budapest.
+
+- @resist: Keep fighting, and defend the city.
+- @resign: Let the Council government resign, and hand power to a trade union government.
+- @flee: Move the party to Vienna and underground in an organized way.
+
+@resist
+on-arrival: left_strength += 5; stance = 1; army += 1; order -= 1; left_dissent -= 3; right_dissent += 4
+
+We issue a last call for resistance and send the remaining units to the Tisza.
+
+- @work: Continue
+
+@resign
+choose-if: center_strength >= 25
+unavailable-subtitle: The Center lacks the support to carry this motion.
+on-arrival: center_strength += 5; stance = 2; legitimacy += 1; order += 1; right_dissent -= 4; left_dissent += 6
+
+Kun and the other commissars prepare to leave for Vienna. The unions are ready to take over the administration as a trade union government.
+
+- @work: Continue
+
+@flee
+on-arrival: stance = 4; exile_prep = 1; workers -= 1; center_dissent -= 3
+
+We prepare funds, papers and routes to Vienna in secret.
+
+- @work: Continue
+
+# Scene: vienna_train
+# Scene ID: autumn
+title: After the armistice
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/f/f0/Budapest_1919._m%C3%A1jus_1._fortepan_75866.jpg
+on-arrival: {!
+Q.front=1; Q.train=0; Q.guard=0; Q.wounded=0; Q.raid=0; Q.relief=0; Q.sortie=0; Q.chapter=2; Q.session=1; Q.remaining=10;
+Q.bread=5+Math.floor(Q.order/2)+(Q.peasants>=5?1:0);
+Q.vienna=Q.terror_hard?0:1; Q.slovak=Q.north?2:0; Q.track=0;
+Q.link=0; Q.partner=0; Q.congress=0; Q.treaty=0; Q.russian=0;
+Q.sd_influence=Math.max(1,Q.sd_influence);
+Q.workers=Math.max(1,Q.workers);
+window.Line.start(Q);
+!}
+
+= The Vienna train
+
+The first Austrian delegation to reach Budapest since the fighting includes three railwaymen. They have brought soap to exchange for flour and want to arrange regular deliveries.
+
+[? if path = 2 : Our agreement with Kun provides for a national assembly. The Austrians ask when we intend to hold the elections. ?][? if path = 3 : Kun has arranged to receive our visitors on behalf of the whole party. It was our union that invited them. ?]
+
+Before the train leaves, a message comes in from Szolnok. Two companies of the National Army have crossed the river south of the town. Böhm wants the engine back.
+
+- @danube_start: Hear the dispatch from Szolnok.
+
+# Scene: campaign
+# Scene ID: danube_start
+title: The Council
+on-arrival: {! if (!Q.danube) window.Line.start(Q); !}
+go-to: danube_route

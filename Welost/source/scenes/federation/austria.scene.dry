@@ -1,0 +1,104 @@
+# Scene: rent_strike
+# Scene ID: step16
+# Heading: The Vienna rent strike
+# Story: The rent strike in Vienna has spread to the outer districts. Some of the Austrian volunteers who fought with us in Romania are back home, and the tenants have elected them to the strike committee. The committee invites us to send delegates.
+# Story_2: In Vienna the tenants have stopped paying rent. The city has opened kitchens for the strikers, but the Austrian government has cut off its credit.
+#
+# Choice_1: Send a union delegation to Vienna.
+# Choice_1_2: Help Vienna raise a loan.
+# Result_1: The tenants took over the rent offices. At the invitation of the strikers, delegates from Linz and Graz joined Vienna in forming an Austrian council.
+# Blocked_1: We cannot send our last union delegate to Vienna.
+# Blocked_1_2: Neither the Vienna relief committees nor Prague can guarantee the loan.
+#
+# Choice_2: Send food to the tenants’ kitchens.
+# Result_2: With the tram crews out in support of the tenants, the strike has spread to Linz and Graz. The three cities have elected a council.
+#
+# Choice_3: Buy the spare locomotives and freight cars from Vienna.
+# Result_3: The first train from Vienna brought enough cars to move a battalion.
+#
+# Choice_4: Occupy the railway stations in Vienna.
+# Result_4: Our officers run the trains. The tenants refuse to let them into the district meetings.
+# Blocked_4: We have no contacts at the stations.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/d/d5/9.%2C_Liechtensteinstra%C3%9Fe_117_-_Hofansicht%2C_1904.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+- @a3: [Choice_4]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+
+@a3
+view-if: {! return !window.Line.card(Q).choices[3].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[3].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,3); !}
+go-to: danube_route
+
+# Decision rules
+bill('April 1922',D,'at','may-day-hungary',story.step16.Heading,
+volunteers?story.step16.Story:story.step16.Story_2,
+opt(volunteers?story.step16.Choice_1:story.step16.Choice_1_2,{at:3,grain:g-(volunteers?0:1),votes:v-(volunteers?1:0)},story.step16.Result_1,volunteers?(v<=1?story.step16.Blocked_1:''):!at&&cz!==3?story.step16.Blocked_1_2:bread()),
+opt(story.step16.Choice_2,{at:3,grain:g-3},story.step16.Result_2,bread(3)),
+opt(story.step16.Choice_3,{at:0,r:r+1,grain:g+1},story.step16.Result_3),
+opt(story.step16.Choice_4,{at:2,r:r-2,grain:g-1,votes:v-1},story.step16.Result_4,!at&&!volunteers?story.step16.Blocked_4:troops(2)||bread()||(v<2?'The unions will bring us down.':'')))
+
+# Scene: vienna_ballot
+# Scene ID: austrian_terms
+title: The Vienna ballot
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/b/bc/19061219_wien_rathaus.jpg
+
+= The Vienna ballot
+
+Vienna insists on a secret ballot in the factories before Austria signs the charter. A few of our delegates have told us in private that they might lose their seats.
+
+[? if at = 2 : Our commandant in Vienna has already picked the men he means to send. ?] [? if cuts > 0 : Vienna also insists that we seat the suspended delegates. ?]
+
+- @admit: Hold the elections and admit Austria.
+- @force: Accept the commandant’s list and sign with his delegates.
+- @decline: Leave Austria out of the federation.
+
+@admit
+choose-if: {! return !window.Line.obstacle(Q,'at'); !}
+unavailable-subtitle: Our last factory delegate refuses to risk his seat.
+on-arrival: {! window.Line.delegate(Q,'at','admit'); !}
+go-to: danube_route
+
+@force
+view-if: at = 2
+choose-if: votes > 1
+unavailable-subtitle: Our last union delegate refuses to sign a military decree.
+on-arrival: {! window.Line.delegate(Q,'at','forced'); !}
+go-to: danube_route
+
+@decline
+on-arrival: {! window.Line.delegate(Q,'at','decline'); !}
+go-to: danube_route

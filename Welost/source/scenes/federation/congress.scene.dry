@@ -1,0 +1,380 @@
+# Scene: danube_congress
+# Scene ID: step19
+# Heading: The Danube congress
+# Story: The delegates have brought their instructions to Budapest. We can put one treaty to a vote at this sitting.
+# Story_2: The delegates who have come to Budapest can settle customs duties. None has the authority to sign a federal charter.
+#
+# Choice_1: Sign with {city} on the basis of equal votes.
+# Choice_1_3: Give every republic an equal vote.
+# Result_1: Each republic has one vote on changes to the charter.
+# Blocked_1: None of the councils is ready to sign.
+#
+# Choice_2: Sign with {city} under a government in Budapest.
+# Choice_2_3: Keep the federal government in Budapest.
+# Result_2: The new charter puts Budapest in command of the joint army.
+# Blocked_2: Neither Slovakia nor Transylvania has agreed to a government in Budapest.
+#
+# Choice_3: Limit the talks to customs duties.
+# Result_3: The delegates settled the tariffs and left the charter for the next congress.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/d/db/Hung.rev.leaders.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+# Decision rules
+bill('October 1922',D,free[0]||'B','proles-unite',story.step19.Heading,
+free.length?(story.step19.Story+' ')+signatories:story.step19.Story_2,
+opt(first?story.step19.Choice_1.replace('{city}',capital(q,first)):story.step19.Choice_1_3,{...founders(first),constitution:1,votes:v-1},story.step19.Result_1+(first?' '+delegations[first].deal:''),!first?story.step19.Blocked_1:''),
+opt(central?story.step19.Choice_2.replace('{city}',capital(q,central)):story.step19.Choice_2_3,{...founders(central),constitution:2,r:r+1},story.step19.Result_2+(central?' '+delegations[central].deal:''),!central?story.step19.Blocked_2:''),
+opt(story.step19.Choice_3,{constitution:3,grain:g+2,votes:v+1},story.step19.Result_3))
+
+# Scene: federal_capital
+# Scene ID: step20
+# Heading: A capital for the federation
+#
+# Heading_2: The cost of printing
+# Story: We have just rented rooms for the secretariat in Budapest. A motion before the congress would have us take turns as host and move the staff each time. Our district branches would sooner spend the money on printing presses.
+# Story_2: The district councils send their notices to Budapest for printing. A branch in Szeged has just received the posters for last week’s meeting.
+#
+# Choice_1: Move the offices with the congress.
+# Result_1: The secretariat has rented rooms in {city} for the next congress.
+#
+# Choice_2: Keep the secretariat in Budapest.
+# Choice_2_2: Keep the printing office in Budapest.
+# Result_2: The secretariat will stay in Budapest.
+# Result_2_2: The districts will have to wait their turn at the Budapest press.
+#
+# Choice_3: Buy presses for the districts.
+# Result_3: The district councils have begun printing their own bulletins.
+#
+# Choice_4: Keep the offices here and cut one seat from each visiting delegation.
+# Result_4: Our delegates filled the vacant seats on the supply committee. The vote is under protest.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/f/ff/Hungarian_Government_1919.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+- @a3: [Choice_4]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+
+@a3
+view-if: {! return !window.Line.card(Q).choices[3].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[3].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,3); !}
+go-to: danube_route
+
+# Decision rules
+bill('December 1922',C,group[0]||'B','work',union?story.step20.Heading:story.step20.Heading_2,
+union?story.step20.Story:story.step20.Story_2,
+opt(story.step20.Choice_1,{seat:1,votes:v+1,grain:g-1},story.step20.Result_1.replace('{city}',city),bread(),!union),
+opt(union?story.step20.Choice_2:story.step20.Choice_2_2,{seat:2,grain:g+2},union?story.step20.Result_2:story.step20.Result_2_2),
+opt(story.step20.Choice_3,{seat:3,press:1,votes:v+2,grain:g-1},story.step20.Result_3,bread()),
+ opt(story.step20.Choice_4,{seat:2,cuts:1,grain:g+2,votes:v+1},story.step20.Result_4,'',!union))
+
+# Scene: right_to_leave
+# Scene ID: step21
+# Heading: The right to leave
+#
+# Heading_2: A second invitation
+# Story: The federal army has taken seed grain from Romanian villages to feed the garrison at {city}. Spring sowing is due to begin in a fortnight. On Sunday the Romanian council will vote on leaving the federation.
+# Story_ro: The villages sold their wheat to the army at the price fixed in Bucharest. Now the commissars are back for a second delivery, this time without payment. The farmers have won enough votes in the council to put withdrawal on the agenda.
+# Story_sk: The Slovak frontier guard went a week on half rations after our army took over its stores. In Košice even the men who signed the charter are demanding a vote on leaving the federation.
+# Story_cz: The army has taken the flour set aside for the canteens at the Brno works. The night shift walked out. Its delegates have gone to Prague to call for a vote on withdrawal.
+# Story_tr: The schools in the mountain villages served their last hot meal on Friday. The army has requisitioned the rest of the flour. At the teachers’ request the council in {city} will vote on leaving the federation.
+# Story_at: Vienna has had to cut the bread ration to meet the army’s latest demand for grain. In the factory elections the candidates who stood for leaving the federation did well enough to force a vote.
+# Story_5: {places} has asked to discuss the charter again when we meet to renew the customs agreement.
+# Story_6: {places} have asked to discuss the charter again when we meet to renew the customs agreement.
+# Story_9: The customs agreement expires this month. So far we have had no reply to our invitation to discuss the charter.
+#
+# Choice_1: Give each republic a veto over new levies. Let the vote go ahead.
+# Result_1: With the new clause in the charter, the motion to leave fell short of a majority.
+# Blocked_1: The executive refuses to put the motion to a vote.
+#
+# Choice_2: Repay the council in grain from our own stores.
+# Result_2: The delegates withdrew their motion when the grain arrived.
+#
+# Choice_3: Sign the charter with {city}.
+# Choice_3_2: Put the charter to a vote.
+# Blocked_3: No council is ready to sign.
+#
+# Choice_4: Let them leave and keep the border open.
+# Choice_4_2: Renew the trade agreement.
+# Result_4: {city} has withdrawn its delegates. The customs agreement stands.
+# Result_4_2: Trade will continue on the old terms.
+#
+# Choice_5: Block the vote and suspend one delegate from each member republic.
+# Result_5: The suspended delegates have appealed to the other councils.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/b/b7/Bela.Kun.Revolution.1919.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+- @a3: [Choice_4]
+- @a4: [Choice_5]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+@a3
+view-if: {! return !window.Line.card(Q).choices[3].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[3].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,3); !}
+go-to: danube_route
+
+
+@a4
+view-if: {! return !window.Line.card(Q).choices[4].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[4].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,4); !}
+go-to: danube_route
+
+# Decision rules
+bill('March 1923',D,rebel||free[0]||'B','brother-help-1',union?story.step21.Heading:story.step21.Heading_2,
+dispute?story.step21.Story.replace('{city}',capital(q,'tr')):union?story.step21['Story_'+rebel].replace('{city}',city):free.length?(free.length===1?story.step21.Story_5:story.step21.Story_6).replace('{places}',list(free)):story.step21.Story_9,
+opt(story.step21.Choice_1,{votes:v-1,seat:1,constitution:1},story.step21.Result_1,f===2&&q.seat===2?story.step21.Blocked_1:'',!union),
+opt(story.step21.Choice_2,{grain:g-2},story.step21.Result_2,bread(2),!union),
+opt(first?story.step21.Choice_3.replace('{city}',capital(q,first)):story.step21.Choice_3_2,{...founders(first),constitution:1,seat:1,votes:v-2},first?delegations[first].deal:'',!first?(story.step21.Blocked_3+' ')+signatories:'',union||!free.length),
+opt(union?story.step21.Choice_4:story.step21.Choice_4_2,union?{[rebel]:3,[rebel+'Treaty']:'left',grain:g+1,constitution:group.length===1?3:f}:{grain:g+2,votes:v+1},union?story.step21.Result_4.replace('{city}',city):story.step21.Result_4_2),
+ opt(story.step21.Choice_5,{cuts:(q.cuts||0)+1,grain:g+1,votes:v+1},story.step21.Result_5,'',!union))
+
+# Scene: disputed_mandates
+# Scene ID: disputed_mandates
+title: Disputed mandates
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/2/2e/Armed_workers_in_front_of_Andr%C3%A1ssy_94.jpg
+
+= Disputed mandates
+
+Several delegates owe their seats to our garrison commanders. The local unions say they never had a chance to vote on joining the federation.
+
+MandateText
+
+- @ballot: Seat all the delegates and put the charter to a vote in each district.
+- @insist: Send reinforcements to keep our delegates in office.
+- @release: Withdraw our troops and let the councils leave.
+
+@ballot
+choose-if: {! return Q.grain >= window.Line.imposed(Q).length && Q.votes > 1; !}
+unavailable-subtitle: Elections need food for the districts and support from the unions.
+on-arrival: {! window.Line.mandates(Q,'ballot'); !}
+go-to: danube_route
+
+@insist
+on-arrival: {! window.Line.mandates(Q,'insist'); !}
+go-to: danube_route
+
+@release
+on-arrival: {! window.Line.mandates(Q,'release'); !}
+go-to: danube_route
+
+# Scene: federal_chair
+# Scene ID: step26
+# Heading: The federal chair
+# Story: The delegates we turned away have spent the week canvassing against our chairman.
+# Story_2: Very few of our union branches have sent delegates to the congress.
+# Story_3: Our chairman had expected to stand unopposed.
+# Story_4: {city} has put up a candidate of its own.
+# Story_5: {places} will support the challenger.
+# Story_6: Hungary has {home} vote. Each of the other republics has {away}.
+# Story_7: Hungary has {home} votes. Each of the other republics has {away}.
+#
+# Choice_1: Stand by our chairman.
+#
+# Choice_2: Offer to {offer}.
+# Choice_2_2: Readmit the suspended delegates.
+# Blocked_2: We have no grain to spare for an agreement.
+#
+# Choice_3: Withdraw in favor of the candidate from {city}.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/2/23/19200719-lenin_bukharin_zinoviev_discussion_second_congress_of_comintern_moscow.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.elect(Q,0); !}
+go-to: step25
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.elect(Q,1); !}
+go-to: step25
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.elect(Q,2); !}
+go-to: step25
+
+# Scene: federal_budget
+# Scene ID: step25
+# Heading: The first federal budget
+#
+# Heading_2: The {city} budget
+#
+# Heading_4: The December congress
+# Story: The chairman has included the expense in his budget. Several delegates object to giving him the power to collect taxes.
+# Story_2: We have agreed on what to pay the army. The finance committee proposes a federal treasury to collect the money and pay the troops.
+# Story_3: The foreign bureau has spent the year trying to bring our neighbors into a federation. Its staff have asked us for another year’s pay. The officers on the executive propose a defense treaty instead.
+#
+# Choice_1: Approve the chairman’s budget.
+# Choice_1_2: Give the federation its own treasury.
+# Result_1: The federal budget passed.
+#
+# Choice_2: Have the republics pay their shares directly.
+# Choice_2_2: Leave the payments to the member councils.
+# Result_2: Each council will pay its share directly to the army.
+#
+# Choice_3: Sign a defense treaty with the other republics.
+# Result_3: The armies will hold joint exercises in the spring.
+# Blocked_3: No independent republic is available to sign a treaty.
+#
+# Choice_4: Close the foreign bureau.
+# Result_4: The district branches have taken over the bureau’s correspondence.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/f/f4/Pepperspeaks.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+- @a3: [Choice_4]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+@a3
+view-if: {! return !window.Line.card(Q).choices[3].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[3].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,3); !}
+go-to: danube_route
+
+# Decision rules
+bill('December 1923',D,group[0]||'B','proles-unite',q.fedChair?story.step25.Heading_2.replace('{city}',capital(q,q.fedChair)):union?story.step25.Heading:story.step25.Heading_4,
+q.fedChair?''+platforms[q.fedChair].budget+(' '+story.step25.Story):union?story.step25.Story_2:story.step25.Story_3,
+opt(q.fedChair?story.step25.Choice_1:story.step25.Choice_1_2,{compact:1,grain:g-1},story.step25.Result_1,bread(),!union),
+opt(q.fedChair?story.step25.Choice_2:story.step25.Choice_2_2,{compact:2},story.step25.Result_2,'',!union),
+opt(story.step25.Choice_3,{compact:3},story.step25.Result_3,!free.length?story.step25.Blocked_3:'',union),
+opt(story.step25.Choice_4,{compact:4,votes:v+1},story.step25.Result_4,'',union))

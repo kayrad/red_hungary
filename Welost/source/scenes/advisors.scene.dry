@@ -1,0 +1,472 @@
+# Scene: roster
+title: Change advisors
+card-image: https://upload.wikimedia.org/wikipedia/commons/3/31/K%C3%A1rolyi_korm%C3%A1nya.jpg
+is-pinned-card: true
+new-page: true
+on-arrival: {!
+Q.vacant = 4;
+Q.replacing = '';
+Q.garami_advisor = Q.garami_advisor || 0; Q.vacant -= Q.garami_advisor;
+Q.bohm_advisor = Q.bohm_advisor || 0; Q.vacant -= Q.bohm_advisor;
+Q.kunfi_advisor = Q.kunfi_advisor || 0; Q.vacant -= Q.kunfi_advisor;
+Q.weltner_advisor = Q.weltner_advisor || 0; Q.vacant -= Q.weltner_advisor;
+Q.peidl_advisor = Q.peidl_advisor || 0; Q.vacant -= Q.peidl_advisor;
+Q.landler_advisor = Q.landler_advisor || 0; Q.vacant -= Q.landler_advisor;
+Q.candidates = Q.vacant + 2 - 2 * (Q.right_out + Q.center_out + Q.left_out);
+!}
+
+= Party advisors
+
+[? if candidates > 0 : Who should we replace? ?][? if candidates = 0 : Everyone available is already an advisor. ?]
+
+- @vacancy
+- @remove_garami
+- @remove_bohm
+- @remove_kunfi
+- @remove_weltner
+- @remove_peidl
+- @remove_landler
+- @desk: Keep the advisors.
+
+@vacancy
+title: Fill an open seat.
+view-if: vacant > 0 and candidates > 0
+go-to: roster.pick
+
+@remove_garami
+title: Ernő Garami (right)
+subtitle: The Entente and Parliament
+view-if: garami_advisor = 1 and candidates > 0
+on-arrival: {! Q.replacing = 'garami'; !}
+go-to: roster.pick
+
+@remove_bohm
+title: Vilmos Böhm (center)
+subtitle: The army and the defense of Budapest
+view-if: bohm_advisor = 1 and candidates > 0
+on-arrival: {! Q.replacing = 'bohm'; !}
+go-to: roster.pick
+
+@remove_kunfi
+title: Zsigmond Kunfi (left)
+subtitle: Workers’ schools and factory delegates
+view-if: kunfi_advisor = 1 and candidates > 0
+on-arrival: {! Q.replacing = 'kunfi'; !}
+go-to: roster.pick
+
+@remove_weltner
+title: Jakab Weltner (center)
+subtitle: The party paper and union shops
+view-if: weltner_advisor = 1 and candidates > 0
+on-arrival: {! Q.replacing = 'weltner'; !}
+go-to: roster.pick
+
+@remove_peidl
+title: Gyula Peidl (right)
+subtitle: Aid for the unemployed and the printers’ union
+view-if: peidl_advisor = 1 and candidates > 0
+on-arrival: {! Q.replacing = 'peidl'; !}
+go-to: roster.pick
+
+@remove_landler
+title: Jenő Landler (left)
+subtitle: Railways and strikes
+view-if: landler_advisor = 1 and candidates > 0
+on-arrival: {! Q.replacing = 'landler'; !}
+go-to: roster.pick
+
+@pick
+new-page: true
+
+= Choose an advisor
+
+[? if replacing != "" : Replacing an advisor will upset his faction. ?]
+
+[? if advisor_timer = 2 : 2 months until our advisors can act again. ?][? if advisor_timer = 1 : 1 month until our advisors can act again. ?]
+
+- @hire_garami
+- @hire_bohm
+- @hire_kunfi
+- @hire_weltner
+- @hire_peidl
+- @hire_landler
+- @roster: Go back.
+- @desk: Keep the advisors.
+
+@hire_garami
+title: Ernő Garami (right)
+subtitle: The Entente and Parliament
+view-if: garami_advisor = 0 and right_out = 0
+on-arrival: {!
+window.Caucus.releaseAdvisor(Q);
+Q.garami_advisor = 1; Q.garami_dismissed = 0;
+Q.replacing = '';
+!}
+go-to: desk
+
+@hire_bohm
+title: Vilmos Böhm (center)
+subtitle: The army and the defense of Budapest
+view-if: bohm_advisor = 0 and center_out = 0
+on-arrival: {!
+window.Caucus.releaseAdvisor(Q);
+Q.bohm_advisor = 1; Q.bohm_dismissed = 0;
+Q.replacing = '';
+!}
+go-to: desk
+
+@hire_kunfi
+title: Zsigmond Kunfi (left)
+subtitle: Workers’ schools and factory delegates
+view-if: kunfi_advisor = 0 and left_out = 0
+on-arrival: {!
+window.Caucus.releaseAdvisor(Q);
+Q.kunfi_advisor = 1; Q.kunfi_dismissed = 0;
+Q.replacing = '';
+!}
+go-to: desk
+
+@hire_weltner
+title: Jakab Weltner (center)
+subtitle: The party paper and union shops
+view-if: weltner_advisor = 0 and center_out = 0
+on-arrival: {!
+window.Caucus.releaseAdvisor(Q);
+Q.weltner_advisor = 1; Q.weltner_dismissed = 0;
+Q.replacing = '';
+!}
+go-to: desk
+
+@hire_peidl
+title: Gyula Peidl (right)
+subtitle: Aid for the unemployed and the printers’ union
+view-if: peidl_advisor = 0 and right_out = 0
+on-arrival: {!
+window.Caucus.releaseAdvisor(Q);
+Q.peidl_advisor = 1; Q.peidl_dismissed = 0;
+Q.replacing = '';
+!}
+go-to: desk
+
+@hire_landler
+title: Jenő Landler (left)
+subtitle: Railways and strikes
+view-if: landler_advisor = 0 and left_out = 0
+on-arrival: {!
+window.Caucus.releaseAdvisor(Q);
+Q.landler_advisor = 1; Q.landler_dismissed = 0;
+Q.replacing = '';
+!}
+go-to: desk
+
+# Scene: bohm
+title: Vilmos Böhm
+card-image: https://upload.wikimedia.org/wikipedia/commons/c/c6/William-bohm-comisario-hungr%C3%ADa--outlawsdiary00tormuoft.png
+is-pinned-card: true
+tags: advisor
+new-page: true
+view-if: bohm_advisor = 1
+
+= Vilmos Böhm
+
+[? if advisor_timer = 2 : 2 months until our advisors can act again. ?][? if advisor_timer = 1 : 1 month until our advisors can act again. ?]
+
+Vilmos Böhm is an organizer among the metalworkers and a member of the party executive. He is one of the few Social Democrats with an interest in military affairs.
+
+- @officer_corps
+- @defense_plan
+- @demob
+- @desk: Return to the desk
+
+@officer_corps
+title: Put the officers under one command
+subtitle: Böhm wants the volunteers to report to army headquarters.
+choose-if: advisor_timer <= 0
+unavailable-subtitle: Böhm wants the volunteers to report to army headquarters.
+on-arrival: actions_left -= 1; advisor_timer = 2; army += 2; center_strength += 2; left_dissent += 6; center_dissent -= 6
+
+The volunteers report to headquarters. Several delegates on the Left recognize their old commanding officers.
+
+- @after_card: Continue
+
+@defense_plan
+title: Plan the defense of Budapest
+subtitle: Böhm fears an attack from the east.
+choose-if: advisor_timer <= 0
+unavailable-subtitle: Böhm fears an attack from the east.
+on-arrival: actions_left -= 1; advisor_timer = 2; army += 1; order += 1; center_dissent -= 6; center_strength += 1
+
+Böhm has drawn up a plan for the defense of Budapest. We still need men to carry it out.
+
+- @after_card: Continue
+
+@demob
+title: Find jobs for returning soldiers
+subtitle: The metalworkers know which shops are hiring.
+choose-if: advisor_timer <= 0
+unavailable-subtitle: The metalworkers know which shops are hiring.
+on-arrival: actions_left -= 1; advisor_timer = 2; order += 2; workers += 1; center_strength += 2; center_dissent -= 4
+
+The men queue outside the union hall with their discharge papers. By Saturday the railway workshops have taken on two hundred fitters.
+
+- @after_card: Continue
+
+# Scene: garami
+title: Ernő Garami
+card-image: https://upload.wikimedia.org/wikipedia/commons/e/e0/Garami_Ern%C5%91_(Vajda_M._P%C3%A1l%2C_1913).jpg
+is-pinned-card: true
+tags: advisor
+new-page: true
+view-if: garami_advisor = 1
+
+= Ernő Garami
+
+[? if advisor_timer = 2 : 2 months until our advisors can act again. ?][? if advisor_timer = 1 : 1 month until our advisors can act again. ?]
+
+Ernő Garami is the leader of the right wing of the party. He is a minister in the Károlyi government, and favors cooperation with the Entente and with the liberal parties.
+
+- @entente_contacts
+- @legal_framework
+- @organize
+- @desk: Return to the desk
+
+@entente_contacts
+title: Meet with the Entente
+subtitle: Garami has friends among the Allied officials.
+choose-if: advisor_timer <= 0
+unavailable-subtitle: Garami has friends among the Allied officials.
+on-arrival: actions_left -= 1; advisor_timer = 2; entente += 2; workers -= 1; right_strength += 3; right_dissent -= 10; left_dissent += 4
+
+Garami spends the afternoon with the Allied mission. At the next meeting the union delegates ask what he promised in our name.
+
+- @after_card: Continue
+
+@legal_framework
+title: Draft a reform bill
+subtitle: Garami wants Parliament to pass our reforms.
+choose-if: advisor_timer <= 0
+unavailable-subtitle: Garami wants Parliament to pass our reforms.
+on-arrival: actions_left -= 1; advisor_timer = 2; legitimacy += 2; right_strength += 2; right_dissent -= 8; left_dissent += 8
+
+Garami has a bill ready for Parliament. The Left wants to know how long we’ll have to wait for a vote.
+
+- @after_card: Continue
+
+@organize
+title: Visit the local branches
+subtitle: Build support for the right in the party.
+choose-if: advisor_timer <= 0
+unavailable-subtitle: Build support for the right in the party.
+on-arrival: actions_left -= 1; advisor_timer = 2; right_strength += 10; right_dissent -= 5
+
+Garami spends the week visiting the district secretaries. Several agree to send reformist delegates to the next meeting.
+
+- @after_card: Continue
+
+# Scene: kunfi
+title: Zsigmond Kunfi
+card-image: https://upload.wikimedia.org/wikipedia/commons/8/83/Kunfi_Zsigmond_(Vajda_M._P%C3%A1l%2C_1913).jpg
+is-pinned-card: true
+tags: advisor
+new-page: true
+view-if: kunfi_advisor = 1
+
+= Zsigmond Kunfi
+
+[? if advisor_timer = 2 : 2 months until our advisors can act again. ?][? if advisor_timer = 1 : 1 month until our advisors can act again. ?]
+
+Zsigmond Kunfi is a former schoolteacher. Many factory delegates ask him to take their proposals to the party leadership.
+
+- @factory_tour
+- @worker_schools
+- @organize
+- @desk: Return to the desk
+
+@factory_tour
+title: Speak at the factories
+subtitle: Kunfi is popular among the workers.
+choose-if: advisor_timer <= 0
+unavailable-subtitle: Kunfi is popular among the workers.
+on-arrival: actions_left -= 1; advisor_timer = 2; workers += 2; left_strength += 3; left_dissent -= 10; right_dissent += 6
+
+Kunfi speaks at factories across Budapest. Garami’s supporters say he promises too much.
+
+- @after_card: Continue
+
+@worker_schools
+title: Open evening classes
+subtitle: Kunfi believes in education for workers.
+choose-if: advisor_timer <= 0
+unavailable-subtitle: Kunfi believes in education for workers.
+on-arrival: actions_left -= 1; advisor_timer = 2; legitimacy += 1; workers += 1; left_strength += 2; left_dissent -= 8
+
+Workers can now study reading, bookkeeping and economics at our party halls after work.
+
+- @after_card: Continue
+
+@organize
+title: Organize the factory delegates
+subtitle: Build support for the left in the party.
+choose-if: advisor_timer <= 0
+unavailable-subtitle: Build support for the left in the party.
+on-arrival: actions_left -= 1; advisor_timer = 2; left_strength += 10; left_dissent -= 5
+
+Kunfi returns from the factory meetings with a list of delegates pledged to support the councils.
+
+- @after_card: Continue
+
+# Scene: landler
+title: Jenő Landler
+card-image: https://upload.wikimedia.org/wikipedia/commons/7/7b/Eugene-landler-comisario-hungr%C3%ADa--outlawsdiary00tormuoft.jpg
+is-pinned-card: true
+tags: advisor
+new-page: true
+view-if: landler_advisor = 1
+
+= Jenő Landler
+
+[? if advisor_timer = 2 : 2 months until our advisors can act again. ?][? if advisor_timer = 1 : 1 month until our advisors can act again. ?]
+
+Jenő Landler defended the railwaymen after the strike of 1904. They still come to him for help.
+
+- @food
+- @rail
+- @strike
+- @desk: Return to the desk
+
+@food
+title: Let the flour trains go first
+subtitle: The mills have flour waiting on the sidings.
+choose-if: advisor_timer <= 0
+unavailable-subtitle: The mills have flour waiting on the sidings.
+on-arrival: actions_left -= 1; advisor_timer = 2; order += 2; workers += 1; left_strength += 2; left_dissent -= 6
+
+Landler gets the dispatchers to hold the passenger trains at Szolnok. The first wagons reach the Budapest bakeries before dawn.
+
+- @after_card: Continue
+
+@rail
+title: Recruit at the railway depots
+subtitle: The railwaymen can put us in touch with the smaller towns.
+choose-if: advisor_timer <= 0
+unavailable-subtitle: The railwaymen can put us in touch with the smaller towns.
+on-arrival: actions_left -= 1; advisor_timer = 2; workers += 1; peasants += 1; left_strength += 5; left_dissent -= 5
+
+The night crews take bundles of membership forms down the line. At Hatvan the porters have already elected a branch secretary.
+
+- @after_card: Continue
+
+@strike
+title: Send Landler to the strike committee
+subtitle: The men have asked for a lawyer to draw up their terms.
+choose-if: advisor_timer <= 0
+unavailable-subtitle: The men have asked for a lawyer to draw up their terms.
+on-arrival: actions_left -= 1; advisor_timer = 2; workers += 2; left_strength += 4; right_dissent += 6; kmp -= 1
+
+The company agrees to take back the dismissed men. The strikers vote to return to work over the objections of the Communist delegates.
+
+- @after_card: Continue
+
+# Scene: peidl
+title: Gyula Peidl
+card-image: https://upload.wikimedia.org/wikipedia/commons/e/ef/Gyula_Peidl_(cropped).jpg
+is-pinned-card: true
+tags: advisor
+new-page: true
+view-if: peidl_advisor = 1
+
+= Gyula Peidl
+
+[? if advisor_timer = 2 : 2 months until our advisors can act again. ?][? if advisor_timer = 1 : 1 month until our advisors can act again. ?]
+
+Gyula Peidl trained as a typesetter. He ran the printers’ relief fund for years and knows most of the union secretaries in Budapest.
+
+- @relief
+- @print
+- @ballot
+- @desk: Return to the desk
+
+@relief
+title: Open the union relief fund
+subtitle: The unemployed have been selling their tools.
+choose-if: advisor_timer <= 0
+unavailable-subtitle: The unemployed have been selling their tools.
+on-arrival: actions_left -= 1; advisor_timer = 2; workers += 1; order += 2; right_strength += 2; right_dissent -= 6
+
+The printers agree to give a day’s pay to keep the union kitchen open for the unemployed.
+
+- @after_card: Continue
+
+@print
+title: Print a paper for the countryside
+subtitle: The district branches want a paper of their own.
+choose-if: advisor_timer <= 0
+unavailable-subtitle: The district branches want a paper of their own.
+on-arrival: actions_left -= 1; advisor_timer = 2; peasants += 2; legitimacy += 1; right_strength += 2; right_dissent -= 5
+
+Peidl finds a press in Szeged. The first issue carries the going rates for farm labor in six counties. Several estate managers have tried to buy up the whole edition.
+
+- @after_card: Continue
+
+@ballot
+title: Hold a union vote
+subtitle: Peidl wants the members to elect their delegates by secret ballot.
+choose-if: advisor_timer <= 0
+unavailable-subtitle: Peidl wants the members to elect their delegates by secret ballot.
+on-arrival: actions_left -= 1; advisor_timer = 2; right_strength += 7; right_dissent -= 8; kmp -= 1; left_dissent += 5
+
+The printers elect all of Peidl’s candidates. At the ironworks the Communists lose two seats and demand a recount.
+
+- @after_card: Continue
+
+# Scene: weltner
+title: Jakab Weltner
+card-image: https://upload.wikimedia.org/wikipedia/commons/4/43/Weltner_Jakab_(Vajda_M._P%C3%A1l%2C_1913).jpg
+is-pinned-card: true
+tags: advisor
+new-page: true
+view-if: weltner_advisor = 1
+
+= Jakab Weltner
+
+[? if advisor_timer = 2 : 2 months until our advisors can act again. ?][? if advisor_timer = 1 : 1 month until our advisors can act again. ?]
+
+Jakab Weltner is the editor of *Népszava*, the party's daily newspaper, and one of the party's most respected figures.
+
+- @party_line
+- @coordinate_coops
+- @organize
+- @desk: Return to the desk
+
+@party_line
+title: Write an editorial for *Népszava*
+subtitle: Weltner decides what the party newspaper says.
+choose-if: advisor_timer <= 0
+unavailable-subtitle: Weltner decides what the party newspaper says.
+on-arrival: actions_left -= 1; advisor_timer = 2; legitimacy += 1; center_strength += 3; center_dissent -= 10
+
+Weltner reads his editorial to the party executive. Both wings agree to print it.
+
+- @after_card: Continue
+
+@coordinate_coops
+title: Share food among the union shops
+subtitle: The paper reaches most districts.
+choose-if: advisor_timer <= 0
+unavailable-subtitle: The paper reaches most districts.
+on-arrival: actions_left -= 1; advisor_timer = 2; workers += 1; order += 1; center_strength += 2; center_dissent -= 8
+
+The vans that deliver *Népszava* now carry food to the union shops as well.
+
+- @after_card: Continue
+
+@organize
+title: Meet the shop stewards
+subtitle: Build support for the center in the party.
+choose-if: advisor_timer <= 0
+unavailable-subtitle: Build support for the center in the party.
+on-arrival: actions_left -= 1; advisor_timer = 2; center_strength += 10; center_dissent -= 5
+
+Weltner gets the smaller unions to agree on a joint slate. For once the printers and the metalworkers vote together.
+
+- @after_card: Continue

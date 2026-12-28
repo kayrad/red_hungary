@@ -1,0 +1,452 @@
+# Scene: unions
+# Scene ID: unions
+title: Union Work
+card-image: https://www.marxists.org/subject/art/posters/hungary/socialism-wealth-1.jpg
+new-page: true
+is-card: true
+tags: party_affairs
+frequency: 100
+
+= Union Work
+
+The trade unions are the backbone of our party. Unemployment and food shortages are getting worse in the working-class districts. What should the unions work on?
+
+- @coop: Open food cooperatives in the working-class districts.
+- @relief: Set up relief committees for the unemployed.
+- @easy_discard
+
+@coop
+on-arrival: actions_left -= 1; workers += 1; order += 1
+
+We have opened food cooperatives in the working-class districts. They sell bread, flour and potatoes at fixed prices.
+
+- @after_card: Continue
+
+@relief
+on-arrival: actions_left -= 1; workers += 2; right_dissent += 6; left_dissent -= 3
+
+The hardest hit districts now have relief committees. At the next budget meeting the Right asks how long we can afford to keep them going.
+
+- @after_card: Continue
+
+# Scene: party_press
+# Scene ID: press
+title: The Party Press
+card-image: https://upload.wikimedia.org/wikipedia/commons/b/b1/Nepszava.jpg
+new-page: true
+is-card: true
+tags: party_affairs
+frequency: 100
+
+= The Party Press
+
+*Népszava* is read in most of the working-class districts, and the party's other papers are read in the provinces. What should we publish?
+
+- @calm: Editorials urging calm and respect for the law.
+- @mobilize: A campaign to mobilize the workers.
+- @easy_discard
+
+@calm
+on-arrival: actions_left -= 1; legitimacy += 1; order += 1; right_dissent -= 3; left_dissent += 2
+
+*Népszava* has run a series of editorials urging calm and respect for the law. Several non-socialist papers have reprinted them.
+
+- @after_card: Continue
+
+@mobilize
+on-arrival: massMeetings = 1; actions_left -= 1; workers += 2; order -= 1; left_dissent -= 4; right_dissent += 4
+
+We have used *Népszava* to call the workers to mass meetings. The meetings are well attended, and the police report that they have been disorderly.
+
+- @after_card: Continue
+
+# Scene: party_unity
+# Scene ID: unity
+title: Party Unity
+card-image: https://upload.wikimedia.org/wikipedia/commons/b/b8/Garbai_S%C3%A1ndor_%C3%A9s_csal%C3%A1dja_(Vajda_M._P%C3%A1l%2C_1917).jpg
+new-page: true
+is-card: true
+tags: party_affairs
+frequency: 100
+
+= Party Unity
+
+The factions disagree about most things: the Entente, the Communists, land reform. How should we hold the party together?
+
+- @compromise: Negotiate a compromise between the factions.
+- @rally: Hold a rally with the leaders of all the factions on the platform.
+- @easy_discard
+
+@compromise
+on-arrival: actions_left -= 1; right_dissent -= 6; center_dissent -= 6; left_dissent -= 6
+
+After a month of talks the district secretaries agree to put forward a single list of candidates.
+
+- @after_card: Continue
+
+@rally
+on-arrival: actions_left -= 1; workers += 1; right_dissent -= 2; center_dissent -= 4; left_dissent -= 2
+
+We have held a rally in Budapest, with the leaders of all the factions on the platform.
+
+- @after_card: Continue
+
+# Scene: communists
+# Scene ID: debate
+title: The Communists
+card-image: https://www.marxists.org/subject/art/posters/hungary/dont-hesitate.jpg
+new-page: true
+is-card: true
+tags: party_affairs
+frequency: 100
+view-if: kmp >= 2
+
+= The Communists
+
+The Communists are gaining ground among the unemployed, the war invalids and the demobilized soldiers. How should we answer them?
+
+- @factories: Hold open debates in the factories.
+- @ideology: Publish a press campaign against the Communist program.
+- @easy_discard
+
+@factories
+on-arrival: actions_left -= 1; kmp -= 1; workers += 1; center_strength += 1
+
+We have sent our best speakers to debate the Communists in the factories.
+
+- @after_card: Continue
+
+@ideology
+on-arrival: actions_left -= 1; kmp -= 2; left_dissent += 8
+
+Our articles on the Communist program draw a reply from the Left of our own party.
+
+- @after_card: Continue
+
+# Scene: entente
+# Scene ID: entente
+title: The Allied Missions
+card-image: https://upload.wikimedia.org/wikipedia/commons/a/a8/Franchet_d%27Esperey_-_photo_Henri_Manuel.jpg
+new-page: true
+is-card: true
+tags: party_affairs
+frequency: 100
+
+= The Allied Missions
+
+The Allied missions in Budapest decide on food shipments, coal deliveries and the demarcation lines. How should we approach them?
+
+- @meet: Meet with the Allied representatives in Budapest.
+- @socialists: Ask the French and British socialist parties to lobby their governments.
+- @easy_discard
+
+@meet
+on-arrival: actions_left -= 1; entente += 2; workers -= 1; left_dissent += 5; right_dissent -= 3
+
+We have met with several Allied representatives in Budapest. Some of our members object to the party dealing with the victors.
+
+- @after_card: Continue
+
+@socialists
+on-arrival: actions_left -= 1; entente += 1; legitimacy += 1; center_dissent -= 2
+
+Our contacts in the French and British socialist parties have promised to raise the matter with their governments.
+
+- @after_card: Continue
+
+# Scene: austrian_socialists
+# Scene ID: austria
+title: Our Austrian Comrades
+card-image: https://upload.wikimedia.org/wikipedia/commons/2/28/Sennecke_-_Otto_Bauer%2C_1919.jpg
+new-page: true
+is-card: true
+tags: party_affairs
+frequency: 100
+max-visits: 1
+view-if: step >= 3
+
+= Our Austrian Comrades
+
+Like us, the Austrian Social Democrats are facing the collapse of the monarchy and the hardships that followed.
+
+- @visit: Send a delegation to Vienna.
+- @easy_discard
+
+@visit
+on-arrival: actions_left -= 1; entente += 1; center_dissent -= 4; right_dissent -= 3
+
+We have sent a delegation to Vienna. The Austrian Social Democrats have given us advice on dealing with the Allies and on keeping the party together.
+
+- @after_card: Continue
+
+# Scene: farm_workers
+# Scene ID: rural
+title: Rural Organizing
+card-image: https://www.marxists.org/subject/art/posters/hungary/join-red-army.jpg
+new-page: true
+is-card: true
+tags: party_affairs
+frequency: 100
+
+= Rural Organizing
+
+The party has almost no organization outside the cities and the industrial towns, and most of the country's population are peasants and agricultural laborers.
+
+- @laborers: Organize the agricultural laborers.
+- @smallholders: Reach out to the smallholders.
+- @easy_discard
+
+@laborers
+on-arrival: actions_left -= 1; peasants += 1; workers += 1; center_dissent -= 2
+
+We have sent organizers to the large estates, and several agricultural laborers' unions have been founded.
+
+- @after_card: Continue
+
+@smallholders
+on-arrival: actions_left -= 1; peasants += 2; left_dissent += 6
+
+We have held meetings with smallholders on the Great Plain. Many of our urban members do not like the party courting people who own land.
+
+- @after_card: Continue
+
+# Scene: peasant_congress
+title: Peasant Congress
+card-image: https://upload.wikimedia.org/wikipedia/commons/7/7f/ConferenciaCampesinaMariaSpiridonova19171125-19171208.jpg
+new-page: true
+is-card: true
+tags: party_affairs
+frequency: 100
+max-visits: 1
+view-if: step >= 4
+
+= Peasant Congress
+
+[? if land = 0 : The district delegates want a date for the division of the estates. ?][? if land = 1 : The new smallholders have brought their deeds to Budapest. Several villages are still waiting for seed. ?][? if land = 2 : The estate committees want a say in the price the state pays for grain. ?]
+
+- @invite: Invite peasant delegates, and give them a place in the party program.
+- @promise: Promise the congress an early land reform.
+- @seed: Send seed to the new smallholders.
+- @prices: Let the cooperatives bargain collectively.
+- @easy_discard
+
+@invite
+on-arrival: actions_left -= 1; peasants += 2; left_dissent += 5
+
+Peasant delegates have come to Budapest from across the country. Their demands will have a place in the party program.
+
+- @after_card: Continue
+
+@promise
+view-if: land = 0
+on-arrival: actions_left -= 1; peasants += 3; legitimacy -= 1; right_dissent += 3
+
+We have promised the congress an early land reform. We will have to keep the promise.
+
+- @after_card: Continue
+
+@seed
+view-if: land = 1
+on-arrival: actions_left -= 1; peasants += 2; order -= 1
+
+We have sent seed to the new smallholders, though arranging deliveries has strained the district offices.
+
+- @after_card: Continue
+
+@prices
+view-if: land = 2
+on-arrival: actions_left -= 1; peasants += 2; workers -= 1
+
+The estate committees have agreed on a price for grain. The bakers have asked to discuss the price with us.
+
+- @after_card: Continue
+
+# Scene: suffrage
+# Scene ID: suffrage
+title: Suffrage and the Eight-Hour Day
+card-image: https://upload.wikimedia.org/wikipedia/commons/3/31/Schwimmer%2C_Rosika_Bc.1910_(22475434393).jpg
+new-page: true
+is-card: true
+tags: party_affairs
+frequency: 100
+max-visits: 1
+view-if: step >= 2 and step <= 6
+
+= Suffrage and the Eight-Hour Day
+
+The Social Democrats have demanded universal and secret suffrage and the eight-hour day for decades. The government is ready to pass laws on both.
+
+- @vote: Lead the campaign for universal and secret suffrage.
+- @eight: Lead the campaign for the eight-hour day.
+- @easy_discard
+
+@vote
+on-arrival: actions_left -= 1; legitimacy += 2; peasants += 1; right_dissent -= 3
+
+We have led the campaign for universal and secret suffrage. Many peasants will be able to vote for the first time.
+
+- @after_card: Continue
+
+@eight
+on-arrival: actions_left -= 1; workers += 2; legitimacy += 1; left_dissent -= 3
+
+The employers protest against the eight-hour day. With so little coal to go around, few factories can manage a full shift anyway.
+
+- @after_card: Continue
+
+# Scene: winter_relief
+# Scene ID: winter
+title: Winter Relief
+card-image: https://upload.wikimedia.org/wikipedia/commons/5/5d/Bundesarchiv_Bild_146-1970-051-41%2C_Revolution_in_Berlin%2C_Verpflegung_im_Reichstag.jpg
+new-page: true
+is-card: true
+tags: party_affairs
+frequency: 100
+max-visits: 1
+view-if: step >= 3 and step <= 6
+
+= Winter Relief
+
+There is almost no coal in Budapest, and many families have no heating. What should the unions do?
+
+- @coal: Organize emergency coal deliveries.
+- @soup: Run soup kitchens in the party halls.
+- @easy_discard
+
+@coal
+on-arrival: actions_left -= 1; order += 2
+
+We have found coal in warehouses outside the city, and the unions are distributing it by district.
+
+- @after_card: Continue
+
+@soup
+on-arrival: actions_left -= 1; workers += 1; order += 1
+
+We have opened soup kitchens in the party halls. They serve one meal a day to anyone who comes.
+
+- @after_card: Continue
+
+# Scene: defense_squads
+# Scene ID: guard
+title: Defense Squads
+card-image: https://www.marxists.org/subject/art/posters/hungary/every-factory.jpg
+new-page: true
+is-card: true
+tags: party_affairs
+frequency: 100
+
+= Defense Squads
+
+The police have mostly dissolved, the army has gone home, and the streets are not safe. The unions have men and some weapons.
+
+- @squads: Organize union defense squads.
+- @veterans: Recruit war veterans as auxiliary police.
+- @easy_discard
+
+@squads
+on-arrival: actions_left -= 1; army += 2; entente -= 1; right_dissent += 4; left_dissent -= 3
+
+We have organized union members into defense squads and issued them armbands. The Allied missions have noted the weapons.
+
+- @after_card: Continue
+
+@veterans
+on-arrival: actions_left -= 1; army += 1; order += 1; left_dissent += 3
+
+We have recruited war veterans as an auxiliary police force. They keep order in the working-class districts.
+
+- @after_card: Continue
+
+# Scene: former_officers
+# Scene ID: officers
+title: Former Officers
+card-image: https://www.marxists.org/subject/art/posters/hungary/into-red-army-1.jpg
+new-page: true
+is-card: true
+tags: party_affairs
+frequency: 100
+max-visits: 2
+view-if: step >= 2
+
+= Former Officers
+
+The army has dissolved, and few officers are loyal to the republic. Many former officers are looking for work.
+
+- @recruit: Recruit former officers to train the defense squads.
+- @loyal: Accept only officers who are vouched for by the unions.
+- @easy_discard
+
+@recruit
+on-arrival: actions_left -= 1; army += 2; left_dissent += 8; right_dissent -= 3
+
+The new instructors know their business. Several shop stewards refuse to trust the old imperial officers with the keys to the armory.
+
+- @after_card: Continue
+
+@loyal
+on-arrival: actions_left -= 1; army += 1; order += 1
+
+We have accepted only officers who are vouched for by the unions. There are not many of them.
+
+- @after_card: Continue
+
+# Scene: union_cabinet
+# Scene ID: tu_cadre
+title: Union Cadres
+card-image: https://www.marxists.org/subject/art/posters/hungary/railway-workers-1.jpg
+new-page: true
+is-card: true
+tags: party_affairs
+frequency: 100
+max-visits: 1
+view-if: step >= 6
+
+= Union Cadres
+
+If the government collapses, someone will have to run the cities, the railways and the food supply. The unions have the only trained people.
+
+- @prepare: Prepare a union cadre to take over the administration.
+- @decline: Leave the unions out of this.
+- @easy_discard
+
+@prepare
+on-arrival: actions_left -= 1; trade_union_gov = 1; center_dissent -= 5; center_strength += 2; left_dissent += 2
+
+We have asked union leaders to list the people who could run the railways, the post office and the food stores if the government collapses.
+
+- @after_card: Continue
+
+@decline
+subtitle: Discard for the rest of this game. No action spent.
+go-to: desk
+
+# Scene: escape
+# Scene ID: contingency
+title: Contingency Planning
+card-image: https://www.marxists.org/subject/art/posters/hungary/tremble-1.jpg
+new-page: true
+is-card: true
+tags: party_affairs
+frequency: 100
+max-visits: 1
+view-if: step >= 5
+
+= Contingency Planning
+
+Nobody in the party wants to say it, but we should prepare for the possibility of defeat. The party has never been banned, and it has no experience of working illegally.
+
+- @prepare: Prepare funds, papers and routes abroad.
+- @decline: We're staying in Budapest.
+- @easy_discard
+
+@prepare
+on-arrival: actions_left -= 1; exile_prep = 1; workers -= 1; left_dissent += 5
+
+We have asked a few trusted comrades to move part of the party's funds across the border, and to arrange papers and safe houses in Vienna. We have not put any of it in writing. Some on the left wing call it defeatism.
+
+- @after_card: Continue
+
+@decline
+subtitle: Discard for the rest of this game. No action spent.
+go-to: desk

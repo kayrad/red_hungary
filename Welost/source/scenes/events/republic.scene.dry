@@ -1,0 +1,172 @@
+# Scene: smuts_mission
+# Scene ID: s_gov
+title: The Smuts Mission
+face-image: https://www.marxists.org/subject/art/posters/hungary/proles-unite.jpg
+subtitle: An envoy from the Entente
+new-page: true
+
+= The Smuts Mission
+
+[? if path = 1 : Our government has been formed, and the Communist leaders are still in prison. ?][? if path = 4 : We have called for a Constituent Assembly, and the union committees are trying to fill the gap left by the government. ?]
+
+At the beginning of April, the South African general Jan Smuts arrives in Budapest as an envoy of the Entente. He proposes that Hungary accept the neutral zone from the Vix Note, in return for lifting the blockade and sending food. He makes no promises about the Romanian army.
+
+- @accept: Accept Smuts's proposal.
+- @counter: Make a counterproposal: we will accept the neutral zone if the Romanian army withdraws behind its own line.
+- @reject: Reject the proposal, and call for national resistance.
+
+@accept
+choose-if: right_strength >= 30
+unavailable-subtitle: The Right lacks the support to carry this motion.
+on-arrival: right_strength += 5; entente += 3; army -= 1; workers -= 1; kmp += 1; smuts = 1; left_dissent += 8; right_dissent -= 3
+
+We accept the proposal. Food shipments begin to arrive and the blockade is eased. Nationalist newspapers call us traitors, and so do the Communists in prison. The left wing of the party calls the agreement a surrender.
+
+- @work: Continue
+
+@counter
+on-arrival: center_strength += 5; entente += 1; smuts = 2; center_dissent -= 2
+
+For the next few weeks we exchange letters with Paris. Smuts has gone home and nobody can tell us when to expect a decision.
+
+- @work: Continue
+
+@reject
+choose-if: left_strength >= 25
+unavailable-subtitle: The Left lacks the support to carry this motion.
+on-arrival: left_strength += 5; legitimacy += 1; entente -= 2; army += 1; workers += 1; smuts = 0; right_dissent += 6; left_dissent -= 4
+
+Thousands turn out in Budapest at our call for resistance. Garami can no longer get a hearing at the Allied missions.
+
+- @work: Continue
+
+# Scene: strikes
+# Scene ID: s_strikes
+title: Strikes
+face-image: https://www.marxists.org/subject/art/posters/hungary/may-day-hungary.jpg
+subtitle: Unrest in the factories
+new-page: true
+
+= Strikes
+
+There is a wave of strikes in the factories. The Communists are calling for all power to the workers' councils. The Romanian army is advancing toward the Tisza and Czechoslovak troops hold the north. In Szeged, Count Gyula Károlyi, a relative of the president, has set up a counter-revolutionary government. Admiral Miklós Horthy is its war minister.
+
+[? if smuts = 1 : Nationalist circles are angry that we accepted Smuts's proposal. ?]
+
+- @assembly: Hold the elections to the Constituent Assembly now.
+- @ban: Ban the Communist Party and arrest its leaders.
+- @bloc: Form a bloc with the moderate Communists.
+
+@assembly
+on-arrival: center_strength += 5; legitimacy += 2; kmp += 1; peasants += 1; order -= 1; left_dissent += 3; right_dissent -= 3
+
+We announce a date for the elections. In the countryside, this is the first campaign in which most peasants are able to vote. The Communists call the election a bourgeois fraud, and tell the workers to boycott it.
+
+- @work: Continue
+
+@ban
+choose-if: right_strength >= 35
+unavailable-subtitle: The Right lacks the support to carry this motion.
+on-arrival: right_strength += 5; kmp -= 2; workers -= 1; order += 1; legitimacy -= 1; left_dissent += 10; right_dissent -= 4; left_strength -= 2; right_strength += 2
+
+The police close the Communist press and break up the party’s meetings. In the unions some of our own comrades have taken to calling us the police party.
+
+- @work: Continue
+
+@bloc
+choose-if: left_strength >= 25
+unavailable-subtitle: The Left lacks the support to carry this motion.
+on-arrival: left_strength += 5; workers += 2; entente -= 1; kmp += 1; left_dissent -= 5; right_dissent += 8
+
+We form a bloc with the moderate Communists, who agree to stop calling for the overthrow of the government. The working-class districts are calmer. The Entente representatives warn us that we are letting the Bolsheviks in. Garami asks for a vote on the agreement.
+
+- @work: Continue
+
+# Scene: romanian_ultimatum
+# Scene ID: s_romania
+title: The Romanian Ultimatum
+face-image: https://www.marxists.org/subject/art/posters/hungary/to-arms.jpg
+subtitle: The Romanian army on the Tisza
+new-page: true
+
+= The Romanian Ultimatum
+
+The Romanian army is on the Tisza. In Szeged, the counter-revolutionary government is gaining the Entente's attention. There is still not enough food in Budapest.
+
+The Entente representatives have told us that we can come to an arrangement with Szeged, or deal with the Romanians on our own.
+
+- @negotiate: Send a delegation to Paris and Bucharest to negotiate.
+- @defend: Call for national defense, and send the union guards and volunteers to the front.
+- @szeged: Open talks with Szeged about a coalition government.
+
+@negotiate
+on-arrival: {!
+Q.right_strength += 5;
+if (Q.entente >= 6) {
+    Q.entente += 2;
+    Q.order += 1;
+    Q.talks_text = 1;
+} else {
+    Q.entente -= 1;
+    Q.legitimacy -= 1;
+    Q.talks_text = 0;
+}
+!}
+
+[? if talks_text = 1 : Our delegation is received seriously in Paris. The Entente even discusses a timetable for the withdrawal of the Romanian army. ?][? if talks_text = 0 : Our delegates in Paris spend a week calling on officials who have no authority to negotiate a withdrawal. ?]
+
+- @work: Continue
+
+@defend
+on-arrival: center_strength += 5; army += 2; workers += 1; entente -= 1; order -= 1; army += 1 if army >= 3; left_dissent -= 3; right_dissent += 3
+
+The union guards and several thousand volunteers go to the front. The Entente representatives tell us that this amounts to a declaration of war.
+
+- @work: Continue
+
+@szeged
+choose-if: right_strength >= 40 and right_strength > center_strength and right_strength > left_strength
+unavailable-subtitle: The Right needs more support and must lead the party.
+on-arrival: right_strength += 5; legitimacy += 1; workers -= 2; entente += 2; kmp += 1; szeged_deal = 1; left_dissent += 14; center_dissent += 6; right_dissent -= 6; right_strength += 3; left_strength -= 3
+
+Representatives of the Szeged government give us their conditions for a coalition. The Entente representatives are pleased. In the unions and on the left wing of the party, people say that we are making a deal with the counter-revolution.
+
+- @work: Continue
+
+# Scene: defend_budapest
+# Scene ID: s_july
+title: July
+face-image: https://www.marxists.org/subject/art/posters/hungary/defender-1.jpg
+subtitle: The Romanians cross the Tisza
+new-page: true
+
+= July
+
+The Romanian army has crossed the Tisza. The talks between the Entente and Romania, which have gone on since June, have produced nothing. The road to Budapest is open. At the factories the union guards wait for orders.
+
+- @stand: Keep fighting, and hold the front.
+- @transition: Negotiate a transitional arrangement with the Entente and the Romanian command.
+- @exile_prep: Prepare to move the party to Vienna and underground.
+
+@stand
+on-arrival: center_strength += 5; stance = 1; army += 1; order -= 1; left_dissent -= 2; right_dissent += 3
+
+We send the union guards to the front, and tell them to hold the line.
+
+- @work: Continue
+
+@transition
+choose-if: right_strength >= 25
+unavailable-subtitle: The Right lacks the support to carry this motion.
+on-arrival: right_strength += 5; stance = 2; legitimacy += 1; order += 1; right_dissent -= 3; left_dissent += 4
+
+We open talks on a temporary government. The factions have yet to agree on who should serve in it.
+
+- @work: Continue
+
+@exile_prep
+on-arrival: exile_prep = 1; stance = 4; workers -= 1; center_dissent -= 4
+
+We prepare funds, papers and routes to Vienna in secret, so that our comrades can cross the border without being arrested.
+
+- @work: Continue

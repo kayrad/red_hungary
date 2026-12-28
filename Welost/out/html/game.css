@@ -1,0 +1,597 @@
+body {
+  font-family: "Minion Pro", Georgia, serif;
+  
+  background-color: #f3f3e3;
+  padding: 0;
+  line-height: 155%;
+  overflow-y: scroll;
+}
+header, #content, footer {
+  color: #431;
+  max-width: 540px;
+  margin: 0 auto;
+  overflow: auto;
+}
+footer {
+  margin-top: 1em;
+  font-size: 0.8em;
+  position: relative;
+}
+footer a {
+  padding-right: 1em;
+}
+header {
+  text-align: right
+}
+#header-links {
+  text-align: left;
+  float: left;
+  display: inline-block;
+  margin-bottom: 0.5em;
+}
+#header-links a {
+  padding-right: 1em;
+}
+
+/* This is mostly copied from undum. */
+#mid_panel {
+  margin: 0 16rem;
+}
+#page {
+  margin: 0 auto;
+  position: relative;
+}
+#tools_wrapper {
+  position: absolute;
+  width: 100%;
+  max-width: 69em;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+}
+.tools {
+  padding: 0.6em;
+  width: 14rem;
+  color: #431;
+  background-color: #f3f3f3;
+  box-shadow: 2px 2px 12px rgba(0, 0, 0, 0.2);
+}
+.tools.left {
+  float: left;
+  left: 0.4em;
+}
+.tools.right {
+  float: right;
+  right: 0.4em;
+}
+#qualities {
+  text-indent: 0;
+  line-height: 1.3em;
+}
+#qualities p {
+  text-indent: 0;
+}
+#qualities h1 {
+  font-size: 1.1em;
+  font-weight: normal;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-shadow: rgba(255, 255, 255, 0.75) 2px 2px 2px,
+               rgba(0, 0, 0, 0.1) -1px -1px 2px;
+}
+#qualities h1 + p:first-line {
+  font-weight: normal;
+}
+
+@media screen and (max-width: 1200px) {
+  .tools {
+      margin-right: 0.4em;
+      margin-left: 0.4em;
+  }
+  #mid_panel {
+      margin-right: 0.4em;
+  }
+}
+
+@media screen and (max-width: 560px) {
+  #page {
+      position: static;
+  }
+  #content {
+      position: static;
+      font-size: 1.05em;
+      line-height: 160%;
+      padding: 1em 1em 1.5em 1em;
+  }
+  #qualities {
+      font-size: 1em;
+  }
+  #tools_wrapper {
+    position: static;
+  }
+  .tools {
+      width: 90%;
+      margin: 2em 0 1em 0;
+      margin: 0.4em;
+  }
+  .tools.left {
+      float: none;
+      left: 0;
+  }
+  .tools.right {
+      float: none;
+      right: 0;
+  }
+  #mid_panel {
+      margin: 0 auto;
+  }
+
+  
+  .card-img {
+    height: 125px;
+    width: 100px;
+  }
+  a.card {
+    width: 100px;
+    height: 125px;
+    border: 8px solid #ccc;
+    margin-bottom: 0.5em;
+    position: relative;
+  }
+  div.blank-card {
+    width: 100px;
+    height: 125px;
+    border: 8px solid #ccc;
+    margin-bottom: 0.5em;
+  }
+  .card-in-hand, .pinned-card, .deck {
+    max-width: 120px;
+    margin-right: 1em;
+    vertical-align: top;
+  }
+}
+
+header h1, header h2 {
+  display: inline-block;
+  font-weight: normal;
+  margin: 0;
+  font-size: 1em;
+}
+header h1 {
+  font-weight: bold;
+}
+header h2:before {
+  content: "by";
+  font-style: italic;
+  padding: 0 0.3em 0 0;
+}
+#content {
+  position: relative;
+  background-color: #f3f3f3;
+  font-size: 1.1em;
+  padding: 1em 1.5em 1.5em 1.5em;
+  box-shadow: 2px 2px 12px rgba(0, 0, 0, 0.2);
+}
+#content #read-marker {
+  border: none;
+  border-top: 1px solid #000;
+  height: 1px;
+  width: 20%;
+  position: center;
+}
+#content h1:first-child {
+  margin-top: 0.5em;
+}
+#content h1 {
+  margin: 2em 0 1em 0;
+  font-size: 1.35em;
+  font-weight: normal;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-shadow: rgba(255, 255, 255, 0.75) 2px 2px 2px,
+               rgba(0, 0, 0, 0.1) -1px -1px 2px;
+}
+a {
+  color: #900;
+  text-decoration: none;
+}
+p {
+  margin: 0;
+  margin-bottom: 1em;
+  text-indent: 1em;
+}
+#content h1 + p {
+  text-indent: 0;
+}
+
+#content h1 + p:first-line {
+  font-weight: inherit;
+}
+#content h1 + p:first-letter {
+  position: static;
+  padding-top: 0;
+  display: inline;
+  float: none;
+  font-weight: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+p.game-over {
+  border: 2px solid #bbb;
+  padding: 0.5em;
+  margin: 0.5em 0 0 0;
+  border-radius: 4px;
+  color: #999;
+}
+ul.choices {
+  clear: right;
+  border: 2px solid #876;
+  padding: 0;
+  margin: 0.25em 0 0 0;
+  list-style-type: none;
+  border-radius: 4px;
+}
+ul.choices li {
+  border-bottom: 1px solid #876;
+  padding: 0.5em;
+}
+ul.choices li div.subtitle {
+  margin-left: 2em;
+  font-style: italic;
+}
+ul.choices li.unavailable {
+  color: #999;
+  background-color: rgba(0, 0, 0, 0.1) !important;
+  cursor: default !important;
+}
+ul.choices li:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+}
+ul.choices li:last-child {
+  border-bottom: none;
+}
+ul.choices a {
+  text-decoration: none;
+}
+blockquote {
+  margin: 1em 2em;
+}
+blockquote.attribution {
+  margin-left: 4em;
+}
+blockquote + blockquote.attribution {
+  margin-top: -1em;
+}
+.overlay {
+    background: rgba(0,0,0,0.7);
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    overflow: scroll;
+}
+.overlay_top {
+    position: relative;
+    max-width: 540px;
+    margin: 100px auto;
+    background: rgba(50,50,50,0.7);
+    border: 2px solid;
+    color: white;
+}
+.save_info {
+    min-width: 10em;
+}
+.background {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: #f3f3e3;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+    overflow: hidden;
+}
+
+#bg2 {
+    z-index: -100;
+}
+#bg1 {
+    z-index: -99;
+}
+.b {
+}
+.save_button {
+}
+.delete_button {
+}
+
+ul.decks, ul.hand, ul.pinned-cards {
+  list-style: none;
+  padding-left: 0;
+}
+
+.hand {
+
+}
+
+.pinned-cards {
+
+}
+
+.deck {
+
+}
+
+a.card {
+  display: inline-block;
+  width: 120px;
+  height: 150px;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2);
+  border: 10px solid #ccc;
+  margin-bottom: 0.5em;
+  position: relative;
+}
+a.card:hover {
+  box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.2);
+  left: -5px;
+  top: -5px;
+}
+div.blank-card {
+  display: inline-block;
+  width: 120px;
+  height: 150px;
+  background-color: #ddd;
+  border: 10px solid #ccc;
+  margin-bottom: 0.5em;
+}
+
+.card-in-hand, .pinned-card, .deck {
+  display: inline-block;
+  position: relative;
+  max-width: 150px;
+  margin-right: 1em;
+  vertical-align: top;
+}
+
+.unavailable-card {
+  color: #999;
+  background-color: rgba(0, 0, 0, 0.1) !important;
+  cursor: default !important;
+}
+
+.card-caption {
+  text-align: center;
+  display: block;
+  font-size: 1em;
+}
+
+.card-tooltip {
+  position: absolute;
+  visibility: hidden;
+  width: 150px;
+  max-width: 200px;
+  font-size: 0.9em;
+  z-index: 2;
+  padding: 0.2em;
+  border: 1px solid;
+  background-color: #eee;
+  left: 105%;
+}
+
+.card-img {
+  height: 150px;
+  width: 120px;
+  object-fit: cover;
+}
+
+a.card:focus .card-tooltip, a.card:hover .card-tooltip {
+  visibility: visible;
+  position: absolute;
+}
+
+.face-figure {
+  display: inline-block;
+  border: 5px solid #ccc;
+  float: right;
+  max-width: 150px;
+  margin: 1em;
+}
+.face-figure .face-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 150px;
+  max-height: 180px;
+}
+
+img {
+    max-width: 100%;
+    max-height: 100%;
+}
+#contentSpriteContainer {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  max-width: 62em;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  z-index: -97;
+}
+.sprite {
+    position: absolute;
+    width: 180px;
+}
+#topLeftSprite {
+    float: left;
+    top: -1em;
+    left: 0.4em;
+}
+#topRightSprite {
+    float: right;
+    top: -1em;
+    right: 0.4em;
+}
+#bottomLeftSprite {
+    float: left;
+    left: 0.4em;
+    top: 50%;
+}
+#bottomRightSprite {
+    float: right;
+    right: 0.4em;
+    top: 50%;
+}
+
+.party-balance {border-bottom:1px solid #baa994; margin-bottom:.8em; padding-bottom:.6em;}
+.overview-tabs + .party-balance {border-bottom:none;}
+#qualities .party-balance h1 {margin:.15em 0 .5em;}
+.party-balance small {color:#665443;font-size:.82em;}
+.party-balance .restless {color:#970e11;font-weight:bold;}
+.party-balance > small {display:block;line-height:1.2;margin-top:.5em;}
+
+#qualities .party-balance p.wing-description{font:inherit;text-align:left;text-indent:0;line-height:1.38;margin:.78em 0}
+.wing-description span{border-bottom:1px dotted currentColor;cursor:help}
+.party-chair{font:inherit;font-style:normal;text-align:left}
+
+.overview-tabs{display:flex;margin:-.6em -.6em .75em;background:#ddd}
+.overview-tabs button{font:inherit;text-align:center;flex:1;cursor:pointer;color:#431;background:transparent;border:none;padding:.45em .2em}
+.overview-tabs button[aria-pressed=true]{background:#f3f3f3}
+.overview-tabs button:hover{text-decoration:underline}
+#qualities:empty{display:none}
+#stats_sidebar:has(#qualities:empty){display:none}
+
+#page > header{display:block;text-align:center;margin:0 auto .75em;line-height:1.35;overflow:visible}
+#page > header h1,#page > header h2{display:block;margin:0;text-align:center;font-size:1em;letter-spacing:normal;text-transform:none;text-shadow:none}
+#page > header h1{font-size:1.14em;font-weight:bold}
+#page > header h2{font-weight:normal}
+#page > header h2:before{content:none}
+#page > header #header-links{display:flex;justify-content:center;gap:1.15em;float:none;margin:.3em auto 0;font-size:.94em}
+#page > header #header-links a{margin:0;padding:0}
+#library-link[aria-expanded=true]{text-decoration:underline}
+main.reading #content,main.reading #dispatch,#library[hidden]{display:none!important}
+#library{box-sizing:border-box;margin:0 auto;max-width:594px;position:relative;color:#431;background:#f3f3f3;box-shadow:2px 2px 12px #0003;font-size:1.1em;padding:1em 1.5em 1.5em;line-height:1.45}
+#library h1{font-size:1.28em;line-height:1.25;letter-spacing:.09em;text-align:center;font-weight:normal;text-transform:uppercase;margin:.4em 0 .8em;outline:none}
+#library p{margin:0 0 .8em;text-indent:0}
+#library ul.choices{padding:0;list-style:none;border:1px solid #908579;border-radius:3px;margin:1em 0 0}
+#library ul.choices li{border:0;border-bottom:1px solid #908579;background:none;margin:0;padding:0}
+#library ul.choices li:last-child{border:0}
+#library ul.choices li a{display:block;color:#900;padding:.45em .65em;text-decoration:none}
+#library ul.choices li a:hover,#library ul.choices li a:focus{background:#e7e3dc}
+@media(max-width:690px){#library{padding:1em;font-size:1em}}
+
+@media(max-width:690px){#playfield:has(.reading) #stats_sidebar{display:none!important}}
+
+#library .lib-entry{display:flow-root;margin:0 0 .95em}
+#library .lib-entry p{margin:0}
+#library .lib-image{display:block;float:right;margin:.18em 0 .3em 1em;line-height:0;cursor:zoom-in}
+#library .lib-image img{box-sizing:border-box;width:146px;max-height:175px;object-fit:contain;background:#e9e7e3;border:4px solid #ccc}
+#library .portrait .lib-image{float:left;margin:0 1em 0 0}
+#library .portrait img{width:98px;height:120px;object-fit:cover;object-position:50% 24%}
+#library .portrait+.portrait{border-top:1px dotted #b1a292;padding-top:.95em}
+@media(max-width:650px){#library .lib-image img{width:105px;max-height:138px}#library .portrait img{width:78px;height:98px}#library .portrait .lib-image{margin:0 .7em .4em 0}}
+
+#library .wing-status { margin-top:.4em; font-size:.95em }
+#library .lib-entry h3 { margin:0 0 .35em; font:inherit; font-weight:bold; text-align:left; letter-spacing:normal; text-transform:none }
+#content .card-caption { cursor:pointer }
+#content .card-caption:hover { color:#900; text-decoration:underline }
+#content .unavailable-card .card-caption { cursor:default; color:inherit; text-decoration:none }
+#content .card-tooltip { pointer-events: none; }
+
+/* Brück & Sohn, Budapest (1903). CC0. */
+.background{background-color:transparent}
+body:not(.plain-paper) #bg2::before{
+ content:"";position:absolute;inset:0;
+ background-image:linear-gradient(to bottom,#f5f0df55,#f3edd950 36%,#e3d7bf4a),url("https://upload.wikimedia.org/wikipedia/commons/2/25/03265-Budapest-1903-Blick_%C3%BCber_die_Donau_zum_Parlament-Br%C3%BCck_%26_Sohn_Kunstverlag.jpg");
+ background-size:cover,max(100%,189vh) auto;
+ background-repeat:no-repeat;background-position:center top, center min(-1.4vw,-2.65vh);
+}
+body:not(.plain-paper) #page>header{position:relative;isolation:isolate}
+body:not(.plain-paper) #page>header::before{
+ content:"";position:absolute;inset:-1em 0 -.65em;z-index:-1;
+ background:radial-gradient(ellipse closest-side,#f5f0dc 20%,#f8f1dde8 66%,transparent 100%);
+ transform:scaleY(1.35);
+}
+body:not(.plain-paper) #page>header{text-shadow:0 1px 2px #fffbe9}
+body:not(.plain-paper) #page>header h1,body:not(.plain-paper) #page>header h2{text-shadow:inherit}
+body:not(.plain-paper) #content,body:not(.plain-paper) .tools,body:not(.plain-paper) #library{box-shadow:1px 3px 14px #33270f45}
+@media(max-width:560px){body:not(.plain-paper) #page>header::before{background:linear-gradient(#f7f2dfed 74%,transparent)}}
+
+
+body.cover{margin:0}
+body.cover:not(.plain-paper) #bg2::before{
+ background:#4a4134 url("https://upload.wikimedia.org/wikipedia/commons/e/e9/Primero-de-mayo-hungr%C3%ADa-1919--ladictaturedupro00lebruoft.jpg") center center/cover no-repeat;
+}
+body.cover #page{padding:clamp(12px,3vh,36px) 0 20px}
+body.cover #page>header{display:none}
+body.cover #mid_panel{margin:0}
+body.cover main:not(.reading){
+ width:min(94vw,620px,80vh);min-width:min(94vw,420px);margin:auto;
+}
+body.cover #page main #content{
+ font-size:clamp(16px,2.35vh,20px);max-width:none;overflow:visible;
+ color:#402f1b;padding:0;background:none;box-shadow:none;
+}
+body.cover #content h1{
+ position:relative;isolation:isolate;text-align:center;margin:0;
+ letter-spacing:.105em;font-size:1.54em;line-height:1.12;font-weight:bold;
+ padding:.58em .1em .12em;text-shadow:1px 1px 2px #fff9ed;
+}
+body.cover #content h1::before{
+ content:"";position:absolute;z-index:-1;inset:0 -5% 0;
+ background:linear-gradient(90deg,transparent,#faf5e9ed 20%,#fbf7ecf7 50%,#faf5e9ed 80%,transparent);
+}
+body.cover #content .cover-byline{
+ display:block;text-align:center;text-indent:0;
+ font:normal .83em/1.25 Georgia,serif;padding:.12em 0 1em;letter-spacing:0;margin:0 -5%;background:linear-gradient(90deg,transparent,#faf5e9ed 20%,#fbf7ecf7 50%,#faf5e9ed 80%,transparent)
+}
+.frontispiece{
+ position:relative;overflow:hidden;isolation:isolate;background:#35271c;
+ box-sizing:border-box;display:block;margin:0 auto .64em;
+ aspect-ratio:1.82;border:2px solid #251d14;box-shadow:1px 2px 7px #0006;
+}
+#content .frontispiece img{margin:0;padding:0;border:0;max-width:none;position:absolute;display:block;object-fit:cover;float:none}
+#content .frontispiece img:nth-child(1){inset:0 auto auto 0;width:64%;height:64%;object-position:50% 55%}
+#content .frontispiece img:nth-child(2){inset:auto auto 0 0;width:64%;height:55%;object-position:45% 0%;clip-path:polygon(0 19%,100% 0,100% 100%,0 100%)}
+#content .frontispiece img:nth-child(3){inset:0 0 0 auto;height:100%;width:48%;object-position:50% 28%;clip-path:polygon(21% 0,100% 0,100% 100%,0 100%)}
+.frontispiece:not(.incomplete):after{
+ content:"";position:absolute;left:55.8%;width:2.4%;top:-5%;height:110%;
+ transform:skewX(-10.4deg);background:linear-gradient(90deg,#9a221b 33%,#f1e3be 33% 66%,#284737 66%);
+}
+#content .frontispiece.incomplete{display:flex}
+#content .frontispiece.incomplete img{position:static;clip-path:none;flex:1;min-width:0;height:100%}
+.frontispiece:empty{display:none}
+body.cover #content ul.choices{
+ background:linear-gradient(90deg,#fff7e342,#fff8e9f2 40%,#fff8e9f2 60%,#fff7e342),url("https://upload.wikimedia.org/wikipedia/commons/5/5f/Primero-de-mayo-hungr%C3%ADa-1919-1--ladictaturedupro00lebruoft.jpg") center 46%/cover,#ede6d8;
+ border:1px solid #514233;border-radius:2px;text-align:center;margin:0;box-shadow:0 2px 7px #0005
+}
+body.cover #content ul.choices li{padding:0;border-bottom:1px solid #61443292}
+body.cover #content ul.choices li:last-child{border-bottom:none}
+body.cover #content ul.choices a,body.cover .title-action{
+ display:block;box-sizing:border-box;width:100%;color:#810d08;
+ padding:.45em 0;line-height:1.25;text-align:center;
+ font-family:Georgia,serif;font-size:1em;text-shadow:0 1px 2px #fff;
+ background:none;border:0;cursor:pointer
+}
+body.cover #content ul.choices li:first-child a{font-weight:bold}
+body.cover #content ul.choices li:is(:hover,:focus-within){background:#fff7e38f;backdrop-filter:blur(3px)}
+body.cover.plain-paper #content ul.choices{background:#f3f3f3}
+@media(max-width:540px){
+ body.cover #page{padding-top:6vh}
+ body.cover #content h1{font-size:1.34em}
+ body.cover #content h1::before{background:linear-gradient(90deg,transparent,#f7f3e5ed 12% 88%,transparent);inset:0 -3% 0}
+ body.cover #content .cover-byline{margin:0 -3%;background:linear-gradient(90deg,transparent,#f7f3e5ed 12% 88%,transparent)}
+ body.cover #content ul.choices :is(a,button){padding:.72em 0}
+}
