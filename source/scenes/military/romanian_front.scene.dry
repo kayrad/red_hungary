@@ -1,0 +1,174 @@
+# Scene: predeal_pass
+# Scene ID: predeal
+title: The Predeal Pass
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/3/34/Tropas-rumanas-c%C3%A1rpatos--rumaniassacrific00neguuoft.png
+on-arrival: {! window.Line.recon(Q); !}
+
+= The Predeal Pass
+
+Romanian mountain troops hold the ridge above the railway at Predeal. Their guns have forced our first train to stop short of the tunnel. A second battery is coming up the road.
+
+[? if annexed = 1 : The railwaymen have been on strike since we annexed Transylvania. Soldiers now guard every bridge. ?][? if annexed = 1 and local_land = 3 : The tunnel guards have joined the tenants in demanding title to the land they farm. ?][? if guides = 0 and annexed = 0 : None of the villagers will guide us around the ridge. ?][? if guides = 1 : Local shepherds have shown us a path behind the Romanian guns. ?]
+
+[? if spent = 1 : The men from the Tisza have slept only two nights this week. ?][? if spent = 0 and rail = 2 : Our artillery has arrived at the station. ?][? if rail != 2 : Our field guns are still waiting for a train. ?]
+
+- @storm: Storm the ridge before the second battery arrives.
+- @hold: Dig in above Brașov and wait for the Romanian attack.
+- @trap: Let the advance guard into the station, then cut the line behind it.
+- @back: Take the wounded with us and withdraw to Cluj.
+
+@storm
+choose-if: r >= 3 and grain >= 1
+unavailable-subtitle: We need three battalions and enough food for the march.
+on-arrival: {! window.Line.passOrder(Q,'storm'); !}
+
+[? if passHeld = 1 : Our men reach the guns at dawn. The gunners surrender, leaving us several wagons of provisions. ?][? if passHeld = 0 : The second battery opens fire as our men climb the slope. All three battalions take heavy losses and fall back. ?][? if lostCluj = 1 : The Romanians reach Cluj before we can form a second line. ?]
+
+- @danube_route: Continue
+
+@hold
+choose-if: r >= 1 and grain >= 1 and (spent = 0 or r >= 2)
+unavailable-subtitle: We need food and a fresh battalion, or two if the men are exhausted.
+on-arrival: {! window.Line.passOrder(Q,'hold'); !}
+
+[? if passHeld = 1 : Heavy rain delays the attack long enough for our men to dig in. The Romanian infantry fails to dislodge them. ?][? if passHeld = 0 : The tunnel guards let the Romanians through. The railwaymen take the first battalion all the way to Cluj, where the garrison surrenders. ?]
+
+- @danube_route: Continue
+
+@trap
+choose-if: guides = 1 and spent = 0 and votes > 1 and r > 0
+unavailable-subtitle: We need local guides, rested troops, a reserve battalion and union support.
+on-arrival: {! window.Line.passOrder(Q,'trap'); !}
+
+The railwaymen stop the ammunition train while our reserves occupy the tunnel. The Romanian advance guard surrenders when its cartridges run out.
+
+- @danube_route: Continue
+
+@back
+on-arrival: {! window.Line.passOrder(Q,'back'); !}
+
+The wounded leave on the last train for Cluj. Romanian troops take the pass and the railway to Ploiești.
+
+- @danube_route: Continue
+
+# Scene: bucharest_garrison
+# Scene ID: step12
+# Heading: The Bucharest garrison
+# Story: The Romanians hold the pass at Predeal. In Bucharest the garrison has disarmed the strike committee. The government is willing to discuss an exchange of prisoners.
+# Story_2: The Bucharest strike committee has denounced our annexation of Transylvania. It now takes two battalions just to keep the line to Cluj open.
+# Story_3: The Romanian army has ordered its reserves to Iași. Railwaymen in Bucharest are holding up the troop trains while the unions call a workers' congress.
+# Story_4: Our gunners are loading their equipment onto a train in Cluj.
+# Story_5: The strikers are living on food sent in from the villages.
+# Story_6: Our officers have asked for troop trains. The depot has no engines to spare.
+#
+# Choice_1: Support the workers' congress in Bucharest.
+# Result_1: At roll call the soldiers elect delegates to the congress. That evening the congress proclaims the Romanian Socialist Republic.
+# Blocked_1: Romanian troops hold Predeal Pass.
+# Blocked_1_2: The Whites still hold the crossing at Szolnok.
+# Blocked_1_3: We have no contact with the Romanian strike committee.
+# Blocked_1_4: The Romanian unions refuse to cooperate while our troops occupy the border districts.
+# Blocked_1_5: The congress insists on an elected council in Transylvania.
+# Blocked_1_6: The Romanian organizers need a newspaper of their own.
+# Blocked_1_7: The delegates need a union train or an escort from Soviet Ukraine.
+# Blocked_1_8: The delegates object to our demands in Transylvania.
+#
+# Choice_2: Send troops from Cluj through Predeal to Bucharest.
+# Result_2: Our troops occupy the stations in Bucharest. The delegates refuse to convene the congress until our men leave.
+# Blocked_2: The road through Predeal is cut.
+# Blocked_2_2: The garrison in Cluj cannot spare the men.
+# Blocked_2_3: We need a base in Transylvania.
+# Blocked_2_4: We have no Romanian railwaymen to guide the army.
+# Blocked_2_5: We need army trains or supplies from Soviet Ukraine.
+# Blocked_2_6: The Whites are too close to Budapest.
+#
+# Choice_3: Sign an armistice and exchange prisoners with Romania.
+# Result_3: The first prisoners come home by train. At Szeged the National Army announces that it will keep fighting.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/8/8c/1919_-_Regimentul_27_Infanterie_in_fata_Palatului_Parlamentului_din_Budapesta.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: romanian_fields if ro >= 2 and ended = 0; danube_route if ro < 2 or ended = 1
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: romanian_fields if ro >= 2 and ended = 0; danube_route if ro < 2 or ended = 1
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: romanian_fields if ro >= 2 and ended = 0; danube_route if ro < 2 or ended = 1
+
+# Decision rules
+bill('August 1921',F,'ro','red-soldiers-advance-2',story.step12.Heading,
+q.passBattle&&!q.passHeld?story.step12.Story:q.annexed?story.step12.Story_2:(story.step12.Story_3+' ')+(rail===2?story.step12.Story_4:rail===3||q.kitchens?story.step12.Story_5:story.step12.Story_6),
+opt(story.step12.Choice_1,{ro:3,grain:g-3,r:r-1},story.step12.Result_1,q.passBattle&&!q.passHeld?story.step12.Blocked_1:d<2?story.step12.Blocked_1_2:!ro?story.step12.Blocked_1_3:q.partition===2?story.step12.Blocked_1_4:tr!==3?story.step12.Blocked_1_5:!press?story.step12.Blocked_1_6:!link&&rail!==3?story.step12.Blocked_1_7:hostile?story.step12.Blocked_1_8:bread(3)||troops()),
+opt(story.step12.Choice_2,{ro:2,r:r-4,grain:g-2},story.step12.Result_2,q.passBattle&&!q.passHeld?story.step12.Blocked_2:q.annexed&&r<6?story.step12.Blocked_2_2:tr<2?story.step12.Blocked_2_3:!ro?story.step12.Blocked_2_4:!link&&rail!==2?story.step12.Blocked_2_5:d<1?story.step12.Blocked_2_6:troops(4)||bread(2)),
+opt(story.step12.Choice_3,{ro:0,eastTruce:1,r:r+(q.passBattle&&!q.passHeld?0:2),grain:g+1},story.step12.Result_3))
+
+# Scene: royal_counterattack
+# Scene ID: iasi
+title: The royal counterattack
+new-page: true
+on-arrival: {! Q.clujGuard = window.Line.holdsCluj(Q) ? 1 : 0; !}
+face-image: https://upload.wikimedia.org/wikipedia/commons/1/1b/Romanian_troops_at_Marasesti_in_1917.jpg
+
+= The royal counterattack
+
+Three trains carrying royal troops have left Iași. The first is due tonight at Ploiești, the junction on the line to Bucharest.
+
+[? if kitchens = 1 : The women from our relief kitchens are serving soup to the pickets at the station. ?][? if kitchens = 0 and ro = 3 : The engine crews ask how their families will get bread during a strike. ?][? if ro = 2 : When our officers ask the railwaymen for help, the men ask how long we intend to occupy Bucharest. ?]
+
+[? if clujGuard = 0 : The commander at Cluj has no men to send to the passes. ?][? if clujGuard = 1 : Local guards have taken up positions in the passes leading to Cluj. ?]
+
+- @army: Bring the guns down from Brașov.
+- @strike: Ask the railwaymen to stop the trains.
+- @retreat: Withdraw from Bucharest by rail.
+
+@army
+choose-if: {! return !window.Line.counter(Q)[0].why; !}
+unavailable-subtitle: We cannot supply the guns in time.
+on-arrival: {! window.Line.resolveCounter(Q,'army'); !}
+
+Our men get the guns into position just as the first train arrives. The royal troops scatter under fire and retreat toward Iași.
+
+With the junction in our hands, we cut off supplies to the Whites at Szeged. The garrison surrenders.
+
+- @danube_route: Continue
+
+@strike
+choose-if: {! return !window.Line.counter(Q)[1].why; !}
+unavailable-subtitle: We lack the local backing for a railway strike.
+on-arrival: {! window.Line.resolveCounter(Q,'strike'); !}
+
+Our patrols block the road to Ploiești while the engine crews leave the troop trains on a siding. By morning most of the conscripts are walking home.
+
+The last train carrying supplies to the Whites never leaves the yard. Cut off from Romania, the garrison at Szeged surrenders.
+
+- @danube_route: Continue
+
+@retreat
+on-arrival: {! window.Line.resolveCounter(Q,'retreat'); !}
+
+The royal army retakes Bucharest. [? if lostCluj = 1 : Our troops abandon Cluj as well. ?][? if lostCluj = 0 : The local guards hold the passes into Transylvania. ?] Meanwhile the Whites advance along the Tisza.
+
+- @danube_route: Continue

@@ -1,24 +1,11 @@
 {
-  "name": " social_democracy_alternate_history",
-  "version": "0.11.1",
-  "description": "Building the game:",
-  "main": "out/html/index.html",
+  "name": "red-hungary",
+  "version": "0.1.0",
   "scripts": {
-    "dendrynexus": "dendrynexus"
+    "dendrynexus": "node -r ./prepare-scenes.cjs ./node_modules/dendrynexus/lib/cli/main.js",
+    "build": "npm run dendrynexus -- make-html --pretty --force && node -e \"require('fs').copyFileSync('out/game.json','out/html/game.json')\""
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://aucchen@github.com/aucchen/social_democracy_alternate_history.git"
-  },
-  "keywords": [],
-  "author": "Autumn Chen",
-  "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/aucchen/social_democracy_alternate_history/issues"
-  },
-  "homepage": "https://github.com/aucchen/social_democracy_alternate_history",
   "dependencies": {
-    "dendrynexus": "github:aucchen/dendrynexus",
-    "parliament-svg": "^3.0.0"
+    "dendrynexus": "github:aucchen/dendrynexus#aa4287ed2c03940c52b190c0a8c102b795ac1c79"
   }
 }

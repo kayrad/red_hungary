@@ -1,0 +1,59 @@
+# Display: date
+
+(..1) October 1918
+(2..2) November 1918
+(3..3) December 1918
+(4..4) January 1919
+(5..5) February 1919
+(6..6) March 1919
+(7..7) April 1919
+(8..8) May 1919
+(9..9) June 1919
+(10..10) July 1919
+(11..) August 1919
+
+# Display: session
+
+(1..1) September 1919
+(2..2) December 1919
+(3..3) April 1920
+(4..4) July 1920
+(5..5) August 1920
+(6..6) March 1921
+(7..7) October 1921
+(8..8) May 1922
+(9..9) January 1923
+(10..10) October 1923
+(11..11) December 1923
+
+# Display: dissent
+
+
+(..4.999) very low
+(4.999..14.999) low
+(14.999..30.999) medium
+(30.999..49.999) high
+(49.999..) very high
+
+# Display: strength
+
+
+(0..10) weak
+(10..25) moderate
+(25..40) strong
+(40..60) very strong
+(60..) dominant
+
+# Display: level
+
+(..1.999) very low
+(2..3.999) low
+(4..6.999) medium
+(7..8.999) high
+(9..) very high
+
+# Display: risk
+
+(..2) düşük
+(3..5) orta
+(6..) yüksek
