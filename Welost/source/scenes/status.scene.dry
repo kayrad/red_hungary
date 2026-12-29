@@ -1,0 +1,33 @@
+title: Status
+new-page: true
+is-special: true
+
+= Status
+
+Date: [+ step : date +]
+
+Actions left this month: [+ actions_left +]
+
+Internal dissent: [+ dissent_percent : dissent +]
+
+= Public support
+
+Labor support: [+ workers : level +]
+
+Peasant support: [+ peasants : level +]
+
+= Government
+
+Democratic legitimacy: [+ legitimacy : level +]
+
+Entente relations: [+ entente : level +]
+
+Armed strength: [+ army : level +]
+
+Order and food supply: [+ order : level +]
+
+= Communists
+
+KMP strength: [+ kmp : level +]
+
+[? if sd_influence > 0 : Social Democratic influence in the Soviet Republic: [+ sd_influence : level +] ?]

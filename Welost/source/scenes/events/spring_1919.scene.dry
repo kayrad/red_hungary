@@ -1,0 +1,197 @@
+# Scene: land_reform
+# Scene ID: e_land
+title: The Land Question
+face-image: https://upload.wikimedia.org/wikipedia/commons/7/74/K%C3%A1rolyi_Mih%C3%A1ly.jpg
+subtitle: The estates
+new-page: true
+
+= The Land Question
+
+In January, Károlyi becomes President of the Republic, and Dénes Berinkey forms a new government. The peasants want land, and the agricultural laborers on the large estates want to be paid. A great deal of the land is not being planted. Most of it belongs to a small number of aristocratic families and to the Catholic Church.
+
+Károlyi has said that he will divide his own estate at Kápolna. The government has not decided what to do with the rest. Within our party, some want to give the land to the peasants, and others want to keep the large estates intact as cooperatives.
+
+- @distribute: Break up the large estates and give the land to the peasants.
+- @coop: Keep the large estates together, and turn them into cooperatives and state farms.
+- @delay: Postpone the decision until the Constituent Assembly meets.
+
+@distribute
+on-arrival: center_strength += 5; peasants += 3; workers -= 1; land = 1; left_dissent += 6; center_dissent += 2
+
+Peasants who have never been to a party meeting come to our offices to register for a plot. Some of our comrades in the factories doubt that the new landowners will ever vote for socialism.
+
+- @work: Continue
+
+@coop
+choose-if: left_strength >= 30
+unavailable-subtitle: The Left lacks the support to carry this motion.
+on-arrival: left_strength += 5; peasants -= 1; workers += 1; land = 2; right_dissent += 4; left_dissent -= 3
+
+The farm workers’ unions welcome our plan to keep the estates together as cooperatives and state farms. In the villages the peasants ask what became of the land Károlyi promised them.
+
+- @work: Continue
+
+@delay
+choose-if: right_strength >= 25
+unavailable-subtitle: The Right lacks the support to carry this motion.
+on-arrival: right_strength += 5; legitimacy += 1; peasants -= 1; land = 0; right_dissent -= 3; left_dissent += 4
+
+We leave the question to the Constituent Assembly. With spring sowing only a few weeks away, the peasants still don’t know whose land they will be working.
+
+- @work: Continue
+
+# Scene: nepszava
+# Scene ID: e_hunger
+title: Violence at Népszava
+face-image: https://www.marxists.org/subject/art/posters/hungary/work.jpg
+subtitle: Winter in Budapest
+new-page: true
+
+= Violence at Népszava
+
+The winter is a hard one. Most of the coal mines are in territory occupied by Czechoslovak troops, so there is no heating in the cities and many factories are closed. Unemployment is rising and the lines for bread are getting longer. The Communists are organizing demonstrations of the unemployed.
+
+On February 20, a Communist demonstration marches on the *Népszava* building, which houses our party's newspaper. Shots are fired between the demonstrators, the newspaper's staff and the police, and several people are killed. The next day, Béla Kun and other Communist leaders are arrested. Newspapers report that detectives beat Kun in custody.
+
+- @fair: Protest the treatment of Kun in custody, and demand that the Communists be given a public trial.
+- @crack: Support the police, and ask the government to ban the Communist Party.
+- @deal: Arrange for some of our leaders to meet with Kun in prison.
+
+@fair
+on-arrival: center_strength += 5; legitimacy += 1; kmp += 1; kun_policy = 0; left_dissent -= 4; right_dissent += 4
+
+We protest the beating of prisoners and demand a public trial for the Communist leaders. The statement strengthens our reputation as a party that respects the law, but the right-wing press and our own right wing accuse us of defending the people who attacked our newspaper.
+
+- @work: Continue
+
+@crack
+choose-if: right_strength >= 35
+unavailable-subtitle: The Right lacks the support to carry this motion.
+on-arrival: right_strength += 5; kmp -= 1; order += 1; workers -= 1; kun_policy = 2; right_dissent -= 4; left_dissent += 10; left_strength -= 2; right_strength += 2
+
+We ask the government to ban the Communist Party, and the police arrest more of its organizers. The Communists lose most of their organization in Budapest. In the working-class districts, people are saying that the Social Democrats have sided with the police. The Communists will remember it, and the left wing of the party is outraged.
+
+How do we explain our position?
+
+- @crack_communists: The Communists provoked the violence, and the government had to respond.
+- @crack_police: The police went too far, but the Communist Party still cannot be allowed to organize armed demonstrations.
+- @crack_silent: We make no further statement.
+
+@crack_communists
+on-arrival: legitimacy += 1; right_dissent -= 2
+
+We publish a statement blaming the Communists for the violence. The Károlyi government and the liberal press quote it approvingly.
+
+- @work: Continue
+
+@crack_police
+on-arrival: workers += 1; center_dissent += 3; right_dissent += 4
+
+We stand by the ban and condemn the beating of prisoners. In the working-class districts many take our statement as an admission that the arrests were a mistake.
+
+- @work: Continue
+
+@crack_silent
+on-arrival: kmp += 1; center_dissent += 4
+
+We say nothing. The Communists circulate their account of the arrests, and the printers ask why we have left them to answer it alone.
+
+- @work: Continue
+
+@deal
+choose-if: left_strength >= 25
+unavailable-subtitle: The Left lacks the support to carry this motion.
+on-arrival: left_strength += 5; kun_contact = 1; right_dissent += 10; center_dissent += 3; left_dissent -= 4
+
+Two members of the executive visit Kun at the Margit Boulevard prison after dark. By the next party meeting Garami has heard of the visit and wants to know who authorized it.
+
+- @work: Continue
+
+# Scene: vix_note
+# Scene ID: e_vix
+title: The Vix Note
+face-image: https://www.marxists.org/subject/art/posters/hungary/brother-help-1.jpg
+subtitle: The Entente's demands
+new-page: true
+
+= The Vix Note
+
+On March 20, the Entente's representative in Budapest, Lieutenant Colonel Fernand Vix, delivers a note to the Károlyi government. The Entente demands that our army give up more of eastern Hungary to make way for a neutral zone. Few people in Budapest expect us to get the land back.
+
+Károlyi refuses to accept the terms. His government is resigning and we have been asked to form a new one. Can we govern alone? The Communist leaders are still in prison, but they have considerable support among the soldiers and the unemployed in Budapest.
+
+[? if right_strength > left_strength and right_strength > center_strength : Garami says that it would be suicide to rely on Russia against the Entente. ?][? if left_strength > right_strength and left_strength > center_strength : Landler and the factory delegates want us to reach an agreement with Kun. ?]
+
+- @sd_gov: Form a Social Democratic government on our own, and keep negotiating with the Entente.
+- @conditional: Merge with the Communists, on the condition that they accept a national assembly, the right of village assemblies to settle land disputes, and limits on the use of terror.
+- @unconditional: Merge with the Communists without conditions. Only Russia and a Red Army can save the country now.
+- @refuse: Refuse to take power, and call for elections to a Constituent Assembly.
+
+@sd_gov
+choose-if: (entente >= 2 and legitimacy >= 3 and (right_strength + center_strength) >= 55) and right_strength >= 25
+unavailable-subtitle: We need a strong Right, a working majority with the Center, and enough standing at home and with the Entente.
+on-arrival: right_strength += 5; path = 1; path_sd = 1; sd_influence = 0; left_dissent += 15; right_dissent -= 5; center_dissent += 3
+
+The party executive decides in less than a day. We form a government of our own, with Kunfi, Garami, Böhm and Garbai dividing the ministries. The Communist leaders remain in prison.
+
+While we wait for an answer from the Entente, the Left presses the new government to release Kun and his comrades.
+
+- @work: Continue
+
+@conditional
+on-arrival: {!
+Q.center_strength += 5;
+Q.path = 2;
+Q.path_sd = 0;
+var infl = 5;
+if (Q.unity >= 7) { infl += 1; }
+if (Q.kun_contact >= 1) { infl += 1; }
+if (Q.kmp >= 6) { infl -= 2; }
+if (Q.kun_policy == 2) { infl -= 1; }
+Q.sd_influence = infl;
+Q.workers += 1;
+Q.legitimacy -= 1;
+Q.entente -= 2;
+Q.army += 1;
+Q.right_dissent += 8;
+Q.left_dissent -= 3;
+!}
+
+On March 21, our leaders go to the prison and draw up a merger agreement with Kun. The merged party is called the Hungarian Socialist Party, and the new government is the Revolutionary Governing Council. Sándor Garbai is its president, but Kun, as Commissar for Foreign Affairs, is clearly the man in charge.
+
+Kun signs our conditions. Garami refuses to serve in the new government.
+
+- @work: Continue
+
+@unconditional
+choose-if: left_strength >= 35 and left_strength > right_strength and left_strength > center_strength
+unavailable-subtitle: The Left needs more support and must lead the party.
+on-arrival: {!
+Q.path = 3;
+Q.path_sd = 0;
+Q.sd_influence = 2;
+Q.army += 2;
+Q.workers += 1;
+Q.entente -= 2;
+Q.legitimacy -= 1;
+Q.right_dissent += 20;
+Q.center_dissent += 8;
+Q.left_dissent -= 10;
+Q.left_strength += 5;
+Q.right_strength -= 4;
+!}
+
+On March 21, the merger agreement is only a few lines long. The Hungarian Soviet Republic is proclaimed, and the prison where Kun and the other Communists are held becomes a cabinet room within a few hours. We have several seats on the Governing Council.
+
+We begin recruiting for a Red Army and ask Russia for help. The Entente has stopped talking to us. Garami and the right wing of the party say that they will not take part in it.
+
+- @work: Continue
+
+@refuse
+on-arrival: right_strength += 5; path = 4; path_sd = 1; sd_influence = 0; legitimacy += 1; order -= 1; kmp += 2; left_dissent += 8; center_dissent += 5; right_dissent -= 5
+
+We decline to form a government and call for elections to a Constituent Assembly. Károlyi has left office and the Communists are out in the streets demanding power for the councils.
+
+For a day Budapest has no government.
+
+- @work: Continue

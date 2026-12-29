@@ -1,0 +1,496 @@
+# Scene: mezohegyes
+# Scene ID: step1
+# Heading: The estate at Mezőhegyes
+# Story: The farmworkers at Mezőhegyes have divided the estate among themselves. The commissar wants us to put him back in charge.
+#
+# Choice_1: Give each family title to its plot.
+# Result_1: We have lent the families seed grain. They agree to supply Budapest after each harvest.
+#
+# Choice_2: Let the workers elect a board to run the estate.
+# Result_2: The workers have agreed to keep the estate together. Their union will hire the harvest hands.
+#
+# Choice_3: Return the estate to the Commissariat of Supply.
+# Result_3: The army has taken the grain in the barns. The farmworkers are on strike.
+#
+title: [Heading]
+new-page: true
+face-image: https://www.marxists.org/subject/art/posters/hungary/take-it.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+# Decision rules
+bill('November 1919',C,'B','work',story.step1.Heading,
+story.step1.Story,
+opt(story.step1.Choice_1,{land:1,grain:g-1},story.step1.Result_1,bread()),
+opt(story.step1.Choice_2,{land:2,votes:v+2},story.step1.Result_2),
+opt(story.step1.Choice_3,{land:3,grain:g+3,votes:v-1},story.step1.Result_3))
+
+# Scene: winter_timetable
+# Scene ID: step2
+# Heading: The winter timetable
+# Story: We have enough engines for the mail train and two freight trains a day. The army wants both freight trains. How are we to feed the cities?
+#
+# Choice_1: Reserve the morning train for the markets.
+# Result_1: The milk trains now reach Budapest before the markets open.
+#
+# Choice_2: Give troop trains priority.
+# Result_2: Two battalions have arrived from the west. The milk trains wait at every junction.
+#
+# Choice_3: Let the depot committees set the timetable.
+# Result_3: The railway union has agreed to Sunday work. The first train took grain to the northern districts.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/5/5c/M%C3%A1v_Class_601_1914.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+# Decision rules
+bill('January 1920',C,'B','railway-workers-1',story.step2.Heading,
+story.step2.Story,
+opt(story.step2.Choice_1,{rail:1,grain:g+1},story.step2.Result_1),
+opt(story.step2.Choice_2,{rail:2,r:r+2,votes:v-1},story.step2.Result_2),
+opt(story.step2.Choice_3,{rail:3,votes:v+2,grain:g-1},story.step2.Result_3,bread()))
+
+# Scene: factory_elections
+# Scene ID: step9
+# Heading: Factory elections
+# Story: The Communists want a single list of candidates for each factory council. At the metalworks, two of our own members are running for the same seat.
+#
+# Choice_1: Insist on a secret ballot in every shop.
+# Result_1: Our union delegates have won several more seats on the factory councils.
+#
+# Choice_2: Accept a joint list if we can run the food depots.
+# Result_2: The depots are in our hands. Three of our branches refuse to endorse the list.
+#
+# Choice_3: Let each union draw up its own list.
+# Result_3: The unions now print their election papers in several languages.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/c/c0/Enemy_Activities_-_Miscellaneous_-_The_Hungarian_Revolution._Automobile_loaded_with_revolutionists_dashing_through_streets_of_Budapest_-_NARA_-_31480144_%28cropped%29.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+# Decision rules
+bill('February 1921',C,'B','may-day-hungary',story.step9.Heading,
+story.step9.Story,
+opt(story.step9.Choice_1,{votes:v+2,ballot:1},story.step9.Result_1),
+opt(story.step9.Choice_2,{grain:g+3,votes:v-1,ballot:2},story.step9.Result_2),
+opt(story.step9.Choice_3,{ballot:3,press:1,votes:v+1},story.step9.Result_3))
+
+# Scene: medical_supplies
+# Scene ID: step15
+# Heading: Supplies for the hospitals
+# Story: Medicine for the Budapest hospitals has been sitting in the freight yard for eleven days. The depot committees blame the army for taking the engines they set aside for the hospitals.
+# Story_2: Two winters ago we gave the committees the right to set the timetable.
+#
+# Choice_1: Give the depot committees a seat on the Council.
+# Result_1: The crews have agreed to run a Sunday train with medicine and food for the sick.
+#
+# Choice_2: Run a daily train for the hospitals and markets.
+# Result_2: The first train brought medicine to the hospitals and flour to the city bakeries.
+#
+# Choice_3: Reserve the express for the army.
+# Result_3: Reinforcements have reached the frontier. The hospitals are still waiting.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/6/67/Ganz_engine_Valtellina.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+# Decision rules
+bill('February 1922',C,'B','railway-workers-1',story.step15.Heading,
+story.step15.Story+(q.depotPledge?(' '+story.step15.Story_2):''),
+opt(story.step15.Choice_1,{rail:3,votes:v+2,grain:g-1},story.step15.Result_1,bread()),
+opt(story.step15.Choice_2,{rail:1,grain:g+2},story.step15.Result_2),
+opt(story.step15.Choice_3,{rail:2,r:r+2,votes:v-1},story.step15.Result_3))
+
+# Scene: rail_strike
+# Scene ID: railstrike
+title: The railwaymen’s strike
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/6/66/M%C3%81V_Class_601_steam_engine.jpg
+
+= The railwaymen’s strike
+
+Railwaymen at the Eastern Station have stopped a troop train. Passenger trains and food shipments are still getting through.
+
+[? if depotPledge = 1 and rail = 2 : Two timetables hang in the station. The crews follow the one their committee signed. The officers insist on the one from the War Commissariat. ?][? if strikeLeader = 1 : Landler and the men who left the party with him are on the picket line. ?][? if petition = 3 : The strikers want the police out of the union offices. ?][? if massMeetings = 1 : The crews have called a mass meeting. During the revolution our own paper urged them to do just that. ?]
+
+- @act1: Send Landler to negotiate priority for food trains.
+- @act2: Send the oldest conscripts home and let the crews set the timetable.
+- @act3: Order the garrison to clear the platforms.
+- @act4: Let the workshops vote on the strike.
+
+@act1
+choose-if: landler_advisor = 1 and left_out = 0
+unavailable-subtitle: Landler is not on the executive.
+on-arrival: {! window.Line.domestic(Q,1); !}
+go-to: danube_route
+
+@act2
+choose-if: r > 0
+unavailable-subtitle: We have no reservists to send home.
+on-arrival: {! window.Line.domestic(Q,2); !}
+go-to: danube_route
+
+@act3
+choose-if: r > 0
+unavailable-subtitle: The garrison has gone to the front.
+on-arrival: {! window.Line.domestic(Q,3); !}
+go-to: danube_route
+
+@act4
+on-arrival: {! window.Line.domestic(Q,4); !}
+go-to: danube_route
+
+# Scene: occupation_costs
+# Scene ID: step17
+# Heading: The cost of occupation
+# Story: The towns in {places} want us to pay for quartering our troops.
+# Story_2: The councils in {places} are ready to hold elections if we withdraw.
+# Story_4: The local unions refuse to register voters while our troops are there.
+# Story_5: We still owe the towns money for housing our troops. Some teachers have gone without pay since March.
+#
+# Choice_1: Withdraw from {places} and hold local elections.
+# Choice_1_3: Withdraw the garrisons and hold elections.
+# Result_1: Our troops have come home.
+# Result_1_2: The new assembly proclaimed the Romanian Socialist Republic.
+# Result_1_3: The new councils will choose their own delegates.
+# Blocked_1: No local council is ready to hold elections.
+#
+# Choice_2: Grant the miners’ petition for a council in Cluj.
+# Result_2: The miners have reopened the council offices in Cluj. Some of our delegates object.
+# Blocked_2: Royal troops hold the council offices.
+# Blocked_2_2: The miners need newspapers in their own language and help from the Romanian relief committees.
+#
+# Choice_3: Pay the town workers their back wages.
+# Result_3: The teachers are back at work. The towns will wait for the rest of the money.
+#
+# Choice_4: Make the towns feed our troops.
+# Choice_4_2: Borrow grain from the districts until the fall harvest.
+# Result_4: Our troops have emptied the town granaries. The mayors have lodged a protest.
+# Result_4_2: The districts have sent the grain. The millers have recalled their delegate.
+#
+# Choice_5: Repeal the annexation and restore the local councils.
+# Result_5: The prefect and the garrison have left Cluj. The Nationalists walked out when the local delegates took their seats.
+# Blocked_5: We would lose our majority.
+# Blocked_5_2: The courts in Cluj have yet to settle the land claims.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/c/cf/Postal_card_of_the_Lipscani_Street_around_1900.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+- @a3: [Choice_4]
+- @a4: [Choice_5]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+@a3
+view-if: {! return !window.Line.card(Q).choices[3].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[3].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,3); !}
+go-to: danube_route
+
+
+@a4
+view-if: {! return !window.Line.card(Q).choices[4].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[4].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,4); !}
+go-to: danube_route
+
+
+@cluj_vote
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/3/35/Kolozsvar1900.jpg
+
+= The Cluj congress
+
+The delegates in Cluj have voted to join the Romanian Socialist Republic. They want Bucharest to let the towns and villages run their schools and elect their judges.
+
+[? if partition > 0 : The council in Sibiu supports the Romanian claim to the northern districts. ?][? if partium > 0 : Bucharest also claims the towns along the border railway. ?][? if annexed = 1 : Our prefect wants to know whether to pack up the county records. ?]
+
+- @retain: Keep the current borders.
+- @join_ro: Let Transylvania join Romania.
+
+@retain
+on-arrival: {! window.Line.settlement(Q,false); !}
+go-to: danube_route
+
+@join_ro
+view-if: {! return window.Line.canTransfer(Q); !}
+on-arrival: {! window.Line.settlement(Q,true); !}
+go-to: danube_route
+
+# Decision rules
+bill('June 1922',D,crowd[0]||free[0]||'B','brother-help-1',story.step17.Heading,
+crowd.length?story.step17.Story.replace('{places}',list(crowd))+' '+(eligible.length?story.step17.Story_2.replace('{places}',list(eligible)):story.step17.Story_4):story.step17.Story_5,
+opt(eligible.length?story.step17.Choice_1.replace('{places}',list(eligible)):story.step17.Choice_1_3,{...Object.fromEntries(eligible.map(k=>[k,3])),r:r+eligible.length,grain:g-eligible.length},(story.step17.Result_1+' ')+(eligible.includes('ro')?(story.step17.Result_1_2+' '):'')+story.step17.Result_1_3,!eligible.length?story.step17.Blocked_1:bread(eligible.length),!crowd.length),
+opt(story.step17.Choice_2,{tr:3,votes:v-1},story.step17.Result_2,q.lostCluj?story.step17.Blocked_2:!q.kitchens||!press?story.step17.Blocked_2_2:'',!!tr),
+opt(story.step17.Choice_3,{grain:g-1,votes:v+2},story.step17.Result_3,bread()),
+opt(crowd.length?story.step17.Choice_4:story.step17.Choice_4_2,{votes:v-1,grain:g+(crowd.length?2:1)},crowd.length?story.step17.Result_4:story.step17.Result_4_2),
+opt(story.step17.Choice_5,{annexed:0,tr:3,office:0,borderTrouble:0,votes:v-2,r:r+1,nationalDissent:(q.nationalDissent||0)+28},story.step17.Result_5,v<=2?story.step17.Blocked_5:q.local_land===3?story.step17.Blocked_5_2:'',!q.annexed))
+
+# Scene: csepel
+# Scene ID: step22
+# Heading: The siding at Csepel
+#
+# Heading_2: The engines at Csepel
+# Story: The oil train from Ploiești and the mechanics from Brno are due at Csepel the same morning. The city wants the only free siding for flour deliveries.
+# Story_2: The oil workers in Ploiești will send us a trainload of fuel if we return the empty tank cars. The city wants the siding for flour deliveries.
+# Story_3: Mechanics from Brno can repair our armored train at Csepel. The city wants the shops to work on freight engines.
+# Story_4: The Csepel shops can have two engines ready by June. Budapest wants both for the flour trains.
+#
+# Choice_1: Take the Romanian fuel for our armored cars.
+# Result_1: The armored cars have full tanks. The empty tank cars are on their way back to Ploiești.
+#
+# Choice_2: Have the Brno mechanics repair the armored train.
+# Result_2: The armored train has left the repair shop under its own power.
+#
+# Choice_3: Give the flour trains priority.
+# Result_3: The Budapest bakeries have received a fresh supply of flour.
+#
+# Choice_4: Ask the depot committees to organize a night shift.
+# Result_4: The crews have put together a relief train. The union wants to know when we will pay for the extra hours.
+# Blocked_4: The railway unions must control the timetable.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/f/f3/V50.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+- @a3: [Choice_4]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+@a3
+view-if: {! return !window.Line.card(Q).choices[3].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[3].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,3); !}
+go-to: danube_route
+
+# Decision rules
+bill('May 1923',D,oil?'ro':fitters?'cz':'B','railway-workers-1',oil||fitters?story.step22.Heading:story.step22.Heading_2,
+oil&&fitters?story.step22.Story:oil?story.step22.Story_2:fitters?story.step22.Story_3:story.step22.Story_4,
+opt(story.step22.Choice_1,{aid:1},story.step22.Result_1, '',!oil),
+opt(story.step22.Choice_2,{aid:2},story.step22.Result_2, '',!fitters),
+opt(story.step22.Choice_3,{grain:g+2},story.step22.Result_3),
+opt(story.step22.Choice_4,{aid:3,votes:v-1},story.step22.Result_4,rail!==3?story.step22.Blocked_4:'',oil&&fitters))
+
+# Scene: veterans
+# Scene ID: step24
+# Heading: Back pay for the veterans
+# Story: The veterans have come to the union hall to collect their back pay. Some still carry vouchers from the imperial army.
+#
+# Choice_1: Honor the vouchers at the union stores.
+# Result_1: The veterans have taken most of their pay in flour. Several stores have run out.
+#
+# Choice_2: Offer the reservists paid work on the levees.
+# Result_2: The first men left the barracks this morning to repair the levees along the Danube.
+#
+# Choice_3: Put off payment until the next congress.
+# Result_3: The veterans are running their own candidates against ours in the factory elections.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/7/7a/RomanianSoldiersFeedingCiviliansInBudapest.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+# Decision rules
+bill('September 1923',C,'B','may-day-hungary',story.step24.Heading,
+story.step24.Story,
+opt(story.step24.Choice_1,{grain:g-2,votes:v+2},story.step24.Result_1,bread(2)),
+opt(story.step24.Choice_2,{r:r-1,votes:v+1},story.step24.Result_2,troops()),
+opt(story.step24.Choice_3,{votes:v-2},story.step24.Result_3))

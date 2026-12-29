@@ -1,0 +1,312 @@
+# Scene: cluj_press
+# Scene ID: step6
+# Heading: The Cluj printing works
+# Story: The miners in Cluj have voted to print their union paper in Hungarian and Romanian. They can pay the printers out of their dues if we buy the type. An army column in Oradea is waiting for orders to march on Cluj.
+#
+# Choice_1: Buy the type for the miners.
+# Result_1: The first issue carries an appeal from the Romanian unions.
+#
+# Choice_2: Send troops from Oradea to occupy Cluj.
+# Result_2: We hold the prefecture at Cluj. The unions have asked how long the army intends to stay.
+#
+# Choice_3: Stick to buying coal from the miners.
+# Result_3: The bakeries have enough fuel to work a second shift.
+#
+title: [Heading]
+new-page: true
+face-image: https://www.marxists.org/subject/art/posters/hungary/literacy-1.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+# Decision rules
+bill('August 1920',D,'tr','brother-help-1',story.step6.Heading,
+story.step6.Story,
+opt(story.step6.Choice_1,{tr:1,press:1,grain:g-1},story.step6.Result_1,bread()),
+opt(story.step6.Choice_2,{tr:2,r:r-2},story.step6.Result_2,troops(2)),
+opt(story.step6.Choice_3,{votes:v+1,grain:g+1},story.step6.Result_3))
+
+# Scene: transylvanian_question
+# Scene ID: step11
+# Heading: The Transylvanian question
+# Story: Our commandant in Cluj has been invited to a meeting of the miners and small farmers. They have asked him to turn the town over to an elected council.
+# Story_2: Delegates from the towns and villages of Transylvania are meeting in Cluj. They have agreed to elect a council. Whether it should answer to Budapest is still in dispute.
+#
+# Choice_1: Recognize an independent Transylvanian republic within its present borders.
+# Result_1: The new council in Cluj has published its first decrees in Romanian, Hungarian and German.
+# Blocked_1: None of the local unions can organize the vote.
+#
+# Choice_2: Put the army in charge of Cluj.
+# Result_2: Our officers moved into the town hall. The unions now meet in private.
+#
+# Choice_3: Let the local unions settle the question without us.
+# Result_3: The Romanian unions have reopened the miners’ hall in Cluj and sent a delegate to Budapest.
+#
+# Choice_4: Annex the whole region, from the Banat to Maramureș.
+# Result_4: Our new prefect took over the district offices and the grain stores. The local councils resigned.
+#
+# Choice_5: Look at the proposed borders.
+# Result_5: Hungary took Cluj and Székelyföld. The southern council moved to Sibiu. A battalion stayed behind to guard the railway.
+# Result_5_2: The line from Oradea to Satu Mare now runs entirely in Hungary. Cluj remains the seat of the Transylvanian council.
+# Result_5_3: Our troops entered Arad. The delegates from the surrounding villages walked out of the meeting in Cluj.
+# Blocked_5: We have no local delegates to arrange the vote.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/3/34/1915_Kolozsvar_30filler_paire_Transylvania.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+- @a3: [Choice_4]
+- @a4: [Choice_5]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: cluj_land if tr = 2 and ended = 0; predeal if tr = 3 and ended = 0; danube_route if tr < 2 or ended = 1
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: cluj_land if tr = 2 and ended = 0; predeal if tr = 3 and ended = 0; danube_route if tr < 2 or ended = 1
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: cluj_land if tr = 2 and ended = 0; predeal if tr = 3 and ended = 0; danube_route if tr < 2 or ended = 1
+
+
+@a3
+view-if: {! return !window.Line.card(Q).choices[3].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[3].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,3); !}
+go-to: cluj_land if tr = 2 and ended = 0; predeal if tr = 3 and ended = 0; danube_route if tr < 2 or ended = 1
+
+
+@a4
+new-page: true
+view-if: {! return !window.Line.card(Q).choices[4].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[4].why; !}
+unavailable-subtitle: We need a local council and enough flour for the first train.
+
+= The border with Hungary
+
+The railwaymen propose a narrow strip of land along the line from Oradea to Satu Mare. On the second map the strip widens and runs south to Arad.
+
+The Székely delegates have brought a third map. Their line passes south of Cluj and runs all the way to the Carpathians.
+
+- @rail_towns: Take Oradea, Satu Mare and the railway between them.
+- @arad: Extend the border through the Partium to Arad.
+- @north: Annex northern Transylvania, including Cluj and Székelyföld.
+- @back: Return to the meeting.
+
+@rail_towns
+on-arrival: {! window.Line.order(Q,4,1); !}
+go-to: predeal
+
+@arad
+choose-if: r >= 1 and votes >= 2
+unavailable-subtitle: An occupation of Arad needs troops and the backing of the unions.
+on-arrival: {! window.Line.order(Q,4,2); !}
+go-to: predeal
+
+@back
+go-to: step11
+
+@north
+choose-if: r >= 1
+unavailable-subtitle: We have no troops to guard the line through Cluj.
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/2/22/%C3%9Cdv%C3%B6zlet_Cs%C3%ADkszered%C3%A1b%C3%B3l_1900.jpg
+
+= The northern districts
+
+The southern delegates propose to run the railway jointly from Cluj and Sibiu. Our officers have asked for troops to guard the stations along the new border.
+
+- @transit: Let the two railway boards run the line together.
+- @corridor: Put the stations under military command.
+- @a4: Look at the other maps.
+
+@transit
+on-arrival: {! window.Line.order(Q,4); !}
+go-to: predeal
+
+@corridor
+choose-if: r >= 3 and votes >= 3
+unavailable-subtitle: We need troops for the stations and support in the unions.
+on-arrival: {! window.Line.order(Q,4); window.Line.corridor(Q); !}
+go-to: predeal
+
+# Decision rules
+bill('June 1921',D,'tr','work',story.step11.Heading,
+tr===2?story.step11.Story:story.step11.Story_2,
+opt(story.step11.Choice_1,{tr:3,r:r+(tr===2?1:0),grain:g-1},story.step11.Result_1,!tr&&!ro?story.step11.Blocked_1:bread()),
+opt(story.step11.Choice_2,{tr:2,r:r-1},story.step11.Result_2,troops(),tr===2),
+opt(story.step11.Choice_3,{tr:0,ro:1,r:r+(tr===2?1:0),votes:v+1},story.step11.Result_3),
+opt(story.step11.Choice_4,{tr:2,annexed:1,annexHistory:1,grain:g+3,r:r-1,votes:v-1},story.step11.Result_4,!tr&&!ro?'We have no one in Cluj to take charge of the districts.':troops()|| (v<2?'The unions oppose annexation.':'')),
+opt(story.step11.Choice_5,{tr:3,partition:1,grain:g-1,r:r+(tr===2?1:0),national:Math.min(100,(q.national||0)+10)},story.step11.Result_5,!tr&&!ro?story.step11.Blocked_5:bread()))
+
+# Scene: cluj_estates
+# Scene ID: cluj_land
+title: The estates outside Cluj
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/f/fc/Cluj_la_1930%2C_Vedere_Aeriana.jpg
+
+= The estates outside Cluj
+
+The tenants have occupied several estates outside Cluj. Some have already marked out their own plots. Others would rather work the land together and share the machinery.
+
+- @plots: Give each family a deed to its plot.
+- @board: Keep the estates together under elected village boards.
+- @defer: Leave the claims to the district court.
+
+@plots
+on-arrival: local_land = 1; grain += 1; bread += 1
+go-to: predeal
+
+@board
+on-arrival: local_land = 2; votes += 1
+go-to: predeal
+
+@defer
+on-arrival: local_land = 3
+go-to: predeal
+
+# Scene: border_towns
+# Scene ID: border_offices
+title: The new border
+new-page: true
+
+= The new border
+
+[? if partium = 1 : The flour train from Satu Mare arrived empty. The booking office in Oradea had refused every order written in Romanian. ?][? if partium = 2 : The mills along the Maros have sent their freight cars to Arad for repairs. The army has just asked the same shop to repair its troop trains. ?][? if partition > 0 : Timber is piling up in Székelyföld. The stationmaster in Cluj has orders to turn back any shipment with papers issued in Sibiu. ?][? if annexed = 1 : Our prefect in Brașov refuses to honor permits issued before the annexation. The customs sheds are full of goods he has seized from local merchants. ?]
+
+[? if partium = 1 : The millers offer to pay a Romanian clerk. Meanwhile the army has asked for the empty cars. ?][? if partium = 2 : Orders in German and Romanian have been waiting a week for someone to translate them. ?][? if partition > 0 : The army offers to take the timber for its bridges. ?][? if annexed = 1 : The town council offers to issue new permits if we give it back its seal. ?]
+
+- @mills: Let the millers appoint a clerk at Oradea.
+- @freight: Give the army the empty cars.
+- @repair: Hire interpreters and take the millers’ orders first.
+- @troops: Repair the troop trains first.
+- @timber: Accept the papers from Sibiu and send the timber west.
+- @seize: Take the timber for the army.
+- @towns: Let the towns issue their own papers.
+- @prefect: Keep the prefect in charge. Send the seized goods to Budapest.
+
+@mills
+view-if: partium = 1
+on-arrival: {! window.Line.borderOffice(Q,1); !}
+go-to: danube_route
+
+@freight
+view-if: partium = 1
+on-arrival: {! window.Line.borderOffice(Q,2); !}
+go-to: danube_route
+
+@repair
+view-if: partium = 2
+on-arrival: {! window.Line.borderOffice(Q,1); !}
+go-to: danube_route
+
+@troops
+view-if: partium = 2
+on-arrival: {! window.Line.borderOffice(Q,2); !}
+go-to: danube_route
+
+@timber
+view-if: partition > 0
+on-arrival: {! window.Line.borderOffice(Q,1); !}
+go-to: danube_route
+
+@seize
+view-if: partition > 0
+on-arrival: {! window.Line.borderOffice(Q,2); !}
+go-to: danube_route
+
+@towns
+view-if: annexed = 1
+on-arrival: {! window.Line.borderOffice(Q,1); !}
+go-to: danube_route
+
+@prefect
+view-if: annexed = 1
+on-arrival: {! window.Line.borderOffice(Q,2); !}
+go-to: danube_route
+
+# Scene: transylvanian_delegation
+# Scene ID: transylvanian_delegation
+title: The Transylvanian delegation
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/3/3b/Hermannstadt_-_Kempel_Kaserne.jpg
+
+= The Transylvanian delegation
+
+[? if partition > 0 : The council in Sibiu ?][? if partition = 0 : The council in Cluj ?] has sent two schoolteachers to Budapest to discuss the charter. Neither has drawn a salary in six months.
+
+The districts will join if we pay what the teachers are owed and leave future appointments to the local councils. [? if partition = 2 : The railwaymen also insist on the withdrawal of our guards. ?] [? if local_land = 3 : The tenants are still waiting for their deeds. ?]
+
+[? if tr = 2 : Our commandant has sent a rival delegation. ?] [? if cuts > 0 : The teachers ask us to seat the suspended delegates. ?]
+
+- @admit: Accept their terms and admit Transylvania.
+- @force: Sign with the commandant’s delegates.
+- @independent: Leave Transylvania outside the federation.
+- @romania: Agree to the union of all Transylvania with Romania.
+
+@admit
+choose-if: {! return !window.Line.obstacle(Q,'tr'); !}
+unavailable-subtitle: We cannot raise the teachers’ back pay.
+on-arrival: {! window.Line.talks(Q,1); !}
+go-to: danube_route
+
+@independent
+on-arrival: {! window.Line.talks(Q,2); !}
+go-to: danube_route
+
+@romania
+view-if: {! return window.Line.canTransfer(Q); !}
+on-arrival: {! window.Line.talks(Q,3); !}
+go-to: danube_route
+
+@force
+view-if: tr = 2
+choose-if: votes > 1
+unavailable-subtitle: Our last union delegate refuses to sign a military decree.
+on-arrival: {! window.Line.delegate(Q,'tr','forced'); !}
+go-to: danube_route

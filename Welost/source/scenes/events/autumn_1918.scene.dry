@@ -1,0 +1,123 @@
+# Scene: aster_revolution
+# Scene ID: e_aster
+title: The Aster Revolution
+face-image: https://www.marxists.org/subject/art/posters/hungary/goodbye.jpg
+subtitle: Revolution in Budapest
+new-page: true
+
+= The Aster Revolution
+
+On October 28, a demonstration in Budapest ends in a clash with the police. Over the next three days the soldiers of the garrison join the demonstrators and occupy the telephone exchange, the railway stations and the military headquarters. Many of them wear asters in their caps. On October 31, soldiers shoot the former prime minister, István Tisza, and King Charles appoints Count Mihály Károlyi as prime minister.
+
+Károlyi leads the Hungarian National Council, which includes his own party, the Radicals, and us. The Council has demanded an end to the war and independence from Austria. It has not said what it intends to do about the king.
+
+- @republic: Demand that the Council proclaim a republic.
+- @council: Enter Károlyi's government, and leave the question of the monarchy for later.
+- @strike: Call a general strike, and organize workers' and soldiers' councils in the factories and barracks.
+
+@republic
+on-arrival: center_strength += 5; workers += 1; right_dissent += 8; right_strength -= 2; left_strength += 2
+
+The unions send delegates to the National Council to support our demand for a republic. Most of the crowd outside agrees with us. Garami thinks we are moving too fast.
+
+The republic is proclaimed on November 16.
+
+- @work: Continue
+
+@council
+on-arrival: right_strength += 5; legitimacy += 2; entente += 1; left_dissent += 6; right_dissent -= 3; right_strength += 2
+
+We enter Károlyi's government and take several ministries. The Entente missions in Budapest treat this government as Hungary's legal authority. Several factory delegates on the Left ask what the workers have gained by our taking office.
+
+- @work: Continue
+
+@strike
+on-arrival: left_strength += 5; workers += 2; order -= 1; kmp += 1; legitimacy -= 1; right_dissent += 10; center_dissent += 4; left_dissent -= 6; left_strength += 3; right_strength -= 3
+
+We call a general strike, and workers' and soldiers' councils form in the factories and barracks. Many of them are organized by men who have returned from Russian captivity. The government blames us for the disorder. The Right wants us to call off the strike.
+
+- @work: Continue
+
+# Scene: belgrade_armistice
+# Scene ID: e_armistice
+title: The Belgrade Armistice
+face-image: https://www.marxists.org/subject/art/posters/hungary/scoundrels.jpg
+subtitle: The army is going home
+new-page: true
+
+= The Belgrade Armistice
+
+On November 13, a delegation from the Károlyi government signs an armistice in Belgrade with the French general Franchet d'Espèrey. Serbian and Czechoslovak troops move into the territories behind the armistice lines, and a Romanian army is preparing to enter Transylvania. The war minister, Béla Linder, has said publicly that he never wants to see a soldier again.
+
+The soldiers are going home. The army that held the front has shrunk to a few thousand men in a matter of weeks, and there is nobody to guard the borders.
+
+- @demob: Support the demobilization, and rely on President Wilson's promise of self-determination.
+- @guard: Form a workers' militia from the union guards, a "Red Guard".
+- @belgrade: Send a delegation to the Entente command in Belgrade to ask for the borders to be settled.
+
+@demob
+choose-if: right_strength >= 25
+unavailable-subtitle: The Right lacks the support to carry this motion.
+on-arrival: right_strength += 5; army -= 1; entente += 2; legitimacy += 1; left_dissent += 5; right_dissent -= 2
+
+The Entente welcomes the news that we are sending the men home. As the Czechs move into Slovakia and the Romanians into Transylvania, delegates on the Left ask who is to defend the frontier.
+
+- @work: Continue
+
+@guard
+choose-if: left_strength >= 25
+unavailable-subtitle: The Left lacks the support to carry this motion.
+on-arrival: left_strength += 5; army += 2; workers += 1; entente -= 1; kmp += 1; right_dissent += 5; left_dissent -= 4; left_strength += 2
+
+We take weapons from the factories and organize a few thousand union members into guard units. Some of the men are Social Democrats. Others are listening to the Communist groups that have started to appear in the barracks. The Allied missions ask for an account of the missing rifles. Garami would like one too.
+
+- @work: Continue
+
+@belgrade
+on-arrival: center_strength += 5; entente += 1; legitimacy -= 1; center_dissent -= 3
+
+Our delegation is kept waiting in Belgrade for several days, and gets no promises about the borders. The Entente command does agree to deal with us. The newspapers on the right call the delegation "the men who accepted defeat".
+
+- @work: Continue
+
+# Scene: communist_party
+# Scene ID: e_kmp
+title: The Communists
+face-image: https://upload.wikimedia.org/wikipedia/commons/0/0d/Kun_B%C3%A9la_(Jelfy_Gyula%2C_1919).jpg
+subtitle: A new party on our left
+new-page: true
+
+= The Communist Party
+
+On November 24, the Communist Party of Hungary (KMP) is founded in Budapest. Its leader is Béla Kun, a former journalist who spent the war in Russian captivity and joined the Bolsheviks there. He returned with several hundred other former prisoners of war. Their newspaper, *Vörös Újság*, starts publication in December.
+
+The Communists are recruiting among the unemployed, disabled veterans and soldiers coming home from the front. Few of them belong to our unions.
+
+- @debate: Debate the Communists in the union meetings.
+- @suppress: Ask the police to restrict their meetings and their newspaper.
+- @coopt: Give the unemployed jobs on public works projects, and let the Communists speak at union meetings.
+
+@debate
+on-arrival: center_strength += 5; legitimacy += 1; kmp += 1; kun_policy = 1; center_strength += 2; center_dissent -= 3
+
+At the union meetings our secretaries can generally carry a vote against the Communists. Among the unemployed Kun gets a much better hearing.
+
+- @work: Continue
+
+@suppress
+choose-if: right_strength >= 30
+unavailable-subtitle: The Right lacks the support to carry this motion.
+on-arrival: right_strength += 5; kmp -= 1; order += 1; workers -= 1; legitimacy -= 1; kun_policy = 2; left_dissent += 10; right_dissent -= 5; left_strength -= 2; right_strength += 2
+
+The police break up several Communist meetings and seize copies of *Vörös Újság*. Word soon gets around the factories that we asked them to do it. Several branches on the Left pass resolutions against the raids.
+
+- @work: Continue
+
+@coopt
+choose-if: left_strength >= 25
+unavailable-subtitle: The Left lacks the support to carry this motion.
+on-arrival: left_strength += 5; kmp += 2; workers += 1; entente -= 1; kun_policy = 0; right_dissent += 12; left_dissent -= 6; left_strength += 3; right_strength -= 2
+
+The city takes on some of the unemployed for public works. At their first union meeting a Communist speaks from our platform, much to Garami’s disgust.
+
+- @work: Continue
