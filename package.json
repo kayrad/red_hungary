@@ -2,8 +2,8 @@
   "name": "red-hungary",
   "version": "0.1.0",
   "scripts": {
-    "dendrynexus": "node -r ./prepare-scenes.cjs ./node_modules/dendrynexus/lib/cli/main.js",
-    "build": "npm run dendrynexus -- make-html --pretty --force && node -e \"require('fs').copyFileSync('out/game.json','out/html/game.json')\""
+    "dendrynexus": "cd Welost && node -r ./prepare-scenes.cjs ../node_modules/dendrynexus/lib/cli/main.js",
+    "build": "npm run dendrynexus -- make-html --pretty --force && node Welost/finish-build.cjs"
   },
   "dependencies": {
     "dendrynexus": "github:aucchen/dendrynexus#aa4287ed2c03940c52b190c0a8c102b795ac1c79"
