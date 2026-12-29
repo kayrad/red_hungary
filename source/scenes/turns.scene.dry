@@ -39,18 +39,6 @@ window.Caucus.settle(Q);
 !}
 go-to: end_month if actions_left <= 0; desk if actions_left > 0
 
-# Scene: easy_discard
-title: Return card to hand.
-go-to: desk
-on-arrival: {!
-var card = this.state.lastPlayedCard;
-card.image = card.cardImage;
-this.state.currentHands['desk'].push(card);
-if (this.state.visits[card.id]) {
-    this.state.visits[card.id] -= 1;
-}
-!}
-
 # Scene: end_month
 title: End the month
 on-arrival: {!
