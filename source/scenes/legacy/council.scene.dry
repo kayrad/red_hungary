@@ -47,7 +47,7 @@ window.Caucus.review(Q);
 !}
 go-to: leadership if party_case = 1; walkout if party_case = 2; roll if party_case = 4; bakery if party_case = 5; delegates if party_case = 6; conclusion if party_case = 0 and session >= 11; council_1 if party_case = 0 and session = 1; council_2 if party_case = 0 and session = 2; council_3 if party_case = 0 and session = 3; council_4 if party_case = 0 and session = 4; council_5 if party_case = 0 and session = 5; council_6 if party_case = 0 and session = 6; council_7 if party_case = 0 and session = 7; council_8 if party_case = 0 and session = 8; council_9 if party_case = 0 and session = 9; council_10 if party_case = 0 and session = 10
 
-# Scene: dispatches
+# Scene: dispatches2
 # Scene ID: committee
 title: Dispatches
 go-to: dispatch_1 if session = 1; dispatch_2 if session = 2; dispatch_3 if session = 3; dispatch_4 if session = 4; dispatch_5 if session = 5; dispatch_6 if session = 6; dispatch_7 if session = 7; dispatch_8 if session = 8; dispatch_9 if session = 9; dispatch_10 if session = 10
