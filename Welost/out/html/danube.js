@@ -831,7 +831,11 @@ function advance(q,j,claim=0){
   if(s.land===2)s.votes++;
   if(s.rail===2)s.r++;
   if(s.link)s.r++;
-  if(!deficit)news.push('The depots issued '+demand+' grain shipments to the towns and garrisons.');
+  const spent=q.grain-(o.change.grain??q.grain);
+  if(q.turn===8&&j===0)news.push('The printers took one shipment of grain in payment.');
+  else if(spent>0)news.push('The council used '+spent+' shipment'+(spent===1?'':'s')+' of grain.');
+  if(s.rail===1)news.push('The market trains brought in two grain shipments.');
+  news.push('Winter rations: the towns and garrisons received '+(demand-deficit)+' of the '+demand+' shipments they needed.');
   if(deficit)news.push('Short rations cost us '+deficit+' union '+(deficit===1?'seat.':'seats.'));
  }
  s.votes=Math.max(0,s.votes);
@@ -1366,7 +1370,7 @@ function panel(q){
    const open=keys.filter(k=>!q[k+'Treaty']&&delegations[k].turn>=q.turn&&(q[k]===3||occupied(q,k)));
    if(open.length)str+=title('Terms of entry')+open.map(k=>row(capital(q,k),platforms[k].aim)).join('');
   }
-  str+=title('Winter estimates')+row('Rations and garrisons',(3+arm.length)+' shipments')+row('Market trains',q.rail===1?'Market service':'None')+row('Village deliveries',q.land===1?'Village contracts':'None')+row('Harvest crews',q.land===2?'Union crews':'None')+row('Ukrainian supplies',q.link?'Arriving':'None');
+  str+=title('Winter estimates')+row('Rations and garrisons',(3+arm.length)+' shipments')+row('Market trains',q.rail===1?'2 shipments':'None')+row('Village deliveries',q.land===1?'Village contracts':'None')+row('Harvest crews',q.land===2?'Union crews':'None')+row('Ukrainian supplies',q.link?'Arriving':'None');
   if(civ.length)str+=row('Independent councils',list(civ));
  }else if(tab==='Party'){str+=row('Union seats',q.votes);if(q.unionDelegates)str+=title('June 1919 congress')+row('Union delegates',q.unionDelegates)+row('Kun’s supporters',q.kunDelegates)}else str+=title('Council minutes')+(last.length?'<ol>'+last.slice().reverse().map(r=>'<li><b>'+r.when+' · '+r.title+'</b><br>'+r.message+'</li>').join('')+'</ol>':hint('No reports yet.'));
  document.getElementById('qualities').innerHTML=str;

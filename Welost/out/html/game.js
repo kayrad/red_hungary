@@ -59,6 +59,13 @@
     ui = dendryUI;
     game = ui.game;
     loadChoiceMotion(ui);
+    const engine=ui.dendryEngine;
+    const choose=engine.choose.bind(engine);
+    engine.choose=function(index){
+      const option=engine.choiceCache && engine.choiceCache[index];
+      if(option && option.canChoose && option.id==='root.start_menu')return restartGame();
+      return choose(index);
+    };
     const restore=ui.dendryEngine.setState.bind(ui.dendryEngine);
     ui.dendryEngine.setState=function(state){
       if(!state.qualities.chapter && state.qualities.actions_left>1)state.qualities.actions_left=1;
@@ -220,15 +227,18 @@
   };
 
   let earlyTab = 'Main';
+  function restartGame(){
+    earlyTab='Main';
+    if(!document.getElementById('library').hidden)document.getElementById('library-link').click();
+    window.justLoaded=true;
+    window.dendryUI.dendryEngine.beginGame();
+    window.scrollTo(0,0);
+  }
   document.addEventListener('click',function(event){
     if(event.target.closest('#new-game')){
       event.preventDefault();
       if(!window.confirm('Return to the main menu? Unsaved progress will be lost. If you need to save, choose Cancel and use Save/Load first.'))return;
-      earlyTab='Main';
-      if(!document.getElementById('library').hidden)document.getElementById('library-link').click();
-      window.justLoaded=true;
-      window.dendryUI.dendryEngine.beginGame();
-      window.scrollTo(0,0);
+      restartGame();
       return;
     }
     const btn=event.target.closest('[data-overview]');
