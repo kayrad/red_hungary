@@ -1,0 +1,28 @@
+# Scene ID: contingency
+title: Contingency Planning
+card-image: https://www.marxists.org/subject/art/posters/hungary/tremble-1.jpg
+new-page: true
+is-card: true
+tags: party_affairs
+frequency: 100
+max-visits: 1
+view-if: step >= 5
+
+= Contingency Planning
+
+Nobody in the party wants to say it, but we should prepare for the possibility of defeat. The party has never been banned, and it has no experience of working illegally.
+
+- @prepare: Prepare funds, papers and routes abroad.
+- @decline: We're staying in Budapest.
+- @easy_discard
+
+@prepare
+on-arrival: actions_left -= 1; exile_prep = 1; workers -= 1; left_dissent += 5
+
+We have asked a few trusted comrades to move part of the party's funds across the border, and to arrange papers and safe houses in Vienna. We have not put any of it in writing. Some on the left wing call it defeatism.
+
+- @after_card: Continue
+
+@decline
+subtitle: Discard for the rest of this game.
+go-to: desk

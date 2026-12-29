@@ -1,0 +1,57 @@
+# Scene ID: danube_congress
+# Heading: The Danube congress
+# Story: The delegates have brought their instructions to Budapest. We can put one treaty to a vote at this sitting.
+# Story_2: The delegates who have come to Budapest can settle customs duties. None has the authority to sign a federal charter.
+#
+# Choice_1: Sign with {city} on the basis of equal votes.
+# Choice_1_3: Give every republic an equal vote.
+# Result_1: Each republic has one vote on changes to the charter.
+# Blocked_1: None of the councils is ready to sign.
+#
+# Choice_2: Sign with {city} under a government in Budapest.
+# Choice_2_3: Keep the federal government in Budapest.
+# Result_2: The new charter puts Budapest in command of the joint army.
+# Blocked_2: Neither Slovakia nor Transylvania has agreed to a government in Budapest.
+#
+# Choice_3: Limit the talks to customs duties.
+# Result_3: The delegates settled the tariffs and left the charter for the next congress.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/d/db/Hung.rev.leaders.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+# Decision rules
+bill('October 1922',D,free[0]||'B','proles-unite',story.danube_congress.Heading,
+free.length?(story.danube_congress.Story+' ')+signatories:story.danube_congress.Story_2,
+opt(first?story.danube_congress.Choice_1.replace('{city}',capital(q,first)):story.danube_congress.Choice_1_3,{...founders(first),constitution:1,votes:v-1},story.danube_congress.Result_1+(first?' '+delegations[first].deal:''),!first?story.danube_congress.Blocked_1:''),
+opt(central?story.danube_congress.Choice_2.replace('{city}',capital(q,central)):story.danube_congress.Choice_2_3,{...founders(central),constitution:2,r:r+1},story.danube_congress.Result_2+(central?' '+delegations[central].deal:''),!central?story.danube_congress.Blocked_2:''),
+opt(story.danube_congress.Choice_3,{constitution:3,grain:g+2,votes:v+1},story.danube_congress.Result_3))

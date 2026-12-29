@@ -1,0 +1,26 @@
+# Scene ID: miners
+title: The pit committees
+new-page: true
+
+= The pit committees
+
+The mine owners have brought in armed men to reopen the pits. The first shift comes up early, bringing the manager with it. The miners ask if we can take their families across the border.
+
+- @a0: Open the frontier and send food.
+- @a1: Offer the men work in our workshops.
+
+@a0
+new-page: true
+on-arrival: bread -= 1; vienna += 2; workers += 1
+
+The Austrian miners join the stoppage. The owners withdraw their guards.
+
+- @interval: Continue
+
+@a1
+new-page: true
+on-arrival: army += 2; bread += 1
+
+The first repaired guns leave the workshops in time for the autumn manoeuvres.
+
+- @interval: Continue

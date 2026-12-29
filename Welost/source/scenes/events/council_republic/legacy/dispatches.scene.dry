@@ -1,0 +1,3 @@
+# Scene ID: committee
+title: Dispatches
+go-to: defend_szolnok if session = 1; armored_train if session = 2; spring_offensive if session = 3; carpathian_railway if session = 4; galician_front if session = 5; cegled_mutiny if session = 6; northern_garrisons if session = 7; danube_rescue if session = 8; officers_plot if session = 9; final_orders if session = 10

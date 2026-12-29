@@ -1,0 +1,24 @@
+# Scene ID: cluj_land
+title: The estates outside Cluj
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/f/fc/Cluj_la_1930%2C_Vedere_Aeriana.jpg
+
+= The estates outside Cluj
+
+The tenants have occupied several estates outside Cluj. Some have already marked out their own plots. Others would rather work the land together and share the machinery.
+
+- @plots: Give each family a deed to its plot.
+- @board: Keep the estates together under elected village boards.
+- @defer: Leave the claims to the district court.
+
+@plots
+on-arrival: local_land = 1; grain += 1; bread += 1
+go-to: predeal
+
+@board
+on-arrival: local_land = 2; votes += 1
+go-to: predeal
+
+@defer
+on-arrival: local_land = 3
+go-to: predeal

@@ -1,0 +1,57 @@
+title: A party crisis
+new-page: true
+subtitle: The executive meets in emergency session
+on-arrival: {!
+var fs = ['right', 'center', 'left'];
+Q.crisis_faction = fs[Q.crisis - 1];
+Q.crisis_id = Q.crisis;
+!}
+
+= A party crisis
+
+[? if crisis = 1 : Garami and Peidl want an agreement with the Entente and a parliamentary majority for our reforms. The Right is ready to form a party of its own. ?][? if crisis = 2 : The union secretaries say we never consult them. Leaders of the Center have asked their unions to vote on leaving the party. ?][? if crisis = 3 : Landler wants the workers to run their own factories through elected councils. Several delegates on the Left are ready to join the Communists. ?]
+
+Can we afford a split?
+
+- @concede: Accept their demands.
+- @compromise: Negotiate a compromise.
+- @let_go: Let them leave.
+
+@concede
+on-arrival: {!
+var f = Q.crisis_faction;
+Q[f + '_dissent'] -= 40;
+Q[f + '_strength'] += 4;
+Q[f + '_crises'] = (Q[f + '_crises'] || 0) + 1;
+Q.crisis_cooldown = 3;
+var others = ['right', 'center', 'left'].filter(function (x) { return x !== f; });
+for (var i = 0; i < others.length; i++) { Q[others[i] + '_dissent'] += 12; }
+Q.crisis = 0;
+!}
+
+[? if crisis_id = 1 : We agree to reopen talks with the Entente. The Right ?][? if crisis_id = 2 : We agree to consult the unions before each vote. The Center ?][? if crisis_id = 3 : We endorse workers’ control of the factories. The Left ?] will stay. The other factions protest.
+
+- @tick: Continue
+
+@compromise
+on-arrival: {!
+var f = Q.crisis_faction;
+Q[f + '_dissent'] -= 25;
+Q[f + '_crises'] = (Q[f + '_crises'] || 0) + 1;
+Q.crisis_cooldown = 3;
+Q.crisis = 0;
+!}
+
+After weeks of talks, the [? if crisis_id = 1 : Right ?][? if crisis_id = 2 : Center ?][? if crisis_id = 3 : Left ?] agrees to stay.
+
+- @tick: Continue
+
+@let_go
+on-arrival: {!
+window.Caucus.leave(Q,Q.crisis_id);
+Q.crisis_cooldown=3; Q.crisis=0;
+!}
+
+The [? if crisis_id = 1 : Right ?][? if crisis_id = 2 : Center ?][? if crisis_id = 3 : Left ?] leaves the party. [? if crisis_id = 1 : The liberal papers accuse us of abandoning the Republic. The Entente prefers to deal with Garami. ?][? if crisis_id = 2 : Several unions leave as well, taking their dues and their bread supplies with them. ?][? if crisis_id = 3 : Many of our factory delegates join the Communists. ?]
+
+- @tick: Continue

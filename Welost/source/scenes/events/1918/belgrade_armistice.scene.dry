@@ -1,0 +1,40 @@
+# Scene ID: e_armistice
+title: The Belgrade Armistice
+face-image: https://www.marxists.org/subject/art/posters/hungary/scoundrels.jpg
+subtitle: The army is going home
+new-page: true
+
+= The Belgrade Armistice
+
+On November 13, a delegation from the Károlyi government signs an armistice in Belgrade with the French general Franchet d'Espèrey. Serbian and Czechoslovak troops move into the territories behind the armistice lines, and a Romanian army is preparing to enter Transylvania. The war minister, Béla Linder, has said publicly that he never wants to see a soldier again.
+
+The soldiers are going home. The army that held the front has shrunk to a few thousand men in a matter of weeks, and there is nobody to guard the borders.
+
+- @demob: Support the demobilization, and rely on President Wilson's promise of self-determination.
+- @guard: Form a workers' militia from the union guards, a "Red Guard".
+- @belgrade: Send a delegation to the Entente command in Belgrade to ask for the borders to be settled.
+
+@demob
+choose-if: right_strength >= 25
+unavailable-subtitle: The Right lacks the support to carry this motion.
+on-arrival: right_strength += 5; army -= 1; entente += 2; legitimacy += 1; left_dissent += 5; right_dissent -= 2
+
+The Entente welcomes the news that we are sending the men home. As the Czechs move into Slovakia and the Romanians into Transylvania, delegates on the Left ask who is to defend the frontier.
+
+- @work: Continue
+
+@guard
+choose-if: left_strength >= 25
+unavailable-subtitle: The Left lacks the support to carry this motion.
+on-arrival: left_strength += 5; army += 2; workers += 1; entente -= 1; kmp += 1; right_dissent += 5; left_dissent -= 4; left_strength += 2
+
+We take weapons from the factories and organize a few thousand union members into guard units. Some of the men are Social Democrats. Others are listening to the Communist groups that have started to appear in the barracks. The Allied missions ask for an account of the missing rifles. Garami would like one too.
+
+- @work: Continue
+
+@belgrade
+on-arrival: center_strength += 5; entente += 1; legitimacy -= 1; center_dissent -= 3
+
+Our delegation is kept waiting in Belgrade for several days, and gets no promises about the borders. The Entente command does agree to deal with us. The newspapers on the right call the delegation "the men who accepted defeat".
+
+- @work: Continue

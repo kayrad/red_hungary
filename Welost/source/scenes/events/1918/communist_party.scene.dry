@@ -1,0 +1,40 @@
+# Scene ID: e_kmp
+title: The Communists
+face-image: https://upload.wikimedia.org/wikipedia/commons/0/0d/Kun_B%C3%A9la_(Jelfy_Gyula%2C_1919).jpg
+subtitle: A new party on our left
+new-page: true
+
+= The Communist Party
+
+On November 24, the Communist Party of Hungary (KMP) is founded in Budapest. Its leader is Béla Kun, a former journalist who spent the war in Russian captivity and joined the Bolsheviks there. He returned with several hundred other former prisoners of war. Their newspaper, *Vörös Újság*, starts publication in December.
+
+The Communists are recruiting among the unemployed, disabled veterans and soldiers coming home from the front. Few of them belong to our unions.
+
+- @debate: Debate the Communists in the union meetings.
+- @suppress: Ask the police to restrict their meetings and their newspaper.
+- @coopt: Give the unemployed jobs on public works projects, and let the Communists speak at union meetings.
+
+@debate
+on-arrival: center_strength += 5; legitimacy += 1; kmp += 1; kun_policy = 1; center_strength += 2; center_dissent -= 3
+
+At the union meetings our secretaries can generally carry a vote against the Communists. Among the unemployed Kun gets a much better hearing.
+
+- @work: Continue
+
+@suppress
+choose-if: right_strength >= 30
+unavailable-subtitle: The Right lacks the support to carry this motion.
+on-arrival: raids = 1; right_strength += 5; kmp -= 1; order += 1; workers -= 1; legitimacy -= 1; kun_policy = 2; left_dissent += 10; right_dissent -= 5; left_strength -= 2; right_strength += 2
+
+The police break up several Communist meetings and seize copies of *Vörös Újság*. Word soon gets around the factories that we asked them to do it. Several branches on the Left pass resolutions against the raids.
+
+- @work: Continue
+
+@coopt
+choose-if: left_strength >= 25
+unavailable-subtitle: The Left lacks the support to carry this motion.
+on-arrival: left_strength += 5; kmp += 2; workers += 1; entente -= 1; kun_policy = 0; right_dissent += 12; left_dissent -= 6; left_strength += 3; right_strength -= 2
+
+The city takes on some of the unemployed for public works. At their first union meeting a Communist speaks from our platform, much to Garami’s disgust.
+
+- @work: Continue

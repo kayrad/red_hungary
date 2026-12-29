@@ -1,0 +1,37 @@
+# Scene ID: railstrike
+title: The railwaymen’s strike
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/6/66/M%C3%81V_Class_601_steam_engine.jpg
+
+= The railwaymen’s strike
+
+Railwaymen at the Eastern Station have stopped a troop train. Passenger trains and food shipments are still getting through.
+
+[? if depotPledge = 1 and rail = 2 : Two timetables hang in the station. The crews follow the one their committee signed. The officers insist on the one from the War Commissariat. ?][? if strikeLeader = 1 : Landler and the men who left the party with him are on the picket line. ?][? if petition = 3 : The strikers want the police out of the union offices. ?][? if massMeetings = 1 : The crews have called a mass meeting. During the revolution our own paper urged them to do just that. ?]
+
+- @act1: Send Landler to negotiate priority for food trains.
+- @act2: Send the oldest conscripts home and let the crews set the timetable.
+- @act3: Order the garrison to clear the platforms.
+- @act4: Let the workshops vote on the strike.
+
+@act1
+choose-if: landler_advisor = 1 and left_out = 0
+unavailable-subtitle: Landler is not on the executive.
+on-arrival: {! window.Line.domestic(Q,1); !}
+go-to: danube_route
+
+@act2
+choose-if: r > 0
+unavailable-subtitle: We have no reservists to send home.
+on-arrival: {! window.Line.domestic(Q,2); !}
+go-to: danube_route
+
+@act3
+choose-if: r > 0
+unavailable-subtitle: The garrison has gone to the front.
+on-arrival: {! window.Line.domestic(Q,3); !}
+go-to: danube_route
+
+@act4
+on-arrival: {! window.Line.domestic(Q,4); !}
+go-to: danube_route

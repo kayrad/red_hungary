@@ -1,0 +1,39 @@
+# Scene ID: kosice_congress
+title: A congress in Košice
+new-page: true
+
+= A congress in Košice
+
+*October 1921*
+
+Our Slovak comrades have called a congress of factory councils. They have invited us to attend in an advisory capacity, though our Foreign Commissariat expects a greater role.
+
+- @vote0: Recognize an independent Slovak council government.
+- @vote1: Offer to pay the strike benefit out of our union funds.
+- @vote2: Let the Slovaks conduct their own affairs.
+
+@vote0
+new-page: true
+choose-if: (slovak >= 4 and workers >= 5 and bread >= 3) and left_strength >= 30
+unavailable-subtitle: The Left lacks the support to carry this motion. Requires 4 Slovak support, 5 union support and 3 food.
+on-arrival: left_strength += 5; partner = 1; bread -= 2; slovak = 6 if slovak < 6
+
+The congress votes to take over the district administration. The first act of the new government is to ask us to withdraw our military advisors. We comply.
+
+- @committee_check: Continue
+
+@vote1
+new-page: true
+on-arrival: center_strength += 5; slovak += 2; workers -= 1
+
+The miners stay out for another fortnight and win recognition of their pit committees.
+
+- @committee_check: Continue
+
+@vote2
+new-page: true
+on-arrival: right_strength += 5; sd_influence += 1; bread += 1
+
+Our delegation returns with an invitation to next year’s congress.
+
+- @committee_check: Continue

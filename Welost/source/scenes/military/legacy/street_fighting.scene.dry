@@ -1,0 +1,39 @@
+# Scene ID: kosice
+title: Street fighting in Košice
+new-page: true
+
+= Street fighting in Košice
+
+The new council has held its first meeting in the post office. Government troops have occupied the square outside. The telephone operator is passing us messages between calls from the besieging officers.
+
+- @a0: Send the railway battalion.
+- @a1: Relieve the city with regular troops.
+- @a2: Arrange safe conduct for the delegates.
+
+@a0
+new-page: true
+choose-if: guard = 1
+unavailable-subtitle: We have no factory guards in reserve.
+on-arrival: guard = 2; vienna += 2; relief = 2
+
+The battalion gets the delegates out on a mail train. News of the rescue brings a sympathetic stoppage on the Austrian railways.
+
+- @interval: Continue
+
+@a1
+new-page: true
+choose-if: army >= 4
+unavailable-subtitle: We cannot spare enough men for the operation.
+on-arrival: army -= 2; front += 1; relief = 2
+
+The troops clear the square. The Slovaks insist that we leave as soon as the council reconvenes.
+
+- @interval: Continue
+
+@a2
+new-page: true
+on-arrival: partner = 0; vienna += 2; workers -= 1
+
+The council goes into exile in Vienna. The post office is back in government hands.
+
+- @interval: Continue

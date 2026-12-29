@@ -1,0 +1,38 @@
+# Scene ID: walkout
+title: A split in the party
+new-page: true
+
+= A split in the party
+
+[? if fringe = 1 : The Right ?][? if fringe = 2 : The Center ?][? if fringe = 3 : The Left ?] says it has too few seats on the executive.
+
+[? if fringe = 1 : Several district secretaries are ready to set up a separate reformist party. ?][? if fringe = 2 : The union secretaries threaten to leave and take their members’ dues with them. ?][? if fringe = 3 : The factory delegates are voting on whether to break away. ?]
+
+- @seats: Guarantee them seats on the executive.
+- @recall: Let the branches elect a new executive.
+- @split: Accept their resignations.
+
+@seats
+choose-if: chapter != 2 or sd_influence > 1
+unavailable-subtitle: Our delegates have too little influence.
+on-arrival: {! window.Caucus.reconcile(Q,'seats'); !}
+
+The delegates withdraw their resignations and take their seats.
+
+- @resume_party: Continue
+
+@recall
+choose-if: workers > 1
+unavailable-subtitle: We have too little support among the workers.
+on-arrival: {! window.Caucus.reconcile(Q,'recall'); !}
+
+They will stay until the branches vote. The chair is vacant in the meantime.
+
+- @resume_party: Continue
+
+@split
+on-arrival: {! window.Caucus.leave(Q,Q.fringe); !}
+
+[? if fringe = 1 : The Right leaves. The liberals and the Entente now deal directly with the reformists. ?][? if fringe = 2 : The Center leaves. Several unions set up a separate committee to distribute bread. ?][? if fringe = 3 : The Left leaves. Many factory delegates join the Communists. ?]
+
+- @resume_party: Continue

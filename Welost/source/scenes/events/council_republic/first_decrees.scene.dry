@@ -1,0 +1,52 @@
+# Scene ID: v_decrees
+title: The Decrees
+face-image: https://upload.wikimedia.org/wikipedia/commons/0/0a/Bela-kun-republica-sovi%C3%A9tica--outlawsdiary00tormuoft.jpg
+subtitle: The Soviet Republic begins to govern
+new-page: true
+
+= The Decrees
+
+The Hungarian Soviet Republic has been proclaimed. Béla Kun is Commissar for Foreign Affairs, and in practice the most powerful man in it. Social Democrats hold most of the ministries and control the unions. The Council nationalizes the banks and large firms, takes over the church schools and bans the sale of alcohol. [? if land = 1 : The new smallholders keep their land. ?][? if land = 2 : The cooperatives keep their elected boards. ?][? if land = 0 : The Council has yet to decide what to do with the estates. ?]
+
+Tibor Szamuely's detachment, the "Lenin Boys", travels through the provinces with revolutionary tribunals.
+
+[? if path = 2 : The conditions in our merger agreement are still on paper, but it is getting harder to enforce them. ?][? if path = 3 : We merged without conditions, so our objections carry little weight at the table. ?]
+
+- @nationalize: Support the nationalizations and workers' control of the factories.
+- @landcall: Demand that the land be given to the peasants, and that the economic program be moderated.
+- @limit: Demand limits on the powers of the revolutionary tribunals.
+- @supervision: Ask the shop stewards to hear disputes over the decrees.
+
+@supervision
+view-if: land != 0 and left_strength < 30 and right_strength < 25
+on-arrival: sd_influence += 1; order -= 1
+
+The shop stewards begin hearing appeals from the mills. Several of the men sent to take charge have never worked there, and disputes over the decrees continue.
+
+- @local_election: Turn to the council elections.
+
+@nationalize
+choose-if: left_strength >= 30
+unavailable-subtitle: The Left lacks the support to carry this motion.
+on-arrival: left_strength += 5; workers += 1; order -= 1; peasants -= 1; kmp += 1; right_dissent += 8; left_dissent -= 5; left_strength += 2
+
+Workers' committees take over the management of the factories. Output falls, and the peasants refuse to send food to the cities for paper money. The Right calls for a halt to further takeovers.
+
+- @local_election: Turn to the council elections.
+
+@landcall
+view-if: land = 0
+on-arrival: center_strength += 5; peasants += 2; sd_influence += 1; kmp -= 1; left_dissent += 6; right_dissent -= 3
+
+The peasant delegates back us. In the Council the Communists ask how we propose to build socialism on small private farms.
+
+- @local_election: Turn to the council elections.
+
+@limit
+choose-if: right_strength >= 25
+unavailable-subtitle: The Right lacks the support to carry this motion.
+on-arrival: right_strength += 5; legitimacy += 1; sd_influence += 2; order -= 1; left_dissent += 8; right_dissent -= 5; right_strength += 2
+
+Kun refuses to limit the powers of the tribunals. The unions take up the cases of the men already under arrest.
+
+- @local_election: Turn to the council elections.

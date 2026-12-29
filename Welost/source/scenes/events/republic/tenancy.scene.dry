@@ -1,0 +1,62 @@
+title: The spring sowing
+new-page: true
+on-arrival: repStage = 4
+
+= The spring sowing
+
+[? if land = 0 : A year has passed since the peasants petitioned us for land. At Kápolna they are already sowing their own fields. On the next estate the bailiff still collects the rent. ?][? if land = 1 : The new smallholders have their deeds. Many had to sell their horses to pay for seed. At the district bank the manager wants the farm itself as security. ?][? if land = 2 : On the cooperatives the machines are working again. The farmhands who leave at the end of the season have no claim on the harvest. ?]
+
+[? if cabinet = 4 : Szabó will take the Smallholders out of the cabinet if we turn the estates into cooperatives. ?][? if cabinet = 6 : Our deputies can still amend the farm bill in committee. ?]
+
+- @deeds: Divide the estates and compensate the owners in bonds.
+- @boards: Hand the estates to elected cooperatives.
+- @loans: Guarantee loans for seed and tools.
+- @seed: Send seed from the state farms to the villages.
+- @tenants: Organize the farmhands and demand a share of the crop.
+- @wait: Vote against the expense.
+
+@deeds
+view-if: land = 0 and cabinet != 6
+on-arrival: {! window.Ballot.policy(Q,4,1); !}
+
+By harvest time the county offices have issued the first deeds. [? if cabinet = 4 and agricultureOurs = 0 : Szabó has persuaded the county banks to accept the bonds at face value. ?] The unions lose some of their best organizers to the new small farms.
+
+- @short_time: Continue
+
+@boards
+view-if: land = 0 and cabinet != 6
+on-arrival: {! window.Ballot.policy(Q,4,2); !}
+
+The farm workers elect their boards. [? if brokePact = 1 : Szabó resigns that evening. We lose the confidence vote and return to the opposition benches. ?][? if brokePact = 0 : The Smallholders begin collecting signatures for a new election. ?]
+
+- @short_time: Continue
+
+@loans
+view-if: land != 0 and cabinet != 6
+on-arrival: {! window.Ballot.policy(Q,4,3); !}
+
+With the treasury standing surety, the banks advance the money in time for sowing. [? if cabinet = 4 and agricultureOurs = 0 : Szabó gets the banks to wait until harvest for the first payment. ?]
+
+- @short_time: Continue
+
+@seed
+view-if: agricultureOurs = 1
+on-arrival: {! window.Ballot.policy(Q,4,6); !}
+
+The Agriculture Ministry lends the seed until harvest. The mills in Budapest have to wait another week for their grain.
+
+- @short_time: Continue
+
+@tenants
+on-arrival: {! window.Ballot.policy(Q,4,4); !}
+
+The farmhands agree to stay through the harvest for a share of the grain. In the next county the men have already asked for copies of the agreement.
+
+- @short_time: Continue
+
+@wait
+on-arrival: {! window.Ballot.policy(Q,4,5); !}
+
+The budget passes without a farm credit. Several villages have sent their petitions straight to the Smallholders.
+
+- @short_time: Continue

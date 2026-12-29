@@ -1,0 +1,65 @@
+# Scene ID: e_hunger
+title: Violence at Népszava
+face-image: https://www.marxists.org/subject/art/posters/hungary/work.jpg
+subtitle: Winter in Budapest
+new-page: true
+
+= Violence at Népszava
+
+The winter is a hard one. Most of the coal mines are in territory occupied by Czechoslovak troops, so there is no heating in the cities and many factories are closed. Unemployment is rising and the lines for bread are getting longer. The Communists are organizing demonstrations of the unemployed.
+
+On February 20, a Communist demonstration marches on the *Népszava* building, which houses our party's newspaper. Shots are fired between the demonstrators, the newspaper's staff and the police, and several people are killed. The next day, Béla Kun and other Communist leaders are arrested. Newspapers report that detectives beat Kun in custody.
+
+- @fair: Protest the treatment of Kun in custody, and demand that the Communists be given a public trial.
+- @crack: Support the police, and ask the government to ban the Communist Party.
+- @deal: Arrange for some of our leaders to meet with Kun in prison.
+
+@fair
+on-arrival: center_strength += 5; legitimacy += 1; kmp += 1; kun_policy = 0; left_dissent -= 4; right_dissent += 4
+
+We protest the beating of prisoners and demand a public trial for the Communist leaders. The statement strengthens our reputation as a party that respects the law, but the right-wing press and our own right wing accuse us of defending the people who attacked our newspaper.
+
+- @work: Continue
+
+@crack
+choose-if: right_strength >= 35
+unavailable-subtitle: The Right lacks the support to carry this motion.
+on-arrival: right_strength += 5; kmp -= 1; order += 1; workers -= 1; kun_policy = 2; right_dissent -= 4; left_dissent += 10; left_strength -= 2; right_strength += 2
+
+We ask the government to ban the Communist Party, and the police arrest more of its organizers. The Communists lose most of their organization in Budapest. In the working-class districts, people are saying that the Social Democrats have sided with the police. The Communists will remember it, and the left wing of the party is outraged.
+
+How do we explain our position?
+
+- @crack_communists: The Communists provoked the violence, and the government had to respond.
+- @crack_police: The police went too far, but the Communist Party still cannot be allowed to organize armed demonstrations.
+- @crack_silent: We make no further statement.
+
+@crack_communists
+on-arrival: legitimacy += 1; right_dissent -= 2
+
+We publish a statement blaming the Communists for the violence. The Károlyi government and the liberal press quote it approvingly.
+
+- @work: Continue
+
+@crack_police
+on-arrival: workers += 1; center_dissent += 3; right_dissent += 4
+
+We stand by the ban and condemn the beating of prisoners. In the working-class districts many take our statement as an admission that the arrests were a mistake.
+
+- @work: Continue
+
+@crack_silent
+on-arrival: kmp += 1; center_dissent += 4
+
+We say nothing. The Communists circulate their account of the arrests, and the printers ask why we have left them to answer it alone.
+
+- @work: Continue
+
+@deal
+choose-if: left_strength >= 25
+unavailable-subtitle: The Left lacks the support to carry this motion.
+on-arrival: left_strength += 5; kun_contact = 1; right_dissent += 10; center_dissent += 3; left_dissent -= 4
+
+Two members of the executive visit Kun at the Margit Boulevard prison after dark. By the next party meeting Garami has heard of the visit and wants to know who authorized it.
+
+- @work: Continue

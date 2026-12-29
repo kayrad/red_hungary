@@ -1,0 +1,28 @@
+# Scene ID: opposition
+title: A rival list
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/5/5b/N%C3%A9pszava_els%C5%91_sz%C3%A1ma_(1877._m%C3%A1jus_k%C3%B6zepe).jpg
+
+= A rival list
+
+[? if rival = 1 : Garami is touring our district branches. He wants a separate Social Democratic list and a secret ballot. ?][? if rival = 2 : Peidl has called the Right to the Trades Hall. The printers want him to head a trade union government. ?][? if rival = 3 : Kunfi and the factory delegates who left with him want each workshop to nominate its own candidates. ?][? if rival = 4 : Landler has opened a union office at the Eastern Station. His railwaymen refuse to give troop trains priority. ?][? if rival = 5 : Böhm and a group of officers who left with the Center intend to run against us. They want the soldiers to have a say in the next campaign. ?][? if rival = 6 : Weltner has published the Center’s list. We know several of the candidates from the print shop at *Népszava*. ?]
+
+The opposition is distributing food in the factory districts. Nominations close on Friday.
+
+- @act1: Admit their candidates and hold a secret ballot.
+- @act2: Offer to share the relief work with the unions.
+- @act3: Send the police to seize their ballots and supplies.
+
+@act1
+on-arrival: {! window.Line.domestic(Q,1); !}
+go-to: danube_route
+
+@act2
+choose-if: grain > 0
+unavailable-subtitle: The relief stores are empty.
+on-arrival: {! window.Line.domestic(Q,2); !}
+go-to: danube_route
+
+@act3
+on-arrival: {! window.Line.domestic(Q,3); !}
+go-to: danube_route

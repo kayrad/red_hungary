@@ -1,0 +1,23 @@
+# Scene ID: autumn
+title: After the armistice
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/f/f0/Budapest_1919._m%C3%A1jus_1._fortepan_75866.jpg
+on-arrival: {!
+Q.front=1; Q.train=0; Q.guard=0; Q.wounded=0; Q.raid=0; Q.relief=0; Q.sortie=0; Q.chapter=2; Q.session=1; Q.remaining=10;
+Q.bread=5+Math.floor(Q.order/2)+(Q.peasants>=5?1:0);
+Q.vienna=Q.terror_hard?0:1; Q.slovak=Q.north?2:0; Q.track=0;
+Q.link=0; Q.partner=0; Q.congress=0; Q.treaty=0; Q.russian=0;
+Q.sd_influence=Math.max(1,Q.sd_influence);
+Q.workers=Math.max(1,Q.workers);
+window.Line.start(Q);
+!}
+
+= The Vienna train
+
+The first Austrian delegation to reach Budapest since the fighting includes three railwaymen. They have brought soap to exchange for flour and want to arrange regular deliveries.
+
+[? if path = 2 : The Austrians ask about the assembly Kun promised us. So far only the councils have met. ?][? if path = 3 : Kun has arranged to receive our visitors on behalf of the whole party. It was our union that invited them. ?]
+
+Before the train leaves, a message comes in from Szolnok. Two companies of the National Army have crossed the river south of the town. Böhm wants the engine back.
+
+- @danube_start: Hear the dispatch from Szolnok.

@@ -1,0 +1,43 @@
+# Scene ID: october_congress
+title: October
+new-page: true
+
+= October
+
+*October 1923*
+
+[? if front >= 2 : Böhm has sent us a map of the approaches to Budapest. If the Slovaks sign a mutual assistance treaty today, we can call on them before the National Army reaches the city. ?]
+
+Delegates from Vienna and Košice have come to Budapest. On the agenda is a proposal to give the workers’ councils control of the railways, the municipal food depots and the post. The Austrian delegates insist on putting the proposal to a vote at home.
+
+- @vote0: Support the Vienna councils in taking over the city administration.
+- @vote1: Sign a treaty of mutual assistance with the Slovak republic.
+- @vote2: Submit the government’s record to a congress of Hungarian unions.
+
+@vote0
+new-page: true
+choose-if: (congress = 1 and vienna >= 5 and bread >= 3) and left_strength >= 30
+unavailable-subtitle: The Left lacks the support to carry this motion. The strike committee needed our barges in May. Requires 5 Vienna contacts and 3 food.
+on-arrival: left_strength += 5; congress = 2; bread -= 2
+
+The municipal employees vote in favor of the takeover.
+
+- @committee_check: Continue
+
+@vote1
+new-page: true
+choose-if: partner = 1 and army >= 4
+unavailable-subtitle: We need more troops and the support of a Slovak council government.
+on-arrival: center_strength += 5; army -= 1; partner = 2
+
+The Slovak delegation insists on separate votes in the joint council. Having spent four years trying to obtain much the same concession from Kun, we can hardly object.
+
+- @committee_check: Continue
+
+@vote2
+new-page: true
+on-arrival: center_strength += 5; sd_influence += 1; workers += 1
+
+The congress debates the government’s record for six days, including the distribution of boots.
+
+- @committee_check: Continue

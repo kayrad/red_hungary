@@ -1,0 +1,7 @@
+# Scene ID: sessions
+title: Council sessions
+on-arrival: {!
+Q.actions_left=0; Q.remaining=11-Q.session;
+window.Caucus.review(Q);
+!}
+go-to: leadership if party_case = 1; walkout if party_case = 2; roll if party_case = 4; bakery if party_case = 5; delegates if party_case = 6; conclusion if party_case = 0 and session >= 11; austrian_coal if party_case = 0 and session = 1; winter_quarters if party_case = 0 and session = 2; ruthenian_railways if party_case = 0 and session = 3; second_congress if party_case = 0 and session = 4; galicia if party_case = 0 and session = 5; peace_talks if party_case = 0 and session = 6; kosice_congress if party_case = 0 and session = 7; may_day if party_case = 0 and session = 8; party_rolls if party_case = 0 and session = 9; october_congress if party_case = 0 and session = 10

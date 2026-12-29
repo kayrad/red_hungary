@@ -1,0 +1,4 @@
+# Scene ID: danube_start
+title: The Council
+on-arrival: {! if (!Q.danube) window.Line.start(Q); !}
+go-to: danube_route

@@ -1,0 +1,29 @@
+# Scene ID: unions
+title: Union Work
+card-image: https://www.marxists.org/subject/art/posters/hungary/socialism-wealth-1.jpg
+new-page: true
+is-card: true
+tags: party_affairs
+frequency: 100
+
+= Union Work
+
+The trade unions are the backbone of our party. Unemployment and food shortages are getting worse in the working-class districts. What should the unions work on?
+
+- @coop: Open food cooperatives in the working-class districts.
+- @relief: Set up relief committees for the unemployed.
+- @easy_discard
+
+@coop
+on-arrival: actions_left -= 1; workers += 1; order += 1
+
+We have opened food cooperatives in the working-class districts. They sell bread, flour and potatoes at fixed prices.
+
+- @after_card: Continue
+
+@relief
+on-arrival: actions_left -= 1; workers += 2; right_dissent += 6; left_dissent -= 3
+
+The hardest hit districts now have relief committees. At the next budget meeting the Right asks how long we can afford to keep them going.
+
+- @after_card: Continue

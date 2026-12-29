@@ -1,0 +1,30 @@
+# Scene ID: morava
+title: The Morava crossings
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/b/bc/%C4%8Cs._panc%C3%A9%C5%99ov%C3%BD_vlak_pou%C5%BEit%C3%BD_v_boj%C3%ADch_s_Ma%C4%8Fary_na_Slovensku_1919.jpg
+
+= The Morava crossings
+
+A Czech armored train from Brno has opened fire on the station at Hodonín, where our supply trains from Budapest and Žilina meet. We still hold the Slovak end of the bridge.
+
+[? if pragueAid = 1 : The Czechs have brought up French guns. ?] An officer crosses the bridge under a white flag. He wants to discuss an armistice with the Slovak guards. [? if sk = 2 : Our sentries tell him that orders here come from Budapest. ?]
+
+- @hold: Send a battalion to dig in on the Slovak bank.
+- @strike: Ask the railwaymen in Brno to stop the ammunition train.
+- @terms: Agree to an armistice and leave the border to the Slovak guards.
+
+@hold
+choose-if: r >= 1
+unavailable-subtitle: We have no battalion to spare for the bridge.
+on-arrival: {! window.Line.crossing(Q,1); !}
+go-to: danube_route
+
+@strike
+choose-if: czechStrike = 1 and rail = 3 and votes >= 3
+unavailable-subtitle: The Brno strike committee needs union control of the timetable and enough votes to call a strike.
+on-arrival: {! window.Line.crossing(Q,2); !}
+go-to: danube_route
+
+@terms
+on-arrival: {! window.Line.crossing(Q,3); !}
+go-to: danube_route

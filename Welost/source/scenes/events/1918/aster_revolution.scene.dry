@@ -1,0 +1,38 @@
+# Scene ID: e_aster
+title: The Aster Revolution
+face-image: https://www.marxists.org/subject/art/posters/hungary/goodbye.jpg
+subtitle: Revolution in Budapest
+new-page: true
+
+= The Aster Revolution
+
+On October 28, a demonstration in Budapest ends in a clash with the police. Over the next three days the soldiers of the garrison join the demonstrators and occupy the telephone exchange, the railway stations and the military headquarters. Many of them wear asters in their caps. On October 31, soldiers shoot the former prime minister, István Tisza, and King Charles appoints Count Mihály Károlyi as prime minister.
+
+Károlyi leads the Hungarian National Council, which includes his own party, the Radicals, and us. The Council has demanded an end to the war and independence from Austria. It has not said what it intends to do about the king.
+
+- @republic: Demand that the Council proclaim a republic.
+- @council: Enter Károlyi's government, and leave the question of the monarchy for later.
+- @strike: Call a general strike, and organize workers' and soldiers' councils in the factories and barracks.
+
+@republic
+on-arrival: center_strength += 5; workers += 1; right_dissent += 8; right_strength -= 2; left_strength += 2
+
+The unions send delegates to the National Council to support our demand for a republic. Most of the crowd outside agrees with us. Garami thinks we are moving too fast.
+
+The republic is proclaimed on November 16.
+
+- @work: Continue
+
+@council
+on-arrival: joinedCabinet = 1; right_strength += 5; legitimacy += 2; entente += 1; left_dissent += 6; right_dissent -= 3; right_strength += 2
+
+We enter Károlyi's government and take several ministries. The Entente missions in Budapest treat this government as Hungary's legal authority. Several factory delegates on the Left ask what the workers have gained by our taking office.
+
+- @work: Continue
+
+@strike
+on-arrival: left_strength += 5; workers += 2; order -= 1; kmp += 1; legitimacy -= 1; right_dissent += 10; center_dissent += 4; left_dissent -= 6; left_strength += 3; right_strength -= 3
+
+We call a general strike, and workers' and soldiers' councils form in the factories and barracks. Many of them are organized by men who have returned from Russian captivity. The government blames us for the disorder. The Right wants us to call off the strike.
+
+- @work: Continue

@@ -1,0 +1,53 @@
+# Scene ID: factory_elections
+# Heading: Factory elections
+# Story: The Communists want a single list of candidates for each factory council. At the metalworks, two of our own members are running for the same seat.
+#
+# Story_2: Kun has sent a single list of candidates to the metalworks. The night shift has crossed out the name at the top and written in their shop steward.
+# Choice_1: Insist on a secret ballot in every shop.
+# Result_1: Our union delegates have won several more seats on the factory councils.
+#
+# Choice_2: Accept a joint list if we can run the food depots.
+# Result_2: The depots are in our hands. Three of our branches refuse to endorse the list.
+#
+# Choice_3: Let each union draw up its own list.
+# Result_3: The unions now print their election papers in several languages.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/c/c0/Enemy_Activities_-_Miscellaneous_-_The_Hungarian_Revolution._Automobile_loaded_with_revolutionists_dashing_through_streets_of_Budapest_-_NARA_-_31480144_%28cropped%29.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+# Decision rules
+bill('February 1921',C,'B','may-day-hungary',story.factory_elections.Heading,
+q.congressOutcome===3?story.factory_elections.Story_2:story.factory_elections.Story,
+opt(story.factory_elections.Choice_1,{votes:v+2,ballot:1},story.factory_elections.Result_1,q.congressOutcome===3&&v<5?'Kun controls the executive. Too few unions will challenge his list.':''),
+opt(story.factory_elections.Choice_2,{grain:g+3,votes:v-1,ballot:2},story.factory_elections.Result_2),
+opt(story.factory_elections.Choice_3,{ballot:3,press:1,votes:v+1},story.factory_elections.Result_3))

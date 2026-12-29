@@ -1,0 +1,10 @@
+title: Return card to hand.
+go-to: desk
+on-arrival: {!
+var card = this.state.lastPlayedCard;
+card.image = card.cardImage;
+this.state.currentHands['desk'].push(card);
+if (this.state.visits[card.id]) {
+    this.state.visits[card.id] -= 1;
+}
+!}

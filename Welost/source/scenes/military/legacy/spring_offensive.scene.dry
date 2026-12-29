@@ -1,0 +1,52 @@
+# Scene ID: spring_offensive
+title: The spring offensive
+new-page: true
+
+= The spring offensive
+
+[? if front > 0 : The National Army is advancing along the embankment. Our left has lost contact with headquarters. ?][? if front <= 0 : The National Army has come out of its winter quarters. The first shells have fallen in the goods yard at Szeged. ?] Böhm asks for the reserve.
+
+[? if wounded = 1 : The battalion that took the bridge is still short of officers. ?]
+
+- @a0: Run the armored train up to the embankment.
+- @a1: Call out the factory guards.
+- @a2: Commit the regulars.
+- @a3: Fall back and cover the evacuation.
+
+@a0
+new-page: true
+choose-if: train = 2
+unavailable-subtitle: The train must be on the southern line.
+on-arrival: front = 0; train = 3; army += 1
+
+The attack breaks up. A direct hit on the boiler puts the train out of action. The crew return on foot.
+
+- @interval: Continue
+
+@a1
+new-page: true
+choose-if: guard = 1
+unavailable-subtitle: We needed to arm the railwaymen at Szolnok.
+on-arrival: guard = 2; front = 0; workers -= 1; sd_influence += 1
+
+The railway battalion arrives and captures a field gun.
+
+- @interval: Continue
+
+@a2
+new-page: true
+choose-if: army >= 6 or (army >= 5 and wounded = 0)
+unavailable-subtitle: We need more troops, especially if we left the wounded at Szolnok.
+on-arrival: army -= 2; front -= 1
+
+The line holds. Böhm amalgamates the two battalions after the roll call.
+
+- @interval: Continue
+
+@a3
+new-page: true
+on-arrival: front += 1; bread += 2; army += 1
+
+The schools in the next town are requisitioned as billets.
+
+- @interval: Continue

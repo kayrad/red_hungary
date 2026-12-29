@@ -1,0 +1,23 @@
+# Scene ID: austria
+title: Our Austrian Comrades
+card-image: https://upload.wikimedia.org/wikipedia/commons/2/28/Sennecke_-_Otto_Bauer%2C_1919.jpg
+new-page: true
+is-card: true
+tags: party_affairs
+frequency: 100
+max-visits: 1
+view-if: step >= 3
+
+= Our Austrian Comrades
+
+Like us, the Austrian Social Democrats are facing the collapse of the monarchy and the hardships that followed.
+
+- @visit: Send a delegation to Vienna.
+- @easy_discard
+
+@visit
+on-arrival: actions_left -= 1; entente += 1; center_dissent -= 4; right_dissent -= 3
+
+We have sent a delegation to Vienna. The Austrian Social Democrats have given us advice on dealing with the Allies and on keeping the party together.
+
+- @after_card: Continue

@@ -1,0 +1,39 @@
+# Scene ID: ruthenian_railways
+title: Who owns the railway?
+new-page: true
+
+= Who owns the railway?
+
+*April 1920*
+
+The line to the Carpathian passes runs through Ruthenia. The local railway committees have received instructions from Prague and from Budapest. They have obeyed neither.
+
+- @vote0: Recognize the committees and pay the arrears in flour.
+- @vote1: Ask the Slovak unions to arbitrate.
+- @vote2: Leave the matter to Böhm.
+
+@vote0
+new-page: true
+on-arrival: left_strength += 5; track += 2; slovak += 1; bread -= 2
+
+The committees issue a timetable in three languages, including eastbound freight.
+
+- @committee_check: Continue
+
+@vote1
+new-page: true
+choose-if: center_strength >= 25
+unavailable-subtitle: The Center lacks the support to carry this motion.
+on-arrival: center_strength += 5; slovak += 2; sd_influence += 1
+
+The unions agree to a joint conference at Košice. The Ruthenian delegates insist on having a vote of their own.
+
+- @committee_check: Continue
+
+@vote2
+new-page: true
+on-arrival: right_strength += 5; track += 1; army += 1; slovak -= 1
+
+The army runs its own trains. Civilian passengers have to make their arrangements with the commanding officer.
+
+- @committee_check: Continue

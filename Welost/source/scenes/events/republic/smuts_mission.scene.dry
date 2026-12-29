@@ -1,0 +1,40 @@
+# Scene ID: s_gov
+title: The Smuts Mission
+face-image: https://www.marxists.org/subject/art/posters/hungary/proles-unite.jpg
+subtitle: An envoy from the Entente
+new-page: true
+
+= The Smuts Mission
+
+[? if path = 1 : Our government has been formed, and the Communist leaders are still in prison. ?][? if path = 4 : We have called for a Constituent Assembly, and the union committees are trying to fill the gap left by the government. ?]
+
+At the beginning of April, the South African general Jan Smuts arrives in Budapest as an envoy of the Entente. He proposes that Hungary accept the neutral zone from the Vix Note, in return for lifting the blockade and sending food. He makes no promises about the Romanian army.
+
+- @accept: Accept Smuts's proposal.
+- @counter: Make a counterproposal: we will accept the neutral zone if the Romanian army withdraws behind its own line.
+- @reject: Reject the proposal, and call for national resistance.
+
+@accept
+choose-if: right_strength >= 30
+unavailable-subtitle: The Right lacks the support to carry this motion.
+on-arrival: right_strength += 5; entente += 3; army -= 1; workers -= 1; kmp += 1; smuts = 1; left_dissent += 8; right_dissent -= 3
+
+We accept the proposal. Food shipments begin to arrive and the blockade is eased. Nationalist newspapers call us traitors, and so do the Communists in prison. The left wing of the party calls the agreement a surrender.
+
+- @work: Continue
+
+@counter
+on-arrival: center_strength += 5; entente += 1; smuts = 2; center_dissent -= 2
+
+For the next few weeks we exchange letters with Paris. Smuts has gone home and nobody can tell us when to expect a decision.
+
+- @work: Continue
+
+@reject
+choose-if: left_strength >= 25
+unavailable-subtitle: The Left lacks the support to carry this motion.
+on-arrival: left_strength += 5; legitimacy += 1; entente -= 2; army += 1; workers += 1; smuts = 0; right_dissent += 6; left_dissent -= 4
+
+Thousands turn out in Budapest at our call for resistance. Garami can no longer get a hearing at the Allied missions.
+
+- @work: Continue

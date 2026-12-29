@@ -1,0 +1,37 @@
+# Scene ID: border
+title: A mile of frontier
+new-page: true
+
+= A mile of frontier
+
+The Soviet advance has stalled. For the moment our common frontier consists of a customs house, a sawmill and about a mile of road. The sawmill has changed hands twice during the fighting.
+
+- @a0: Send a second battalion to relieve the first.
+- @a1: Let the Ukrainian staff take command.
+- @a2: Evacuate the salient while we still can.
+
+@a0
+new-page: true
+choose-if: army >= 3
+unavailable-subtitle: We have too few troops to spare.
+on-arrival: army -= 1; slovak += 2; relief = 1
+
+The sawmill resumes work and supplies sleepers for our railway.
+
+- @interval: Continue
+
+@a1
+new-page: true
+on-arrival: russian = 1; sd_influence -= 1; army += 1
+
+The new commander asks for a political commissar. Kun has a name ready.
+
+- @interval: Continue
+
+@a2
+new-page: true
+on-arrival: link = 0; front -= 1; army += 1
+
+The mountain battalion arrives back on the Tisza in time to take over the night watch.
+
+- @interval: Continue

@@ -1,0 +1,41 @@
+# Scene ID: roll
+title: The voter rolls
+new-page: true
+
+= The voter rolls
+
+The reformists have obtained the city’s voter rolls. One district has more voters than residents. In another, hundreds of women from the munitions plants are barred from voting as “temporary residents.” The election date is already set.
+
+- @p0: Postpone the election and check the rolls door to door.
+- @p1: Hold the election with the present rolls.
+- @p2: Let the unions hear appeals at the factory gates.
+
+@p0
+on-arrival: {!
+Q.legitimacy+=2; Q.sd_influence+=1; Q.right_dissent+=10; Q.left_strength+=5; Q.workers++;
+window.Caucus.settle(Q);
+!}
+
+Hundreds of the women have lived in the same factory housing for four years. The factory delegates get the credit for restoring their votes.
+
+- @resume_party: Continue
+
+@p1
+on-arrival: {!
+Q.right_strength+=5; Q.entente++; Q.vienna++; Q.left_dissent+=16; Q.workers--;
+window.Caucus.settle(Q);
+!}
+
+The district secretaries win. Workers in the factory districts protest the result.
+
+- @resume_party: Continue
+
+@p2
+on-arrival: {!
+Q.center_strength+=5; Q.order++; Q.sd_influence++; Q.right_dissent+=6;
+window.Caucus.settle(Q);
+!}
+
+The printers add the missing names to the rolls. The unions hear appeals until the polls open.
+
+- @resume_party: Continue

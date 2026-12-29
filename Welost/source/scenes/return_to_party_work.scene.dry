@@ -1,0 +1,6 @@
+# Scene ID: work
+title: Party work
+on-arrival: {!
+window.Caucus.settle(Q);
+!}
+go-to: desk

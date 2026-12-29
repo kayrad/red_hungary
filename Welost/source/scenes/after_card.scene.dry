@@ -1,0 +1,5 @@
+title: After the card
+on-arrival: {!
+window.Caucus.settle(Q);
+!}
+go-to: end_month if actions_left <= 0; desk if actions_left > 0

@@ -1,0 +1,53 @@
+# Scene ID: kladno_strike
+# Heading: The People’s House
+# Story: The police have driven the left wing of the Social Democratic Party out of the People’s House in Prague. The miners at Kladno have come out on strike. A comrade from Brno brings us their appeal to the other unions.
+#
+# Choice_1: Print their appeal in Czech and Slovak.
+# Result_1: The shop stewards in Brno read out the appeal at the factory gates.
+# Blocked_1: We have no press, and the Slovaks cannot print it for us.
+#
+# Choice_2: Call a sympathy strike on the Austrian line.
+# Result_2: The railwaymen in Brno and Vienna stopped work for a day. They are collecting money for the families of the arrested miners.
+#
+# Choice_3: Keep the coal trains running.
+# Result_3: Our railwaymen stayed at work and voted a day’s pay to the families in Kladno.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/b/b9/Cseh_L%C3%A9gi%C3%B3_-_Vencel_t%C3%A9r%2C_Pr%C3%A1ga_-_1918._december_21.png
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+# Decision rules
+bill('December 1920',D,'cz','proles-unite',story.kladno_strike.Heading,
+story.kladno_strike.Story,
+opt(story.kladno_strike.Choice_1,{cz:1,grain:g-1},story.kladno_strike.Result_1,!press&&sk!==3?story.kladno_strike.Blocked_1:bread()),
+opt(story.kladno_strike.Choice_2,{cz:1,at:1,votes:v-2},story.kladno_strike.Result_2),
+opt(story.kladno_strike.Choice_3,{grain:g+1,votes:v+1},story.kladno_strike.Result_3))

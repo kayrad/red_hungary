@@ -1,0 +1,50 @@
+title: Vilmos Böhm
+card-image: https://upload.wikimedia.org/wikipedia/commons/c/c6/William-bohm-comisario-hungr%C3%ADa--outlawsdiary00tormuoft.png
+is-pinned-card: true
+tags: advisor
+new-page: true
+view-if: bohm_advisor = 1
+
+= Vilmos Böhm
+
+[? if advisor_timer = 2 : 2 months until our advisors can act again. ?][? if advisor_timer = 1 : 1 month until our advisors can act again. ?]
+
+Vilmos Böhm is an organizer among the metalworkers and a member of the party executive. He is one of the few Social Democrats with an interest in military affairs.
+
+- @officer_corps
+- @defense_plan
+- @demob
+- @desk: Return to the desk
+
+@officer_corps
+title: Put the officers under one command
+subtitle: Böhm wants the volunteers to report to army headquarters.
+choose-if: advisor_timer <= 0
+unavailable-subtitle: Böhm wants the volunteers to report to army headquarters.
+on-arrival: actions_left -= 1; advisor_timer = 2; army += 2; center_strength += 2; left_dissent += 6; center_dissent -= 6
+
+The volunteers report to headquarters. Several delegates on the Left recognize their old commanding officers.
+
+- @after_card: Continue
+
+@defense_plan
+title: Plan the defense of Budapest
+subtitle: Böhm fears an attack from the east.
+choose-if: advisor_timer <= 0
+unavailable-subtitle: Böhm fears an attack from the east.
+on-arrival: actions_left -= 1; advisor_timer = 2; army += 1; order += 1; center_dissent -= 6; center_strength += 1
+
+Böhm has drawn up a plan for the defense of Budapest. We still need men to carry it out.
+
+- @after_card: Continue
+
+@demob
+title: Find jobs for returning soldiers
+subtitle: The metalworkers know which shops are hiring.
+choose-if: advisor_timer <= 0
+unavailable-subtitle: The metalworkers know which shops are hiring.
+on-arrival: actions_left -= 1; advisor_timer = 2; order += 2; workers += 1; center_strength += 2; center_dissent -= 4
+
+The men queue outside the union hall with their discharge papers. By Saturday the railway workshops have taken on two hundred fitters.
+
+- @after_card: Continue

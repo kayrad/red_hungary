@@ -1,0 +1,87 @@
+# Scene ID: e_vix
+title: The Vix Note
+face-image: https://www.marxists.org/subject/art/posters/hungary/brother-help-1.jpg
+subtitle: The Entente's demands
+new-page: true
+
+= The Vix Note
+
+On March 20, the Entente's representative in Budapest, Lieutenant Colonel Fernand Vix, delivers a note to the Károlyi government. The Entente demands that our army give up more of eastern Hungary to make way for a neutral zone. Few people in Budapest expect us to get the land back.
+
+Károlyi refuses to accept the terms. His government is resigning and we have been asked to form a new one. Can we govern alone? The Communist leaders are still in prison, but they have considerable support among the soldiers and the unemployed in Budapest.
+
+[? if right_strength > left_strength and right_strength > center_strength : Garami says that it would be suicide to rely on Russia against the Entente. ?][? if left_strength > right_strength and left_strength > center_strength : Landler and the factory delegates want us to reach an agreement with Kun. ?]
+
+- @sd_gov: Form a Social Democratic government on our own, and keep negotiating with the Entente.
+- @conditional: Merge with the Communists, on the condition that they accept a national assembly, the right of village assemblies to settle land disputes, and limits on the use of terror.
+- @unconditional: Merge with the Communists without conditions. Only Russia and a Red Army can save the country now.
+- @refuse: Refuse to take power, and call for elections to a Constituent Assembly.
+
+@sd_gov
+choose-if: (entente >= 2 and legitimacy >= 3 and (right_strength + center_strength) >= 55) and right_strength >= 25
+unavailable-subtitle: We need a strong Right, a working majority with the Center, and enough standing at home and with the Entente.
+on-arrival: right_strength += 5; path = 1; path_sd = 1; sd_influence = 0; left_dissent += 15; right_dissent -= 5; center_dissent += 3
+
+The party executive decides in less than a day. We form a government of our own, with Kunfi, Garami, Böhm and Garbai dividing the ministries. The Communist leaders remain in prison.
+
+While we wait for an answer from the Entente, the Left presses the new government to release Kun and his comrades.
+
+- @work: Continue
+
+@conditional
+on-arrival: {!
+Q.center_strength += 5;
+Q.path = 2;
+Q.path_sd = 0;
+var infl = 5;
+if (Q.unity >= 7) { infl += 1; }
+if (Q.kun_contact >= 1) { infl += 1; }
+if (Q.kmp >= 6) { infl -= 2; }
+if (Q.kun_policy == 2) { infl -= 1; }
+Q.sd_influence = infl;
+Q.workers += 1;
+Q.legitimacy -= 1;
+Q.entente -= 2;
+Q.army += 1;
+Q.right_dissent += 8;
+Q.left_dissent -= 3;
+!}
+
+On March 21, our leaders go to the prison and draw up a merger agreement with Kun. The merged party is called the Hungarian Socialist Party, and the new government is the Revolutionary Governing Council. Sándor Garbai is its president, but Kun, as Commissar for Foreign Affairs, is clearly the man in charge.
+
+Kun signs our conditions. Garami refuses to serve in the new government.
+
+- @work: Continue
+
+@unconditional
+choose-if: left_strength >= 35 and left_strength > right_strength and left_strength > center_strength
+unavailable-subtitle: The Left needs more support and must lead the party.
+on-arrival: {!
+Q.path = 3;
+Q.path_sd = 0;
+Q.sd_influence = 2;
+Q.army += 2;
+Q.workers += 1;
+Q.entente -= 2;
+Q.legitimacy -= 1;
+Q.right_dissent += 20;
+Q.center_dissent += 8;
+Q.left_dissent -= 10;
+Q.left_strength += 5;
+Q.right_strength -= 4;
+!}
+
+On March 21, the merger agreement is only a few lines long. The Hungarian Soviet Republic is proclaimed, and the prison where Kun and the other Communists are held becomes a cabinet room within a few hours. We have several seats on the Governing Council.
+
+We begin recruiting for a Red Army and ask Russia for help. The Entente has stopped talking to us. Garami and the right wing of the party say that they will not take part in it.
+
+- @work: Continue
+
+@refuse
+on-arrival: right_strength += 5; path = 4; path_sd = 1; sd_influence = 0; legitimacy += 1; order -= 1; kmp += 2; left_dissent += 8; center_dissent += 5; right_dissent -= 5
+
+We decline to form a government and call for elections to a Constituent Assembly. Károlyi has left office and the Communists are out in the streets demanding power for the councils.
+
+For a day Budapest has no government.
+
+- @work: Continue

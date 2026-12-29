@@ -1,0 +1,6 @@
+
+(..1.999) very low
+(2..3.999) low
+(4..6.999) medium
+(7..8.999) high
+(9..) very high

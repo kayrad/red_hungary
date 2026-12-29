@@ -1,0 +1,53 @@
+# Scene ID: white_cavalry
+# Heading: White cavalry on the Tisza
+# Story: The Whites have built a pontoon bridge just upstream from the ferry. Their cavalry is already across. The commander at {town} asks us to send the reserves bound for the Carpathians.
+#
+# Choice_1: Divert the reserves to the ferry.
+# Result_1: Our infantry drives the cavalry back across the river and posts a guard at the ferry.
+#
+# Choice_2: Cut the pontoon bridge loose.
+# Result_2: The current carries the pontoons downstream. With their retreat cut off, the cavalrymen surrender.
+# Blocked_2: We need the river guard or engineers from Soviet Ukraine.
+#
+# Choice_3: Withdraw under cover of the guns.
+# Result_3: The gunners keep the road open until the last of our men get through. Families from the river towns follow them on foot.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/9/9c/Hungarian-Romanian_War_of_1919_%28National_Military_Museum_Collection%29_32.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+# Decision rules
+bill('April 1921',F,'S','defender-1',story.white_cavalry.Heading,
+story.white_cavalry.Story.replace('{town}',south[Math.max(0,d)]),
+opt(story.white_cavalry.Choice_1,{d:push,r:r-1,guard:1},story.white_cavalry.Result_1,troops()),
+opt(story.white_cavalry.Choice_2,{guard:0,d:push},story.white_cavalry.Result_2,!guard&&!link?story.white_cavalry.Blocked_2:''),
+opt(story.white_cavalry.Choice_3,{d:fall,r:r+2,guard:0},story.white_cavalry.Result_3))

@@ -1,0 +1,34 @@
+# Scene ID: interval
+title: In recess
+on-arrival: {!
+Q.front=Math.max(0,Math.min(4,Q.front));
+Q.bread+=Q.treaty-(Q.session%2===0?1:0);
+if([2,5,7,9].includes(Q.session)) Q.bread+=Q.peasants>=5?2:1;
+window.Caucus.settle(Q);
+if(Q.russian && [5,8,10].includes(Q.session)) Q.sd_influence=Math.max(0,Q.sd_influence-1);
+Q.shortfall=Math.max(0,-Q.bread);
+Q.workers=Math.max(0,Q.workers-Q.shortfall);
+Q.bread=Math.max(0,Q.bread);
+Q.session++; Q.remaining--;
+!}
+go-to: defeat if front >= 4; conclusion if front < 4 and (workers <= 0 or sd_influence <= 0); shortage if shortfall > 0 and front < 4 and workers > 0 and sd_influence > 0; sessions if shortfall = 0 and front < 4 and workers > 0 and sd_influence > 0
+
+@shortage
+new-page: true
+
+= Short rations
+
+The bakers have reduced bread rations this week. We have lost [+ shortfall +] union support.
+
+- @sessions: Continue
+
+@defeat
+new-page: true
+
+= The last tram
+
+The last tram from Kelenföld brings the district council staff and their membership rolls. The National Army is already on the Buda side of the river.
+
+We vote to dissolve the Council. The union offices are to remain open as long as possible.
+
+- @final.credits_end: End the game

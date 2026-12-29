@@ -1,0 +1,29 @@
+# Scene ID: rural
+title: Rural Organizing
+card-image: https://www.marxists.org/subject/art/posters/hungary/join-red-army.jpg
+new-page: true
+is-card: true
+tags: party_affairs
+frequency: 100
+
+= Rural Organizing
+
+The party has almost no organization outside the cities and the industrial towns, and most of the country's population are peasants and agricultural laborers.
+
+- @laborers: Organize the agricultural laborers.
+- @smallholders: Reach out to the smallholders.
+- @easy_discard
+
+@laborers
+on-arrival: ruralBranch = 1; actions_left -= 1; peasants += 1; workers += 1; center_dissent -= 2
+
+We have sent organizers to the large estates, and several agricultural laborers' unions have been founded.
+
+- @after_card: Continue
+
+@smallholders
+on-arrival: ruralPact = 1; actions_left -= 1; peasants += 2; left_dissent += 6
+
+We have held meetings with smallholders on the Great Plain. Many of our urban members do not like the party courting people who own land.
+
+- @after_card: Continue

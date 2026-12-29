@@ -1,0 +1,37 @@
+title: The Congress of Councils
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/6/62/Parlamento-budapest--outlawsdiary00tormuoft.jpg
+on-arrival: {! window.Ballot.congress(Q); !}
+
+= The Congress of Councils
+
+On June 14 the delegates take their seats in Parliament. The unions have counted the votes for the new executive. For every hundred delegates, [+ unionDelegates +] back us and [+ kunDelegates +] back Kun.
+
+[? if unionDelegates > 50 : We can elect the executive on our own. Kun offers to keep the Communists in the government if we share the appointments. ?][? if unionDelegates = 50 : The two lists have exactly the same support. Neither side can elect a chairman. ?][? if unionDelegates < 50 : Kun has the votes. He still needs the railwaymen to move troops, and their delegates have offered to bargain for us. ?]
+
+- @union: Elect an executive led by the unions.
+- @share: Divide the commissariats between the two groups.
+- @kun: Give Kun the executive. Keep our men at the War Commissariat.
+
+@union
+choose-if: unionDelegates > 50
+unavailable-subtitle: The unions lack a majority in congress.
+on-arrival: {! window.Ballot.chair(Q,1); !}
+
+Garbai takes the chair. The Communists walk out of the sitting on food supplies. We have to send our own men to take over the depots.
+
+- @v_summer: Hear the news from the military academy.
+
+@share
+on-arrival: {! window.Ballot.chair(Q,2); !}
+
+The unions keep the supply offices. Kun stays at Foreign Affairs. [? if kunMajority = 1 : His supporters have the casting vote on appointments. ?][? if kunMajority = 0 : The two groups agree to clear appointments with the union secretaries. ?]
+
+- @v_summer: Hear the news from the military academy.
+
+@kun
+on-arrival: {! window.Ballot.chair(Q,3); !}
+
+Kun’s supporters take charge of the executive. The first order they sign gives the army priority on the railways. Our commissars are to see that it goes through.
+
+- @v_summer: Hear the news from the military academy.

@@ -1,0 +1,39 @@
+title: The council elections
+new-page: true
+
+= The council elections
+
+On April 7 the workers, soldiers and farm laborers elect their local councils. Women may vote on the same terms as men. Employers have been struck off the rolls.
+
+We have merged with the Communists. In the metalworkers’ hall the secretary reads out the party list. Someone asks who put it together.
+
+[? if hours = 1 : The men who led the campaign for the eight-hour day have brought a list of their own. ?][? if ruralBranch = 1 : The farm workers’ branches have sent in their nominations by post. ?]
+
+- @shops: Ask each union to choose its own candidates.
+- @county: Send our organizers out to the villages.
+- @joint: Accept the list drawn up with Kun.
+
+@shops
+on-arrival: {! window.Ballot.local(Q,1); !}
+go-to: returns
+
+@county
+on-arrival: {! window.Ballot.local(Q,2); !}
+go-to: returns
+
+@joint
+on-arrival: {! window.Ballot.local(Q,3); !}
+go-to: returns
+
+@returns
+new-page: true
+
+= The local returns
+
+Our secretaries have been going over the names. Of every hundred delegates elected, about [+ councilShare +] will vote with the Social Democrats.
+
+[? if localVote = 1 : At the busiest works the men voted at the change of shift. The night crew insisted on hearing all the speeches again. ?][? if localVote = 2 and land = 1 : In the villages our organizers found a ready audience among the families who got land this winter. ?][? if localVote = 2 and land != 1 : At several estates the first question was when the men could expect plots of their own. ?][? if localVote = 3 : The joint list went through in time for the soldiers to leave for the front. Several of Kun’s men now sit for districts where we used to have every seat. ?]
+
+The town and county councils must still choose their delegates to the national congress.
+
+- @work: Return to the party office.

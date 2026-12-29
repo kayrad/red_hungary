@@ -1,0 +1,45 @@
+title: The electoral register
+new-page: true
+on-arrival: repStage = 6
+
+= The electoral register
+
+The Assembly has called an election for May. In the industrial suburbs the clerks have struck the names of lodgers off the rolls. Some have lived in the same house since before the war.
+
+[? if cabinet = 7 : The KMP has called its deputies back to Budapest. Several of them have lost their own votes. ?][? if banned = 1 : The Communists have petitioned for the right to stand again. ?][? if cabinet = 2 or cabinet = 5 : Jászi threatens to resign if we let the new lists stand. ?][? if repDebt >= 3 : Two months’ pay is due to the railway shops. The opposition papers print the unpaid bills on the front page. ?]
+
+- @equal: Restore the old rolls and let every party stand.
+- @restrict: Accept the revised lists.
+- @clerks: Send clerks from the Interior Ministry to register lodgers at home.
+- @appeal: Have the union branches file an appeal for each lodger.
+
+@equal
+on-arrival: {! window.Ballot.policy(Q,6,1); !}
+
+The court orders the clerks to put the lodgers back on the rolls. [? if cabinet != 6 and interiorOurs = 0 : Jászi sends a copy of the order to every village in the country. ?] [? if mayPolicy = 2 : For the first time since the ban, the Communists have a place on the ballot. ?]
+
+- @second_campaign: Continue
+
+@restrict
+on-arrival: {! window.Ballot.policy(Q,6,2); !}
+
+Thousands of workers lose their vote. [? if firstCabinet = 2 or firstCabinet = 5 : The Radicals leave the cabinet and campaign against us. ?]
+
+[? if redBreak = 6 : The Communist ministers resign and join the protests outside the Assembly. ?][? if redBreak = 6 and cabinet = 6 : We lose the confidence vote and go into opposition. ?][? if redBreak = 6 and cabinet = 1 : We have enough seats to carry on alone. ?]
+
+- @second_campaign: Continue
+
+@clerks
+view-if: interiorOurs = 1
+on-arrival: {! window.Ballot.policy(Q,6,4); !}
+
+The clerks start in the tenements near the works. By Sunday they have run out of forms and the ministry has to pay the printers overtime.
+
+- @second_campaign: Continue
+
+@appeal
+on-arrival: {! window.Ballot.policy(Q,6,3); !}
+
+The printers work through the night to get the forms out. By the deadline most of our members are back on the register.
+
+- @second_campaign: Continue

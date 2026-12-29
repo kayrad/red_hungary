@@ -1,0 +1,41 @@
+# Scene ID: delegates
+title: Who appoints the foreman?
+new-page: true
+
+= Who appoints the foreman?
+
+The men at the railway works have voted to dismiss their foreman, an old party member. He has brought us his letter of appointment. It bears our own seal.
+
+- @p0: Uphold the workers’ vote.
+- @p1: Let the metalworkers’ union decide.
+- @p2: Keep him until the army gets its freight cars.
+
+@p0
+on-arrival: {!
+Q.left_strength+=5; Q.workers+=2; Q.right_dissent+=14; Q.order--; Q.track++;
+window.Caucus.settle(Q);
+!}
+
+The men elect one of the mechanics. Several district secretaries object to the vote.
+
+- @resume_party: Continue
+
+@p1
+on-arrival: {!
+Q.center_strength+=5; Q.center_dissent-=8; Q.left_dissent+=9; Q.sd_influence++;
+window.Caucus.settle(Q);
+!}
+
+The union finds the foreman a desk job and names his successor.
+
+- @resume_party: Continue
+
+@p2
+on-arrival: {!
+Q.army+=2; Q.left_dissent+=18; Q.right_strength+=4; Q.workers--;
+window.Caucus.settle(Q);
+!}
+
+The freight cars leave on time. The men demand a vote on the next appointment.
+
+- @resume_party: Continue

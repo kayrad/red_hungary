@@ -1,0 +1,50 @@
+title: Zsigmond Kunfi
+card-image: https://upload.wikimedia.org/wikipedia/commons/8/83/Kunfi_Zsigmond_(Vajda_M._P%C3%A1l%2C_1913).jpg
+is-pinned-card: true
+tags: advisor
+new-page: true
+view-if: kunfi_advisor = 1
+
+= Zsigmond Kunfi
+
+[? if advisor_timer = 2 : 2 months until our advisors can act again. ?][? if advisor_timer = 1 : 1 month until our advisors can act again. ?]
+
+Zsigmond Kunfi is a former schoolteacher. Many factory delegates ask him to take their proposals to the party leadership.
+
+- @factory_tour
+- @worker_schools
+- @organize
+- @desk: Return to the desk
+
+@factory_tour
+title: Speak at the factories
+subtitle: Kunfi is popular among the workers.
+choose-if: advisor_timer <= 0
+unavailable-subtitle: Kunfi is popular among the workers.
+on-arrival: actions_left -= 1; advisor_timer = 2; workers += 2; left_strength += 3; left_dissent -= 10; right_dissent += 6
+
+Kunfi speaks at factories across Budapest. Garami’s supporters say he promises too much.
+
+- @after_card: Continue
+
+@worker_schools
+title: Open evening classes
+subtitle: Kunfi believes in education for workers.
+choose-if: advisor_timer <= 0
+unavailable-subtitle: Kunfi believes in education for workers.
+on-arrival: actions_left -= 1; advisor_timer = 2; legitimacy += 1; workers += 1; left_strength += 2; left_dissent -= 8
+
+Workers can now study reading, bookkeeping and economics at our party halls after work.
+
+- @after_card: Continue
+
+@organize
+title: Organize the factory delegates
+subtitle: Build support for the left in the party.
+choose-if: advisor_timer <= 0
+unavailable-subtitle: Build support for the left in the party.
+on-arrival: actions_left -= 1; advisor_timer = 2; left_strength += 10; left_dissent -= 5
+
+Kunfi returns from the factory meetings with a list of delegates pledged to support the councils.
+
+- @after_card: Continue

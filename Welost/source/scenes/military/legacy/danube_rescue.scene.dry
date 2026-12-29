@@ -1,0 +1,37 @@
+# Scene ID: danube_rescue
+title: Gunfire on the Danube
+new-page: true
+
+= Gunfire on the Danube
+
+[? if congress = 1 : The last flour barge has grounded within sight of the Vienna docks. ?][? if congress = 0 : A Hungarian tug has run aground on the way home from Vienna. ?] Somebody on the bank has opened fire. The crew have taken shelter behind the boiler.
+
+- @a0: Send the river patrol.
+- @a1: Let the dockers bring the crew off.
+- @a2: Recall the flotilla to Budapest.
+
+@a0
+new-page: true
+choose-if: army >= 4 and vienna >= 2
+unavailable-subtitle: We need more troops and help from Vienna.
+on-arrival: army -= 1; vienna += 2; congress = 1
+
+The patrol rescues the crew under fire. The dockers elect the Hungarian skipper to their strike committee.
+
+- @interval: Continue
+
+@a1
+new-page: true
+on-arrival: workers += 1; vienna += 1
+
+The dockers come out in rowing boats after dark. The crew are all accounted for.
+
+- @interval: Continue
+
+@a2
+new-page: true
+on-arrival: front -= 1; bread += 2
+
+The patrol boats are back on duty at the railway bridge.
+
+- @interval: Continue

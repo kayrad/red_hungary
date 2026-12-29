@@ -1,0 +1,52 @@
+# Scene ID: winter_timetable
+# Heading: The winter timetable
+# Story: We have enough engines for the mail train and two freight trains a day. The army wants both freight trains. How are we to feed the cities?
+#
+# Choice_1: Reserve the morning train for the markets.
+# Result_1: The milk trains now reach Budapest before the markets open.
+#
+# Choice_2: Give troop trains priority.
+# Result_2: Two battalions have arrived from the west. The milk trains wait at every junction.
+#
+# Choice_3: Let the depot committees set the timetable.
+# Result_3: The railway union has agreed to Sunday work. The first train took grain to the northern districts.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/5/5c/M%C3%A1v_Class_601_1914.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+# Decision rules
+bill('January 1920',C,'B','railway-workers-1',story.winter_timetable.Heading,
+story.winter_timetable.Story,
+opt(story.winter_timetable.Choice_1,{rail:1,grain:g+1},story.winter_timetable.Result_1),
+opt(story.winter_timetable.Choice_2,{rail:2,r:r+2,votes:v-1},story.winter_timetable.Result_2),
+opt(story.winter_timetable.Choice_3,{rail:3,votes:v+2,grain:g-1},story.winter_timetable.Result_3,bread()))

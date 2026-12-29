@@ -1,0 +1,34 @@
+title: The constitution
+new-page: true
+on-arrival: repStage = 10
+
+= The constitution
+
+The Assembly has voted to keep the republic. The draft gives the president power to rule by decree when Parliament cannot meet. A deputy asks who is to decide when that is.
+
+[? if cabinet = 6 : The ministry is divided. Our amendment may carry. ?][? if cabinet = 2 or cabinet = 5 : Jászi has drawn up an amendment requiring a vote of the Assembly within a week. ?]
+
+- @limit: Have the Assembly confirm every decree within a week.
+- @powers: Leave the decision to the president.
+- @unions: Give the unions a seat on the emergency committee.
+
+@limit
+on-arrival: {! window.Ballot.policy(Q,10,1); !}
+
+The amendment passes. Several officers who had counted on the president to ban strikes by decree resign their commissions.
+
+- @army_bill: Read the officers’ petition.
+
+@powers
+on-arrival: {! window.Ballot.policy(Q,10,2); !}
+
+The president signs the constitution. The Budapest unions ask whether a rail strike now counts as an emergency.
+
+- @army_bill: Read the officers’ petition.
+
+@unions
+on-arrival: {! window.Ballot.policy(Q,10,3); !}
+
+The printers’ secretary takes the first seat. The Smallholders ask why no one thought of inviting the farmers.
+
+- @army_bill: Read the officers’ petition.

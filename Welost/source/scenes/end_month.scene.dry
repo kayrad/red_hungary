@@ -1,0 +1,17 @@
+title: End the month
+on-arrival: {!
+Q.step += 1;
+Q.actions_left = 1;
+if (Q.advisor_timer > 0) { Q.advisor_timer -= 1; }
+if (Q.crisis_cooldown > 0) { Q.crisis_cooldown -= 1; }
+var m = Q.step;
+if (m % 2 == 0) { Q.order -= 1; }
+if (m % 3 == 0) { Q.legitimacy -= 1; Q.kmp += 1; }
+if (m % 3 == 1) { Q.entente -= 1; }
+if (m % 3 == 2) { Q.workers -= 1; }
+var fs = ['right', 'center', 'left'];
+for (var i = 0; i < fs.length; i++) {
+    if (m % 2 == 0) { Q[fs[i] + '_dissent'] += 2; }
+}
+!}
+go-to: tick

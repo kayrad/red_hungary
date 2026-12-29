@@ -1,0 +1,91 @@
+# Scene ID: right_to_leave
+# Heading: The right to leave
+#
+# Heading_2: A second invitation
+# Story: The federal army has taken seed grain from Romanian villages to feed the garrison at {city}. Spring sowing is due to begin in a fortnight. On Sunday the Romanian council will vote on leaving the federation.
+# Story_ro: The villages sold their wheat to the army at the price fixed in Bucharest. Now the commissars are back for a second delivery, this time without payment. The farmers have won enough votes in the council to put withdrawal on the agenda.
+# Story_sk: The Slovak frontier guard went a week on half rations after our army took over its stores. In Košice even the men who signed the charter are demanding a vote on leaving the federation.
+# Story_cz: The army has taken the flour set aside for the canteens at the Brno works. The night shift walked out. Its delegates have gone to Prague to call for a vote on withdrawal.
+# Story_tr: The schools in the mountain villages served their last hot meal on Friday. The army has requisitioned the rest of the flour. At the teachers’ request the council in {city} will vote on leaving the federation.
+# Story_at: Vienna has had to cut the bread ration to meet the army’s latest demand for grain. In the factory elections the candidates who stood for leaving the federation did well enough to force a vote.
+# Story_5: {places} has asked to discuss the charter again when we meet to renew the customs agreement.
+# Story_6: {places} have asked to discuss the charter again when we meet to renew the customs agreement.
+# Story_9: The customs agreement expires this month. So far we have had no reply to our invitation to discuss the charter.
+#
+# Choice_1: Give each republic a veto over new levies. Let the vote go ahead.
+# Result_1: With the new clause in the charter, the motion to leave fell short of a majority.
+# Blocked_1: The executive refuses to put the motion to a vote.
+#
+# Choice_2: Repay the council in grain from our own stores.
+# Result_2: The delegates withdrew their motion when the grain arrived.
+#
+# Choice_3: Sign the charter with {city}.
+# Choice_3_2: Put the charter to a vote.
+# Blocked_3: No council is ready to sign.
+#
+# Choice_4: Let them leave and keep the border open.
+# Choice_4_2: Renew the trade agreement.
+# Result_4: {city} has withdrawn its delegates. The customs agreement stands.
+# Result_4_2: Trade will continue on the old terms.
+#
+# Choice_5: Block the vote and suspend one delegate from each member republic.
+# Result_5: The suspended delegates have appealed to the other councils.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/b/b7/Bela.Kun.Revolution.1919.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+- @a3: [Choice_4]
+- @a4: [Choice_5]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+@a3
+view-if: {! return !window.Line.card(Q).choices[3].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[3].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,3); !}
+go-to: danube_route
+
+
+@a4
+view-if: {! return !window.Line.card(Q).choices[4].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[4].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,4); !}
+go-to: danube_route
+
+# Decision rules
+bill('March 1923',D,rebel||free[0]||'B','brother-help-1',union?story.right_to_leave.Heading:story.right_to_leave.Heading_2,
+dispute?story.right_to_leave.Story.replace('{city}',capital(q,'tr')):union?story.right_to_leave['Story_'+rebel].replace('{city}',city):free.length?(free.length===1?story.right_to_leave.Story_5:story.right_to_leave.Story_6).replace('{places}',list(free)):story.right_to_leave.Story_9,
+opt(story.right_to_leave.Choice_1,{votes:v-1,seat:1,constitution:1},story.right_to_leave.Result_1,f===2&&q.seat===2?story.right_to_leave.Blocked_1:'',!union),
+opt(story.right_to_leave.Choice_2,{grain:g-2},story.right_to_leave.Result_2,bread(2),!union),
+opt(first?story.right_to_leave.Choice_3.replace('{city}',capital(q,first)):story.right_to_leave.Choice_3_2,{...founders(first),constitution:1,seat:1,votes:v-2},first?delegations[first].deal:'',!first?(story.right_to_leave.Blocked_3+' ')+signatories:'',union||!free.length),
+opt(union?story.right_to_leave.Choice_4:story.right_to_leave.Choice_4_2,union?{[rebel]:3,[rebel+'Treaty']:'left',grain:g+1,constitution:group.length===1?3:f}:{grain:g+2,votes:v+1},union?story.right_to_leave.Result_4.replace('{city}',city):story.right_to_leave.Result_4_2),
+ opt(story.right_to_leave.Choice_5,{cuts:(q.cuts||0)+1,grain:g+1,votes:v+1},story.right_to_leave.Result_5,'',!union))

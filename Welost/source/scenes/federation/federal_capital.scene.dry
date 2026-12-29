@@ -1,0 +1,70 @@
+# Scene ID: federal_capital
+# Heading: A capital for the federation
+#
+# Heading_2: The cost of printing
+# Story: We have just rented rooms for the secretariat in Budapest. A motion before the congress would have us take turns as host and move the staff each time. Our district branches would sooner spend the money on printing presses.
+# Story_2: The district councils send their notices to Budapest for printing. A branch in Szeged has just received the posters for last week’s meeting.
+#
+# Choice_1: Move the offices with the congress.
+# Result_1: The secretariat has rented rooms in {city} for the next congress.
+#
+# Choice_2: Keep the secretariat in Budapest.
+# Choice_2_2: Keep the printing office in Budapest.
+# Result_2: The secretariat will stay in Budapest.
+# Result_2_2: The districts will have to wait their turn at the Budapest press.
+#
+# Choice_3: Buy presses for the districts.
+# Result_3: The district councils have begun printing their own bulletins.
+#
+# Choice_4: Keep the offices here and cut one seat from each visiting delegation.
+# Result_4: Our delegates filled the vacant seats on the supply committee. The vote is under protest.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/f/ff/Hungarian_Government_1919.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+- @a3: [Choice_4]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+
+@a3
+view-if: {! return !window.Line.card(Q).choices[3].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[3].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,3); !}
+go-to: danube_route
+
+# Decision rules
+bill('December 1922',C,group[0]||'B','work',union?story.federal_capital.Heading:story.federal_capital.Heading_2,
+union?story.federal_capital.Story:story.federal_capital.Story_2,
+opt(story.federal_capital.Choice_1,{seat:1,votes:v+1,grain:g-1},story.federal_capital.Result_1.replace('{city}',city),bread(),!union),
+opt(union?story.federal_capital.Choice_2:story.federal_capital.Choice_2_2,{seat:2,grain:g+2},union?story.federal_capital.Result_2:story.federal_capital.Result_2_2),
+opt(story.federal_capital.Choice_3,{seat:3,press:1,votes:v+2,grain:g-1},story.federal_capital.Result_3,bread()),
+ opt(story.federal_capital.Choice_4,{seat:2,cuts:1,grain:g+2,votes:v+1},story.federal_capital.Result_4,'',!union))

@@ -159,3 +159,8 @@ The Second Aster Revolution - [Karolyi-discurso--outlawsdiary00tormuoft.jpg](htt
 - [József Nemes-Lampérth, recruitment poster for the Hungarian Red Army, 1919](https://commons.wikimedia.org/wiki/File:Nemes-Lamp%C3%A9rth_-_In!_Recruitment_poster_for_the_Hungarian_Red_Army%2C_1919.jpg)
 - [Budapest, May Day 1919, La dictature du prolétariat](https://commons.wikimedia.org/wiki/File:Primero-de-mayo-hungr%C3%ADa-1919--ladictaturedupro00lebruoft.jpg)
 - [May Day gateway, 1919, La dictature du prolétariat](https://commons.wikimedia.org/wiki/File:Primero-de-mayo-hungr%C3%ADa-1919-1--ladictaturedupro00lebruoft.jpg)
+
+## Elections
+
+- [Hungarian Parliament, Budapest, 1909](https://commons.wikimedia.org/wiki/File:19091228_budapest_parlament.jpg). Unknown photographer.
+- [Parliament in Budapest](https://commons.wikimedia.org/wiki/File:Parlamento-budapest--outlawsdiary00tormuoft.jpg). Erdelyi, Budapest. Reproduced in Cécile Tormay’s *An Outlaw’s Diary*.

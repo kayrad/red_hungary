@@ -1,0 +1,31 @@
+# Scene ID: slovak_terms
+title: Orders from Košice
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/6/61/Kassa_-_R%C3%A1k%C3%B3czi_%C3%BAt_1899.jpg
+
+= Orders from Košice
+
+Our draft charter gives the joint army command of all frontier posts. The Slovak delegates have crossed out that clause. They will sign if the guards in Slovakia take orders from Košice.
+
+[? if sk = 2 : The commander of our garrison offers to replace the Slovak delegates. ?] [? if cuts > 0 : Košice also asks us to lift the suspensions. ?]
+
+- @admit: Let Košice command the guards and admit Slovakia.
+- @force: Let the commander choose delegates who will sign our draft.
+- @decline: Leave Slovakia outside the federation.
+
+@admit
+choose-if: {! return !window.Line.obstacle(Q,'sk'); !}
+unavailable-subtitle: We have neither the officers nor the union votes to arrange the transfer.
+on-arrival: {! window.Line.delegate(Q,'sk','admit'); !}
+go-to: danube_route
+
+@force
+view-if: sk = 2
+choose-if: votes > 1
+unavailable-subtitle: Our last union delegate refuses to sign a military decree.
+on-arrival: {! window.Line.delegate(Q,'sk','forced'); !}
+go-to: danube_route
+
+@decline
+on-arrival: {! window.Line.delegate(Q,'sk','decline'); !}
+go-to: danube_route

@@ -1,0 +1,40 @@
+# Scene ID: e_land
+title: The Land Question
+face-image: https://upload.wikimedia.org/wikipedia/commons/7/74/K%C3%A1rolyi_Mih%C3%A1ly.jpg
+subtitle: The estates
+new-page: true
+
+= The Land Question
+
+In January, Károlyi becomes President of the Republic, and Dénes Berinkey forms a new government. The peasants want land, and the agricultural laborers on the large estates want to be paid. A great deal of the land is not being planted. Most of it belongs to a small number of aristocratic families and to the Catholic Church.
+
+Károlyi has said that he will divide his own estate at Kápolna. The government has not decided what to do with the rest. Within our party, some want to give the land to the peasants, and others want to keep the large estates intact as cooperatives.
+
+- @distribute: Break up the large estates and give the land to the peasants.
+- @coop: Keep the large estates together, and turn them into cooperatives and state farms.
+- @delay: Postpone the decision until the Constituent Assembly meets.
+
+@distribute
+on-arrival: center_strength += 5; peasants += 3; workers -= 1; land = 1; left_dissent += 6; center_dissent += 2
+
+Peasants who have never been to a party meeting come to our offices to register for a plot. Some of our comrades in the factories doubt that the new landowners will ever vote for socialism.
+
+- @work: Continue
+
+@coop
+choose-if: left_strength >= 30
+unavailable-subtitle: The Left lacks the support to carry this motion.
+on-arrival: left_strength += 5; peasants -= 1; workers += 1; land = 2; right_dissent += 4; left_dissent -= 3
+
+The farm workers’ unions welcome our plan to keep the estates together as cooperatives and state farms. In the villages the peasants ask what became of the land Károlyi promised them.
+
+- @work: Continue
+
+@delay
+choose-if: right_strength >= 25
+unavailable-subtitle: The Right lacks the support to carry this motion.
+on-arrival: right_strength += 5; legitimacy += 1; peasants -= 1; land = 0; right_dissent -= 3; left_dissent += 4
+
+We leave the question to the Constituent Assembly. With spring sowing only a few weeks away, the peasants still don’t know whose land they will be working.
+
+- @work: Continue

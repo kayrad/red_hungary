@@ -1,0 +1,35 @@
+# Scene ID: armored_train
+title: One train, two orders
+new-page: true
+
+= One train, two orders
+
+The armored train is ready. The War Commissariat has ordered it south. Kun has sent the driver a signed order to proceed north. The driver has handed both orders to his union secretary.
+
+- @a0: South. Clear the line to Szeged.
+- @a1: North. Put the train at the disposal of the Slovak railwaymen.
+- @a2: Take off the armor. We need a hospital train.
+
+@a0
+new-page: true
+on-arrival: train = 2; front -= 1; bread += 1
+
+The Whites abandon two stations at the first sight of the engine. In a siding we find a trainload of flour addressed to the French mission.
+
+- @interval: Continue
+
+@a1
+new-page: true
+on-arrival: train = 1; slovak += 2; track += 1
+
+The railwaymen paint over the Hungarian lettering on the tender. The engine is in Košice by the weekend.
+
+- @interval: Continue
+
+@a2
+new-page: true
+on-arrival: train = 3; army += 2; workers += 1; wounded = 0
+
+The first men to return to duty ask to be sent back to their old companies.
+
+- @interval: Continue

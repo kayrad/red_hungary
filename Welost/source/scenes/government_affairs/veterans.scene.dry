@@ -1,0 +1,52 @@
+# Scene ID: veterans
+# Heading: Back pay for the veterans
+# Story: The veterans have come to the union hall to collect their back pay. Some still carry vouchers from the imperial army.
+#
+# Choice_1: Honor the vouchers at the union stores.
+# Result_1: The veterans have taken most of their pay in flour. Several stores have run out.
+#
+# Choice_2: Offer the reservists paid work on the levees.
+# Result_2: The first men left the barracks this morning to repair the levees along the Danube.
+#
+# Choice_3: Put off payment until the next congress.
+# Result_3: The veterans are running their own candidates against ours in the factory elections.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/7/7a/RomanianSoldiersFeedingCiviliansInBudapest.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+# Decision rules
+bill('September 1923',C,'B','may-day-hungary',story.veterans.Heading,
+story.veterans.Story,
+opt(story.veterans.Choice_1,{grain:g-2,votes:v+2},story.veterans.Result_1,bread(2)),
+opt(story.veterans.Choice_2,{r:r-1,votes:v+1},story.veterans.Result_2,troops()),
+opt(story.veterans.Choice_3,{votes:v-2},story.veterans.Result_3))

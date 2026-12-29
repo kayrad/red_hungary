@@ -1,0 +1,113 @@
+title: The election returns
+new-page: true
+
+= The election returns
+
+- @alone: Form a Social Democratic government.
+- @socialists: Form a government with the KMP.
+- @radicals: Govern with the Civic Radicals.
+- @independence: Invite Károlyi’s Independence Party into the cabinet.
+- @farms: Invite the Smallholders to join us.
+- @october: Bring the Radicals and Károlyi back into government together.
+- @oppose: Take our seats in opposition.
+
+@alone
+view-if: majority = 1
+on-arrival: {! window.Ballot.form(Q,1); !}
+go-to: ministry
+
+@socialists
+choose-if: redBlock = 0
+unavailable-subtitle: [? if redBlock = 1 : The KMP is banned. ?][? if redBlock = 2 : The KMP won no seats. ?][? if redBlock = 3 : Together we have only [+ redSeats +] seats. ?][? if redBlock = 4 : The Communists refuse to serve with Horthy’s officers in command. ?][? if redBlock = 5 : The KMP holds us responsible for striking workers off the rolls. ?][? if redBlock = 6 : The delegates from Csepel have vetoed the deal over the layoffs. ?][? if redBlock = 7 : The KMP still wants power to pass to the councils. Its deputies refuse to join a parliamentary government. ?]
+on-arrival: talks = 7
+go-to: talks_table
+
+@radicals
+view-if: majority = 0
+choose-if: radSeats >= 101 and radicalRefusal = 0
+unavailable-subtitle: [? if radSeats < 101 : We lack a majority. ?][? if radSeats >= 101 : The Radicals refuse to serve after we struck the lodgers off the rolls. ?]
+on-arrival: talks = 2
+go-to: talks_table
+
+@independence
+view-if: majority = 0
+choose-if: indSeats >= 101 and karolyiRefusal = 0
+unavailable-subtitle: [? if indSeats < 101 : We lack a majority. ?][? if indSeats >= 101 : Károlyi refuses to work with the men who negotiated with Szeged. ?]
+on-arrival: talks = 3
+go-to: talks_table
+
+@farms
+view-if: majority = 0
+choose-if: smallSeats >= 101 and land != 2
+unavailable-subtitle: [? if land = 2 : The Smallholders refuse to serve while the estates are run as cooperatives. ?][? if land != 2 : We lack a majority. ?]
+on-arrival: talks = 4
+go-to: talks_table
+
+@october
+view-if: majority = 0
+choose-if: liberalSeats >= 101 and radicalRefusal = 0 and karolyiRefusal = 0
+unavailable-subtitle: [? if liberalSeats < 101 : We lack a majority. ?][? if liberalSeats >= 101 and radicalRefusal = 1 : Jászi refuses to join us after the dispute over the electoral rolls. ?][? if liberalSeats >= 101 and karolyiRefusal = 1 : Károlyi has broken off talks over our dealings with Szeged. ?]
+on-arrival: talks = 5
+go-to: talks_table
+
+@oppose
+view-if: majority = 0
+on-arrival: {! window.Ballot.form(Q,6); !}
+go-to: ministry
+
+@talks_table
+new-page: true
+
+= Cabinet talks
+
+[? if talks = 7 and pollYear = 1919 : The Communists want the Labor Ministry. The men at Csepel have asked them to put a stop to layoffs. Our union secretaries would rather offer them Health. ?][? if talks = 4 and pollYear = 1919 : Szabó wants Agriculture. The farmers have waited long enough for cheap credit, he says. We could offer him Trade instead. ?][? if (talks = 3 or talks = 5) and pollYear = 1919 : Károlyi wants Foreign Affairs. He has kept in touch with the Allied missions since he left office. ?][? if (talks = 2 or talks = 5) and pollYear = 1919 : Jászi asks for the Interior Ministry. He wants to see who draws up the voting lists in the villages. ?][? if talks = 7 and pollYear = 1922 : The Communists have brought a petition from the tram depots. They want the Labor Ministry to make employers provide housing for their workers. ?][? if talks = 4 and pollYear = 1922 : Szabó asks for Agriculture. The villages have a buyer for their timber, provided the city goes ahead with its housing bill. ?][? if (talks = 3 or talks = 5) and pollYear = 1922 : The French mission has asked who will speak for Hungary in Paris. Károlyi wants Foreign Affairs. ?][? if (talks = 2 or talks = 5) and pollYear = 1922 : Jászi wants the Interior Ministry. The head of the Budapest police is due to retire and the Radicals want a say in the appointment. ?]
+
+- @agree: [? if talks = 7 : Give the KMP Labor. ?][? if talks = 4 : Give Szabó Agriculture. ?][? if talks = 3 : Give Károlyi Foreign Affairs. ?][? if talks = 2 : Give Jászi the Interior Ministry. ?][? if talks = 5 : Give Károlyi Foreign Affairs and Jászi the Interior Ministry. ?]
+- @keep_foreign: Keep Foreign Affairs. Offer Károlyi Justice and give Jászi the Interior Ministry.
+- @keep_interior: Keep the Interior Ministry. Offer Jászi Education and give Károlyi Foreign Affairs.
+- @counteroffer: [? if talks = 7 : Keep Labor and offer the KMP Health. ?][? if talks = 4 : Keep Agriculture and offer Szabó Trade. ?][? if talks = 3 : Keep Foreign Affairs and offer Károlyi Justice. ?][? if talks = 2 : Keep the Interior Ministry and offer Jászi Education. ?][? if talks = 5 : Keep both ministries. Offer Károlyi Justice and Jászi Education. ?]
+- @back_to_returns: Leave the talks.
+
+@agree
+on-arrival: {! window.Ballot.bargain(Q); !}
+go-to: ministry
+
+@keep_foreign
+view-if: talks = 5
+on-arrival: {! window.Ballot.bargain(Q,'foreign'); !}
+go-to: ministry
+
+@keep_interior
+view-if: talks = 5
+on-arrival: {! window.Ballot.bargain(Q,'interior'); !}
+go-to: ministry
+
+@counteroffer
+on-arrival: {! window.Ballot.bargain(Q,'all'); !}
+go-to: ministry
+
+@back_to_returns
+on-arrival: talks = 0
+go-to: assembly_vote
+
+@ministry
+new-page: true
+
+= The new cabinet
+
+[? if cabinet = 1 : The president has accepted our list of ministers. ?][? if cabinet = 7 and laborOurs = 0 and pollYear = 1922 : The KMP takes Labor. The tram workers are the minister’s first visitors. ?][? if cabinet = 7 and laborOurs = 0 and pollYear = 1919 : The KMP takes Labor. Its deputies keep their own benches in the Assembly. ?][? if cabinet = 7 and laborOurs = 1 : The KMP accepts Health. Its delegates make it clear that we will have to answer for every dismissal. ?][? if cabinet = 4 and agricultureOurs = 0 and pollYear = 1922 : Szabó takes Agriculture. He has already asked the city for an estimate of its timber needs. ?][? if cabinet = 4 and agricultureOurs = 0 and pollYear = 1919 : Szabó takes Agriculture. He has promised the farmers that no one will make them join a cooperative. ?][? if cabinet = 4 and agricultureOurs = 1 : Szabó accepts Trade. Several Smallholders walk out of the meeting when they hear who will run Agriculture. ?]
+
+[? if (cabinet = 3 or cabinet = 5) and foreignOurs = 0 and pollYear = 1922 : Károlyi takes Foreign Affairs and asks for a list of vacant posts at the embassies. ?][? if (cabinet = 3 or cabinet = 5) and foreignOurs = 0 and pollYear = 1919 : Károlyi takes Foreign Affairs. The first telegram from Paris is addressed to him personally. ?][? if (cabinet = 3 or cabinet = 5) and foreignOurs = 1 : Károlyi takes Justice. His party votes to join us by a narrow margin. ?][? if (cabinet = 2 or cabinet = 5) and interiorOurs = 0 and pollYear = 1922 : Jászi takes the Interior Ministry. The police chief’s retirement papers are waiting on his desk. ?][? if (cabinet = 2 or cabinet = 5) and interiorOurs = 0 and pollYear = 1919 : Jászi takes the Interior Ministry. He asks the county offices for copies of the voting lists. ?][? if (cabinet = 2 or cabinet = 5) and interiorOurs = 1 : Jászi agrees to take Education. The Radicals insist on a separate vote on the electoral law. ?][? if cabinet = 6 and oppSeats >= 101 : The parties of the center and right have agreed on a cabinet. Our parliamentary group moves to the opposition benches. ?][? if cabinet = 6 and oppSeats < 101 : The president appoints a minority cabinet. It will have to bargain with us over every budget. ?]
+
+[? if cabinet != 6 : The ministry can count on [+ cabinetSeats +] votes in the Assembly. ?][? if pollYear = 1922 and previousCabinet = 6 and cabinet != 6 : Our deputies cross the floor to take their seats on the government benches. ?][? if pollYear = 1922 and previousCabinet != 6 and cabinet = 6 : Our ministers hand in their keys. ?]
+
+- @national_army: Take up the constitution.
+- @rents: Hear the tenants’ deputation.
+
+@national_army
+view-if: pollYear = 1919
+go-to: constitution_vote
+
+@rents
+view-if: pollYear = 1922
+go-to: housing_bill

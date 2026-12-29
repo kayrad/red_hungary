@@ -1,0 +1,28 @@
+# Scene ID: disputed_mandates
+title: Disputed mandates
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/2/2e/Armed_workers_in_front_of_Andr%C3%A1ssy_94.jpg
+
+= Disputed mandates
+
+Several delegates owe their seats to our garrison commanders. The local unions say they never had a chance to vote on joining the federation.
+
+MandateText
+
+- @ballot: Seat all the delegates and put the charter to a vote in each district.
+- @insist: Send reinforcements to keep our delegates in office.
+- @release: Withdraw our troops and let the councils leave.
+
+@ballot
+choose-if: {! return Q.grain >= window.Line.imposed(Q).length && Q.votes > 1; !}
+unavailable-subtitle: Elections need food for the districts and support from the unions.
+on-arrival: {! window.Line.mandates(Q,'ballot'); !}
+go-to: danube_route
+
+@insist
+on-arrival: {! window.Line.mandates(Q,'insist'); !}
+go-to: danube_route
+
+@release
+on-arrival: {! window.Line.mandates(Q,'release'); !}
+go-to: danube_route

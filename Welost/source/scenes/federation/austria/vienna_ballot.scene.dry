@@ -1,0 +1,31 @@
+# Scene ID: austrian_terms
+title: The Vienna ballot
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/b/bc/19061219_wien_rathaus.jpg
+
+= The Vienna ballot
+
+Vienna insists on a secret ballot in the factories before Austria signs the charter. A few of our delegates have told us in private that they might lose their seats.
+
+[? if at = 2 : Our commandant in Vienna has already picked the men he means to send. ?] [? if cuts > 0 : Vienna also insists that we seat the suspended delegates. ?]
+
+- @admit: Hold the elections and admit Austria.
+- @force: Accept the commandant’s list and sign with his delegates.
+- @decline: Leave Austria out of the federation.
+
+@admit
+choose-if: {! return !window.Line.obstacle(Q,'at'); !}
+unavailable-subtitle: Our last factory delegate refuses to risk his seat.
+on-arrival: {! window.Line.delegate(Q,'at','admit'); !}
+go-to: danube_route
+
+@force
+view-if: at = 2
+choose-if: votes > 1
+unavailable-subtitle: Our last union delegate refuses to sign a military decree.
+on-arrival: {! window.Line.delegate(Q,'at','forced'); !}
+go-to: danube_route
+
+@decline
+on-arrival: {! window.Line.delegate(Q,'at','decline'); !}
+go-to: danube_route

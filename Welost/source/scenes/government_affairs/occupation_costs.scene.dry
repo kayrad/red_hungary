@@ -1,0 +1,113 @@
+# Scene ID: occupation_costs
+# Heading: The cost of occupation
+# Story: The towns in {places} want us to pay for quartering our troops.
+# Story_2: The councils in {places} are ready to hold elections if we withdraw.
+# Story_4: The local unions refuse to register voters while our troops are there.
+# Story_5: We still owe the towns money for housing our troops. Some teachers have gone without pay since March.
+#
+# Choice_1: Withdraw from {places} and hold local elections.
+# Choice_1_3: Withdraw the garrisons and hold elections.
+# Result_1: Our troops have come home.
+# Result_1_2: The new assembly proclaimed the Romanian Socialist Republic.
+# Result_1_3: The new councils will choose their own delegates.
+# Blocked_1: No local council is ready to hold elections.
+#
+# Choice_2: Grant the miners’ petition for a council in Cluj.
+# Result_2: The miners have reopened the council offices in Cluj. Some of our delegates object.
+# Blocked_2: Royal troops hold the council offices.
+# Blocked_2_2: The miners need newspapers in their own language and help from the Romanian relief committees.
+#
+# Choice_3: Pay the town workers their back wages.
+# Result_3: The teachers are back at work. The towns will wait for the rest of the money.
+#
+# Choice_4: Make the towns feed our troops.
+# Choice_4_2: Borrow grain from the districts until the fall harvest.
+# Result_4: Our troops have emptied the town granaries. The mayors have lodged a protest.
+# Result_4_2: The districts have sent the grain. The millers have recalled their delegate.
+#
+# Choice_5: Repeal the annexation and restore the local councils.
+# Result_5: The prefect and the garrison have left Cluj. The Nationalists walked out when the local delegates took their seats.
+# Blocked_5: We would lose our majority.
+# Blocked_5_2: The courts in Cluj have yet to settle the land claims.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/c/cf/Postal_card_of_the_Lipscani_Street_around_1900.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+- @a3: [Choice_4]
+- @a4: [Choice_5]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+@a3
+view-if: {! return !window.Line.card(Q).choices[3].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[3].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,3); !}
+go-to: danube_route
+
+
+@a4
+view-if: {! return !window.Line.card(Q).choices[4].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[4].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,4); !}
+go-to: danube_route
+
+
+@cluj_vote
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/3/35/Kolozsvar1900.jpg
+
+= The Cluj congress
+
+The delegates in Cluj have voted to join the Romanian Socialist Republic. They want Bucharest to let the towns and villages run their schools and elect their judges.
+
+[? if partition > 0 : The council in Sibiu supports the Romanian claim to the northern districts. ?][? if partium > 0 : Bucharest also claims the towns along the border railway. ?][? if annexed = 1 : Our prefect wants to know whether to pack up the county records. ?]
+
+- @retain: Keep the current borders.
+- @join_ro: Let Transylvania join Romania.
+
+@retain
+on-arrival: {! window.Line.settlement(Q,false); !}
+go-to: danube_route
+
+@join_ro
+view-if: {! return window.Line.canTransfer(Q); !}
+on-arrival: {! window.Line.settlement(Q,true); !}
+go-to: danube_route
+
+# Decision rules
+bill('June 1922',D,crowd[0]||free[0]||'B','brother-help-1',story.occupation_costs.Heading,
+crowd.length?story.occupation_costs.Story.replace('{places}',list(crowd))+' '+(eligible.length?story.occupation_costs.Story_2.replace('{places}',list(eligible)):story.occupation_costs.Story_4):story.occupation_costs.Story_5,
+opt(eligible.length?story.occupation_costs.Choice_1.replace('{places}',list(eligible)):story.occupation_costs.Choice_1_3,{...Object.fromEntries(eligible.map(k=>[k,3])),r:r+eligible.length,grain:g-eligible.length},(story.occupation_costs.Result_1+' ')+(eligible.includes('ro')?(story.occupation_costs.Result_1_2+' '):'')+story.occupation_costs.Result_1_3,!eligible.length?story.occupation_costs.Blocked_1:bread(eligible.length),!crowd.length),
+opt(story.occupation_costs.Choice_2,{tr:3,votes:v-1},story.occupation_costs.Result_2,q.lostCluj?story.occupation_costs.Blocked_2:!q.kitchens||!press?story.occupation_costs.Blocked_2_2:'',!!tr),
+opt(story.occupation_costs.Choice_3,{grain:g-1,votes:v+2},story.occupation_costs.Result_3,bread()),
+opt(crowd.length?story.occupation_costs.Choice_4:story.occupation_costs.Choice_4_2,{votes:v-1,grain:g+(crowd.length?2:1)},crowd.length?story.occupation_costs.Result_4:story.occupation_costs.Result_4_2),
+opt(story.occupation_costs.Choice_5,{annexed:0,tr:3,office:0,borderTrouble:0,votes:v-2,r:r+1,nationalDissent:(q.nationalDissent||0)+28},story.occupation_costs.Result_5,v<=2?story.occupation_costs.Blocked_5:q.local_land===3?story.occupation_costs.Blocked_5_2:'',!q.annexed))

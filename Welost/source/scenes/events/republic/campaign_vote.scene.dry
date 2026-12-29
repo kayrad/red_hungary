@@ -1,0 +1,30 @@
+title: The first campaign
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/f/fb/19091228_budapest_parlament.jpg
+on-arrival: {! window.Ballot.open(Q); !}
+
+= The first campaign
+
+For the first time most of the men and women at our meetings have a vote. The county branches have asked for every speaker we can spare. The Budapest unions want them for the factories.
+
+[? if land = 1 : The Smallholders claim the credit for dividing the estates. ?][? if land = 2 : On the estates the Smallholders are promising each family a plot if they win. ?][? if land = 0 : Károlyi has divided his own estate. The other landowners are waiting for the Assembly to meet. ?]
+
+[? if mayPolicy = 1 : The Communists have called off their boycott and put up candidates in the industrial districts. ?][? if mayPolicy = 2 : The Communist Party is still banned. Its candidates have been refused registration. ?][? if mayPolicy = 3 : The moderate Communists are sharing our platforms in Budapest. Kun’s men are running against us. ?]
+
+[? if ruralBranch = 1 : The farm workers’ union has offered us the use of its branch halls. ?][? if hours = 1 : The shop stewards who won the eight-hour day have agreed to speak for us. ?]
+
+- @factory: Hold meetings at the factory gates.
+- @rural: Tour the villages with the farm workers.
+- @town: Send our speakers to the county towns.
+
+@factory
+on-arrival: {! window.Ballot.count(Q,1919,1); !}
+go-to: assembly_vote
+
+@rural
+on-arrival: {! window.Ballot.count(Q,1919,2); !}
+go-to: assembly_vote
+
+@town
+on-arrival: {! window.Ballot.count(Q,1919,3); !}
+go-to: assembly_vote

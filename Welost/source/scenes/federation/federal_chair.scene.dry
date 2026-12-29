@@ -1,0 +1,51 @@
+# Scene ID: federal_chair
+# Heading: The federal chair
+# Story: The delegates we turned away have spent the week canvassing against our chairman.
+# Story_2: Very few of our union branches have sent delegates to the congress.
+# Story_3: Our chairman had expected to stand unopposed.
+# Story_4: {city} has put up a candidate of its own.
+# Story_5: {places} will support the challenger.
+# Story_6: Hungary has {home} vote. Each of the other republics has {away}.
+# Story_7: Hungary has {home} votes. Each of the other republics has {away}.
+#
+# Choice_1: Stand by our chairman.
+#
+# Choice_2: Offer to {offer}.
+# Choice_2_2: Readmit the suspended delegates.
+# Blocked_2: We have no grain to spare for an agreement.
+#
+# Choice_3: Withdraw in favor of the candidate from {city}.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/2/23/19200719-lenin_bukharin_zinoviev_discussion_second_congress_of_comintern_moscow.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.elect(Q,0); !}
+go-to: federal_budget
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.elect(Q,1); !}
+go-to: federal_budget
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.elect(Q,2); !}
+go-to: federal_budget
+

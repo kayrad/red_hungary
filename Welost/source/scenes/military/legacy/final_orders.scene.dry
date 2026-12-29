@@ -1,0 +1,3 @@
+# Scene ID: final_orders
+title: Final orders
+go-to: siege if front >= 2; offensive if front < 2

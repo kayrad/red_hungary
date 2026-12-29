@@ -1,0 +1,55 @@
+title: Rooms to let
+new-page: true
+on-arrival: repStage = 8
+
+= Rooms to let
+
+A tram conductor in Budapest pays more for his room than he did for a whole flat before the war. The tenants’ association has sent him to speak for the families facing eviction.
+
+[? if cabinet = 7 : The Communist ministers have signed the tenants’ petition to keep rents down. ?][? if cabinet = 6 : The cabinet has refused to hear him. ?][? if cabinet = 4 : Szabó asks why the villages should pay to house the capital. ?]
+
+- @build: Build municipal flats with a loan from the treasury.
+- @release: Vote to lift the rent controls.
+- @timber: Divert timber from the state forests to finish the city flats.
+- @lodgings: Make the tram company house its employees.
+- @bailiffs: Have the unions block evictions.
+
+@build
+view-if: cabinet != 6
+on-arrival: {! window.Ballot.policy(Q,8,1); !}
+
+The city breaks ground on the first block in Újpest. For the time being the conductor and his family are staying with his brother. [? if cabinet = 7 and laborOurs = 0 : The labor minister gets the building unions to take on the unemployed. ?][? if cabinet = 4 and agricultureOurs = 0 : Szabó secures a market for the village sawmills supplying the site. ?]
+
+- @oath: Continue
+
+@release
+on-arrival: {! window.Ballot.policy(Q,8,2); !}
+
+Vacant rooms appear in the papers again. The tenants’ association votes to break off its relations with our party.
+
+[? if redBreak = 8 : The Communist ministers leave the cabinet to join the rent strike. ?][? if redBreak = 8 and cabinet = 6 : We lose the confidence vote and go into opposition. ?][? if redBreak = 8 and cabinet = 1 : We have enough seats to carry on alone. ?]
+
+- @oath: Continue
+
+@timber
+view-if: agricultureOurs = 1
+on-arrival: {! window.Ballot.policy(Q,8,4); !}
+
+The Agriculture Ministry sends the first wagons to Újpest. The villages that ordered the timber for barn repairs have to wait until spring.
+
+- @oath: Continue
+
+@lodgings
+view-if: laborOurs = 1
+on-arrival: {! window.Ballot.policy(Q,8,5); !}
+
+Our labor inspectors find two empty office buildings beside the depot. The tram company agrees to convert them after a day’s strike.
+
+- @oath: Continue
+
+@bailiffs
+on-arrival: {! window.Ballot.policy(Q,8,3); !}
+
+When the bailiff arrives, every tram on the street has stopped. The police commissioner asks the garrison for help.
+
+- @oath: Continue

@@ -1,0 +1,52 @@
+# Scene ID: mezohegyes
+# Heading: The estate at Mezőhegyes
+# Story: The farmworkers at Mezőhegyes have divided the estate among themselves. The commissar wants us to put him back in charge.
+#
+# Choice_1: Give each family title to its plot.
+# Result_1: We have lent the families seed grain. They agree to supply Budapest after each harvest.
+#
+# Choice_2: Let the workers elect a board to run the estate.
+# Result_2: The workers have agreed to keep the estate together. Their union will hire the harvest hands.
+#
+# Choice_3: Return the estate to the Commissariat of Supply.
+# Result_3: The army has taken the grain in the barns. The farmworkers are on strike.
+#
+title: [Heading]
+new-page: true
+face-image: https://www.marxists.org/subject/art/posters/hungary/take-it.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+# Decision rules
+bill('November 1919',C,'B','work',story.mezohegyes.Heading,
+story.mezohegyes.Story,
+opt(story.mezohegyes.Choice_1,{land:1,grain:g-1},story.mezohegyes.Result_1,bread()),
+opt(story.mezohegyes.Choice_2,{land:2,votes:v+2},story.mezohegyes.Result_2),
+opt(story.mezohegyes.Choice_3,{land:3,grain:g+3,votes:v-1},story.mezohegyes.Result_3))

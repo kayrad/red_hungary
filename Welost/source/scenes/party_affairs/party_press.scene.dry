@@ -1,0 +1,29 @@
+# Scene ID: press
+title: The Party Press
+card-image: https://upload.wikimedia.org/wikipedia/commons/b/b1/Nepszava.jpg
+new-page: true
+is-card: true
+tags: party_affairs
+frequency: 100
+
+= The Party Press
+
+*Népszava* is read in most of the working-class districts, and the party's other papers are read in the provinces. What should we publish?
+
+- @calm: Editorials urging calm and respect for the law.
+- @mobilize: A campaign to mobilize the workers.
+- @easy_discard
+
+@calm
+on-arrival: actions_left -= 1; legitimacy += 1; order += 1; right_dissent -= 3; left_dissent += 2
+
+*Népszava* has run a series of editorials urging calm and respect for the law. Several non-socialist papers have reprinted them.
+
+- @after_card: Continue
+
+@mobilize
+on-arrival: massMeetings = 1; actions_left -= 1; workers += 2; order -= 1; left_dissent -= 4; right_dissent += 4
+
+We have used *Népszava* to call the workers to mass meetings. The meetings are well attended, and the police report that they have been disorderly.
+
+- @after_card: Continue

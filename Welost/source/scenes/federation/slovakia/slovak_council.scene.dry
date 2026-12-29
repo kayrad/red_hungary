@@ -1,0 +1,52 @@
+# Scene ID: slovak_council
+# Heading: The school at Košice
+# Story: Delegates from the Slovak unions have met in a school in Košice and voted to restore the Slovak Soviet Republic. They ask us to recognize their council. The town is short of flour.
+#
+# Choice_1: Recognize the council and send flour to Košice.
+# Result_1: The Slovak council has reopened its offices in Košice.
+#
+# Choice_2: Put the town under military administration.
+# Result_2: Our troops hold the railway junction. The delegates have gone home.
+#
+# Choice_3: Pay for a Slovak edition of our paper.
+# Result_3: The Slovak printers send copies of our paper to their comrades in Prague.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/5/5c/Czecho-Slovakia_by_Peace_Terms_in_1920.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+# Decision rules
+bill('March 1920',D,'sk','proles-unite',story.slovak_council.Heading,
+story.slovak_council.Story,
+opt(story.slovak_council.Choice_1,{grain:g-1,sk:3},story.slovak_council.Result_1,bread()),
+opt(story.slovak_council.Choice_2,{r:r-1,sk:2,n:1},story.slovak_council.Result_2,troops()),
+opt(story.slovak_council.Choice_3,{sk:1,press:1},story.slovak_council.Result_3))

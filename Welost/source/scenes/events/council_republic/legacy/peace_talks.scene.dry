@@ -1,0 +1,41 @@
+# Scene ID: peace_talks
+title: The peace negotiations
+new-page: true
+
+= The peace negotiations
+
+*March 1921*
+
+[? if link = 1 : The Polish and Soviet delegations at Riga are discussing a settlement which would cut our railway in two. The Ukrainian delegation asks what we can contribute to the upkeep of the frontier. ?][? if link = 0 : The terms agreed at Riga leave us a very long way from Soviet Ukraine. Several of the refugees from Galicia have found work on the railways. ?]
+
+- @vote0: Undertake to supply the frontier garrisons ourselves.
+- @vote1: Accept a Soviet military mission.
+- @vote2: Concentrate on trade with Austria.
+
+@vote0
+new-page: true
+choose-if: link = 1 and bread >= 3
+unavailable-subtitle: We need an open border with Soviet Ukraine and food for the journey.
+on-arrival: center_strength += 5; bread -= 2; treaty = 1
+
+The revised frontier follows the watershed for most of its length. The little strip of Soviet territory adjoining ours has survived the negotiations.
+
+- @committee_check: Continue
+
+@vote1
+new-page: true
+choose-if: (link = 1) and left_strength >= 30
+unavailable-subtitle: The Left lacks the support to carry this motion. There is no common frontier to defend.
+on-arrival: left_strength += 5; sd_influence -= 2; treaty = 1; army += 2; russian = 1
+
+The Russians have undertaken to supply the garrisons. Their officers now attend our Council meetings whenever a military question comes up.
+
+- @committee_check: Continue
+
+@vote2
+new-page: true
+on-arrival: right_strength += 5; link = 0; vienna += 2; bread += 2
+
+[? if track >= 3 : Some of the locomotives intended for the eastern line are already working the Vienna run. ?] The municipal warehouses have taken delivery of the first shipment of boots.
+
+- @committee_check: Continue

@@ -1,0 +1,146 @@
+# Scene ID: transylvanian_question
+# Heading: The Transylvanian question
+# Story: Our commandant in Cluj has been invited to a meeting of the miners and small farmers. They have asked him to turn the town over to an elected council.
+# Story_2: Delegates from the towns and villages of Transylvania are meeting in Cluj. They have agreed to elect a council. Whether it should answer to Budapest is still in dispute.
+#
+# Choice_1: Recognize an independent Transylvanian republic within its present borders.
+# Result_1: The new council in Cluj has published its first decrees in Romanian, Hungarian and German.
+# Blocked_1: None of the local unions can organize the vote.
+#
+# Choice_2: Send troops through Oradea to take Cluj.
+# Blocked_2: The Whites hold the crossing at Szolnok.
+# Result_2: Our officers moved into the town hall. The unions now meet in private.
+#
+# Choice_3: Let the local unions settle the question without us.
+# Result_3: The Romanian unions have reopened the miners’ hall in Cluj and sent a delegate to Budapest.
+#
+# Choice_4: Annex the whole region, from the Banat to Maramureș.
+# Result_4: Our new prefect took over the district offices and the grain stores. The local councils resigned.
+#
+# Choice_5: Look at the proposed borders.
+# Result_5: Hungary took Cluj and Székelyföld. The southern council moved to Sibiu. A battalion stayed behind to guard the railway.
+# Result_5_2: The line from Oradea to Satu Mare now runs entirely in Hungary. Cluj remains the seat of the Transylvanian council.
+# Result_5_3: Our troops entered Arad. The delegates from the surrounding villages walked out of the meeting in Cluj.
+# Blocked_5: We have no local delegates to arrange the vote.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/3/34/1915_Kolozsvar_30filler_paire_Transylvania.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+- @a3: [Choice_4]
+- @a4: [Choice_5]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: cluj_land if tr = 2 and ended = 0; predeal if tr = 3 and ended = 0 and d >= 2; danube_route if tr < 2 or ended = 1 or d < 2
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+new-page: true
+on-arrival: {! Q.detachment = Q.railhead ? 0 : 1; if(Q.detachment){ Q.railhead=1; Q.r--; Q.army=Q.r; } !}
+
+= At Oradea
+
+[? if detachment = 1 : Our first train crossed the Tisza at Szolnok last night. One battalion has stayed at Oradea to guard the junction. ?][? if detachment = 0 : The battalion at Oradea has cleared the line for a troop train. ?] The delegates in Cluj have asked us to keep the army out of the town.
+
+- @enter_cluj: Send the next battalion to Cluj.
+- @recall_column: Call off the march and resume talks.
+
+@enter_cluj
+on-arrival: {! Q.detachment=0; window.Line.order(Q,1); !}
+go-to: cluj_land if ended = 0; danube_route if ended = 1
+
+@recall_column
+on-arrival: {! if(Q.detachment){ Q.railhead=0; Q.r++; Q.army=Q.r; Q.detachment=0; } !}
+go-to: transylvanian_question
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: cluj_land if tr = 2 and ended = 0; predeal if tr = 3 and ended = 0 and d >= 2; danube_route if tr < 2 or ended = 1 or d < 2
+
+
+@a3
+view-if: {! return !window.Line.card(Q).choices[3].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[3].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,3); !}
+go-to: cluj_land if tr = 2 and ended = 0; predeal if tr = 3 and ended = 0 and d >= 2; danube_route if tr < 2 or ended = 1 or d < 2
+
+
+@a4
+new-page: true
+view-if: {! return !window.Line.card(Q).choices[4].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[4].why; !}
+unavailable-subtitle: We need a local council and enough flour for the first train.
+
+= The border with Hungary
+
+The railwaymen propose a narrow strip of land along the line from Oradea to Satu Mare. On the second map the strip widens and runs south to Arad.
+
+The Székely delegates have brought a third map. Their line passes south of Cluj and runs all the way to the Carpathians.
+
+- @rail_towns: Take Oradea, Satu Mare and the railway between them.
+- @arad: Extend the border through the Partium to Arad.
+- @north: Annex northern Transylvania, including Cluj and Székelyföld.
+- @back: Return to the meeting.
+
+@rail_towns
+on-arrival: {! window.Line.order(Q,4,1); !}
+go-to: predeal
+
+@arad
+choose-if: r >= 1 and votes >= 2
+unavailable-subtitle: An occupation of Arad needs troops and the backing of the unions.
+on-arrival: {! window.Line.order(Q,4,2); !}
+go-to: predeal
+
+@back
+go-to: transylvanian_question
+
+@north
+choose-if: r >= 1
+unavailable-subtitle: We have no troops to guard the line through Cluj.
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/2/22/%C3%9Cdv%C3%B6zlet_Cs%C3%ADkszered%C3%A1b%C3%B3l_1900.jpg
+
+= The northern districts
+
+The southern delegates propose to run the railway jointly from Cluj and Sibiu. Our officers have asked for troops to guard the stations along the new border.
+
+- @transit: Let the two railway boards run the line together.
+- @corridor: Put the stations under military command.
+- @a4: Look at the other maps.
+
+@transit
+on-arrival: {! window.Line.order(Q,4); !}
+go-to: predeal
+
+@corridor
+choose-if: r >= 3 and votes >= 3
+unavailable-subtitle: We need troops for the stations and support in the unions.
+on-arrival: {! window.Line.order(Q,4); window.Line.corridor(Q); !}
+go-to: predeal
+
+# Decision rules
+bill('June 1921',D,'tr','work',story.transylvanian_question.Heading,
+(tr===2?story.transylvanian_question.Story:story.transylvanian_question.Story_2)+(d<2?' '+story.transylvanian_question.Blocked_2:''),
+opt(story.transylvanian_question.Choice_1,{tr:3,r:r+(tr===2?1:0),grain:g-1},story.transylvanian_question.Result_1,!tr&&!ro?story.transylvanian_question.Blocked_1:bread()),
+opt(story.transylvanian_question.Choice_2,{tr:2,r:r-(q.railhead?1:2)},story.transylvanian_question.Result_2,d<2?story.transylvanian_question.Blocked_2:troops(q.railhead?1:2),tr===2),
+opt(story.transylvanian_question.Choice_3,{tr:0,ro:1,r:r+(tr===2?1:0),votes:v+1},story.transylvanian_question.Result_3),
+opt(story.transylvanian_question.Choice_4,{tr:2,annexed:1,annexHistory:1,grain:g+3,r:r-1,votes:v-1},story.transylvanian_question.Result_4,d<2?story.transylvanian_question.Blocked_2:!tr&&!ro?'We have no one in Cluj to take charge of the districts.':troops()|| (v<2?'The unions oppose annexation.':'')),
+opt(story.transylvanian_question.Choice_5,{tr:3,partition:1,grain:g-1,r:r+(tr===2?1:0),national:Math.min(100,(q.national||0)+10)},story.transylvanian_question.Result_5,d<2?story.transylvanian_question.Blocked_2:!tr&&!ro?story.transylvanian_question.Blocked_5:bread()))

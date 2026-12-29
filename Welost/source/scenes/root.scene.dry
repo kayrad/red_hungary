@@ -51,7 +51,7 @@ Q.terror_hard = 0;
 Q.szeged_deal = 0;
 Q.ending = 0;
 Q.talks_text = 0;
-Q.actions_left = 2;
+Q.actions_left = 1;
 Q.advisor_timer = 0;
 Q.peidl_advisor = 0;
 Q.landler_advisor = 0;
@@ -60,6 +60,7 @@ Q.kunfi_advisor = 1;
 Q.bohm_advisor = 1;
 Q.weltner_advisor = 1;
 window.Caucus.reset(Q);
+window.Ballot.reset(Q);
 !}
 
 = The party executive

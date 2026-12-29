@@ -1,0 +1,38 @@
+# Scene ID: status_late
+title: Council report
+new-page: true
+is-special: true
+
+**[+ session : session +]**
+
+**Southern front** · [+ display_front +]/4
+
+[? if front <= 0 : Szeged secured ?][? if front = 1 : Fighting on the Tisza ?][? if front = 2 : Szolnok contested ?][? if front = 3 : **Budapest under siege. A retreat costs us the capital.** ?][? if front >= 4 : Capital lost ?]
+
+[? if train = 1 : Armored train in the north ?][? if train = 2 : Armored train in the south ?][? if train = 3 : Train out of service ?]
+
+[? if guard = 1 : Factory guards in reserve ?][? if guard = 2 : Guards committed ?]
+
+[? if link = 1 and relief = 1 : The sawmill is in our hands. ?][? if partner = 2 : Slovak relief pledged ?]
+
+**Budapest**
+
+Food reserves: [+ bread +]
+
+Union support: [+ display_workers +]/10
+
+Red Army: [+ display_army +]/10
+
+MSZDP influence: [+ display_sd_influence +]/10
+
+**Abroad**
+
+Vienna: [+ display_vienna +]/6
+
+Slovakia: [+ display_slovak +]/6
+
+Carpathian railway: [+ display_track +]/4
+
+[? if link = 1 : **Common frontier with Soviet Ukraine** ?][? if link = 0 : No common frontier ?]
+
+Deadline: December 1923

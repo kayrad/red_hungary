@@ -1,0 +1,29 @@
+# Scene ID: guard
+title: Defense Squads
+card-image: https://www.marxists.org/subject/art/posters/hungary/every-factory.jpg
+new-page: true
+is-card: true
+tags: party_affairs
+frequency: 100
+
+= Defense Squads
+
+The police have mostly dissolved, the army has gone home, and the streets are not safe. The unions have men and some weapons.
+
+- @squads: Organize union defense squads.
+- @veterans: Recruit war veterans as auxiliary police.
+- @easy_discard
+
+@squads
+on-arrival: actions_left -= 1; army += 2; entente -= 1; right_dissent += 4; left_dissent -= 3
+
+We have organized union members into defense squads and issued them armbands. The Allied missions have noted the weapons.
+
+- @after_card: Continue
+
+@veterans
+on-arrival: actions_left -= 1; army += 1; order += 1; left_dissent += 3
+
+We have recruited war veterans as an auxiliary police force. They keep order in the working-class districts.
+
+- @after_card: Continue

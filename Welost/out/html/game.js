@@ -59,6 +59,12 @@
     ui = dendryUI;
     game = ui.game;
     loadChoiceMotion(ui);
+    const restore=ui.dendryEngine.setState.bind(ui.dendryEngine);
+    ui.dendryEngine.setState=function(state){
+      if(!state.qualities.chapter && state.qualities.actions_left>1)state.qualities.actions_left=1;
+      Ballot.restore(state);
+      return restore(state);
+    };
 
     const display=ui.displayContent.bind(ui);
     ui.displayContent=function(paragraphs,photo){
@@ -71,10 +77,20 @@
       try{return display(paragraphs,photo)}
       finally{ui.disable_bg=noBackground}
     };
+    const decks=ui.displayDecks.bind(ui);
+    ui.displayDecks=function(cards){
+      decks(cards);
+      if(ui.dendryEngine.state.sceneId==='desk'){
+        const desc=$('#content .deck-description').last();
+        desc.prev('hr').remove();
+        $('#content p').filter(function(){return /^(Actions left this month|Each card uses one action)/.test(this.textContent.trim())}).remove();
+      }
+    };
     const choices=ui.displayChoices.bind(ui);
     ui.displayChoices=function(opts){
       choices(opts);
       Line.warnings();
+      Ballot.showResults(ui.dendryEngine.state,opts);
       if(ui.dendryEngine.state.sceneId==='root.start_menu') openingMenu();
     };
   };
@@ -195,7 +211,7 @@
   
   window.onNewPage = function() {
     var scene = window.dendryUI.dendryEngine.state.sceneId;
-    if (scene != 'root' && !window.justLoaded) {
+    if (!scene.startsWith('root.') && scene !== 'root' && !window.justLoaded) {
         window.dendryUI.autosave();
     }
     if (window.justLoaded) {
@@ -205,6 +221,16 @@
 
   let earlyTab = 'Main';
   document.addEventListener('click',function(event){
+    if(event.target.closest('#new-game')){
+      event.preventDefault();
+      if(!window.confirm('Return to the main menu? Unsaved progress will be lost. If you need to save, choose Cancel and use Save/Load first.'))return;
+      earlyTab='Main';
+      if(!document.getElementById('library').hidden)document.getElementById('library-link').click();
+      window.justLoaded=true;
+      window.dendryUI.dendryEngine.beginGame();
+      window.scrollTo(0,0);
+      return;
+    }
     const btn=event.target.closest('[data-overview]');
     if (!btn) return;
     earlyTab=btn.dataset.overview;
@@ -213,6 +239,7 @@
   window.updateSidebar = function() {
       const st=dendryUI.dendryEngine.state;
       document.body.classList.toggle('cover',st.sceneId==='root.start_menu');
+      document.getElementById('new-game').hidden=!st.qualities.started||/^root\.(start_menu|credits)$/.test(st.sceneId);
       if(st.sceneId==='autumn' && !st.qualities.danube) Line.start(st.qualities);
       const active=st.qualities.danube===1&&st.qualities.chapter===2&&!/^root|^final/.test(st.sceneId);
       document.getElementById('campaign-style').disabled=!active;
@@ -222,7 +249,13 @@
       const q=st.qualities;
       if (!q.started || /^root\.(start_menu|credits)$/.test(st.sceneId)) {earlyTab='Main';return}
       const nav=$('<nav class="overview-tabs" aria-label="Status panels">').appendTo('#qualities');
-      for(const label of ['Main','Party'])nav.append($('<button type="button">').attr('data-overview',label).attr('aria-pressed',String(earlyTab===label)).text(label));
+      const tabs=['Main','Politics'];
+      if(!Ballot.merged(q)&&(!q.ending||q.ending===1||q.repStage)&&!q.repEnd&&q.pollYear!==1922)tabs.push('Polls');
+      if(q.pollYear)tabs.push('Assembly');
+      if(q.localVote)tabs.push('Councils');
+      if(!tabs.includes(earlyTab))earlyTab='Main';
+      for(const label of tabs)nav.append($('<button type="button">').attr('data-overview',label).attr('aria-pressed',String(earlyTab===label)).text(label));
+      if(Ballot.panel(q,earlyTab,$('#qualities')))return;
       if (earlyTab==='Main') {
         const content=dendryUI.dendryEngine._makeDisplayContent(dendryUI.game.scenes.status.content,true);
         $('#qualities').append(dendryUI.contentToHTML.convert(content));

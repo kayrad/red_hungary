@@ -1,0 +1,84 @@
+# Scene ID: brno_conference
+# Heading: The armistice commission
+# Story: Hundreds of Slovak railwaymen and their families have come to Miskolc since Prague took over the railways. The Czech delegates offer an amnesty to those who go home. Many are still afraid to return.
+# Story_2: Slovak guards now patrol the Morava. The armistice allows civilian trains to cross the river, and the railwaymen in Košice want to resume service to Vienna.
+#
+# Choice_1: Let the unions issue travel passes and feed the passengers.
+# Result_1: The unions open offices at the border stations. A pass entitles each passenger to a hot meal.
+#
+# Choice_2: Lend our spare engines to the Austrian railwaymen.
+# Result_2: The Austrians put the engines to work on the Vienna mail train. Our military couriers can go back to their units.
+#
+# Choice_3: Give the grain trains priority.
+# Result_3: Flour from the first shipment reaches the bakeries in time for the winter ration.
+#
+# Heading_2: The Brno conference
+# Story_3: The strike in Brno has stopped the army's supply trains. The foundry owners threaten to close the works for good. The men want a year's work guaranteed before they ask Prague to join the strike.
+# Story_4: The Czech army has dug in along the Morava. The factory delegates in Brno want us to send troops to Prague. Most of the men guarding the Slovak junctions have already gone east.
+# Story_5: French loans are paying the wages at the Brno arms works. The men have come to the conference to ask who will buy their goods if they stop making guns for Prague.
+# Story_6: At a meeting in Brno, delegates from the Prague factories propose a general strike. The foundry workers ask what will become of their jobs if the banks cut off credit.
+# Choice_1_2: Back the strike. Guard the bridges and guarantee the foundries a year's work.
+# Result_1_2: The strike spreads to Prague. Workers' councils take over the ministries, and the officers of the old garrison rally their men east of Brno.
+# Blocked_1: We need the support of the Czech strike committees and the Slovak council.
+# Blocked_1_2: To give up French credit, the foundries want Soviet orders and union trains to carry the goods.
+# Blocked_1_3: The delegates need a newspaper to publish the agreement.
+# Choice_2_2: Send our troops on to Prague.
+# Result_2_2: Czech cavalry cuts the railway at Žilina. Our column abandons its guns, and the Slovak council flees to Budapest.
+# Blocked_2: Our troops have no way through Slovakia.
+# Choice_2_3: Send the delegates to Prague with a military escort.
+# Result_2_3: Our troops take up positions outside Prague. The engineers refuse to work under military orders and close the shops.
+# Blocked_2_2: Our troops have no way through Slovakia.
+# Blocked_2_3: Without the Brno railwaymen, we need guns from Soviet Ukraine.
+# Blocked_2_4: We need the Czech strike committees, Slovak escorts and arms from Soviet Ukraine.
+# Blocked_2_5: We have too few reserves to face the reinforced Prague garrison.
+# Choice_3_2: Hold the crossings while the workers move their equipment to Vienna.
+# Result_3_2: Our men turn back a Czech attack at the river. The last train out of Brno carries the machinists and their lathes.
+# Choice_3_3: Ask Vienna to place a smaller order for tools.
+# Result_3_3: The Vienna council sends delegates to Brno to arrange delivery. We recall our escorts.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/3/3a/TGM_Tabor_21.12.1918_3462a.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+# Decision rules
+q.northPeace?bill('December 1921',D,'sk','proles-unite',story.brno_conference.Heading,
+ q.northPeace===1?story.brno_conference.Story:story.brno_conference.Story_2,
+ opt(story.brno_conference.Choice_1,{votes:v+1,grain:g-1},story.brno_conference.Result_1,bread()),
+ opt(story.brno_conference.Choice_2,{at:1,r:r+1},story.brno_conference.Result_2),
+ opt(story.brno_conference.Choice_3,{grain:g+1},story.brno_conference.Result_3)):
+ bill('December 1921',F,'cz','proles-unite',story.brno_conference.Heading_2,
+q.northOrder===2?story.brno_conference.Story_3:stretched?story.brno_conference.Story_4:aid?story.brno_conference.Story_5:story.brno_conference.Story_6,
+opt(story.brno_conference.Choice_1_2,{cz:3,r:r-cover,grain:g-(aid?3:2)},story.brno_conference.Result_1_2,!joint?story.brno_conference.Blocked_1:aid&&(!link||rail!==3)?story.brno_conference.Blocked_1_2:!press?story.brno_conference.Blocked_1_3:troops(cover)||bread(aid?3:2)),
+stretched&&q.northOrder!==2?opt(story.brno_conference.Choice_2_2,{cz:0,sk:0,n:0,link:0,r:r-3,grain:g-1,brnoLoss:1},story.brno_conference.Result_2_2,sk<2?story.brno_conference.Blocked_2:troops(3)||bread()):
+opt(story.brno_conference.Choice_2_3,{cz:2,r:r-(aid?(q.northOrder===2?4:5):3),grain:g-1},story.brno_conference.Result_2_3,sk<2?story.brno_conference.Blocked_2_2:!q.czechStrike&&!link?story.brno_conference.Blocked_2_3:aid&&(!joint||!link)?story.brno_conference.Blocked_2_4:aid&&r<(q.northOrder===2?4:5)?story.brno_conference.Blocked_2_5:troops(aid?(q.northOrder===2?4:5):3)||bread()),
+stretched&&sk>=2?opt(story.brno_conference.Choice_3_2,{at:1,cz:0,r:r+1,northOrder:1},story.brno_conference.Result_3_2):
+opt(story.brno_conference.Choice_3_3,{at:1,cz:0,r:r+1,grain:g+1},story.brno_conference.Result_3_3))

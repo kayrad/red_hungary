@@ -1,0 +1,43 @@
+# Scene ID: party_rolls
+title: The party rolls
+new-page: true
+
+= The party rolls
+
+*January 1923*
+
+The credentials committee has struck a number of former Social Democrats off the rolls for belonging to a second political organization. The organization in question is the metalworkers’ union.
+
+[? if russian = 1 : Kun has circulated the Russian delegation’s opinion on the matter. ?]
+
+- @vote0: Appeal to the factory delegates.
+- @vote1: Call a separate meeting of the old MSZDP.
+- @vote2: Accept the committee’s ruling.
+
+@vote0
+new-page: true
+choose-if: (workers >= 5) and center_strength >= 25
+unavailable-subtitle: The Center lacks the support to carry this motion. We need the support of at least 5 in the unions.
+on-arrival: center_strength += 5; sd_influence += 2; workers -= 1
+
+The delegates refuse to take their seats until the metalworkers are admitted. After a long adjournment the committee reinstates them.
+
+- @committee_check: Continue
+
+@vote1
+new-page: true
+choose-if: right_strength >= 25
+unavailable-subtitle: The Right lacks the support to carry this motion.
+on-arrival: right_strength += 5; sd_influence += 1; army -= 1
+
+The old membership books are still in the cellar. Several comrades who have spent three years denouncing our faction turn up with their dues paid in full.
+
+- @committee_check: Continue
+
+@vote2
+new-page: true
+on-arrival: left_strength += 5; sd_influence -= 2; bread += 2
+
+The trade commissariat, vacant since November, goes to a nominee of Kun’s. He promptly releases the grain held in the army stores.
+
+- @committee_check: Continue

@@ -19,24 +19,7 @@ function librarySource(text) {
   if (!topics.length) throw Error('Empty library');
   return '/* LIBRARY */ const topics='+JSON.stringify(topics)+';\n const gallery='+JSON.stringify(gallery)+';\n/* END_LIBRARY */';
 }
-function expandSections(file) {
-  const kind = file.name.endsWith('.qdisplay.dry') ? 'Display' : 'Scene';
-  const text = file.contents.toString();
-  const parts = text.split(new RegExp('^# '+kind+': ([a-zA-Z0-9_]+)[ \\t]*\\r?\\n','gm'));
-  if (parts.length === 1) return [file];
-  if (parts[0].trim()) throw Error('Text before first section in '+file.name);
-  const ext = kind === 'Display' ? '.qdisplay.dry' : '.scene.dry';
-  const result = [];
-  for (let i=1; i<parts.length; i+=2) {
-    const name = path.join(path.dirname(file.name),parts[i]+ext);
-    const contents = parts[i+1];
-    if (!contents.trim()) throw Error('Empty section '+parts[i]+' in '+file.name);
-    result.push({...file,name,contents});
-  }
-  return result;
-}
 compiler.compileGame = function(files, callback) {
-  files = files.flatMap(expandSections);
   const rules=[];
   const special=name=>files.find(f=>path.basename(f.name)===name+'.scene.dry');
   const root=special('root'),credits=special('credits'),library=special('library');
@@ -47,6 +30,12 @@ compiler.compileGame = function(files, callback) {
   const newUI=oldUI.replace(/\/\* LIBRARY \*\/[\s\S]*?\/\* END_LIBRARY \*\//,()=>lib);
   root.contents=root.contents.toString().replace(/^# Picture credits$/m,()=>credits.contents.toString().trimEnd()+'\n');
   files=files.filter(f=>f!==credits&&f!==library);
+  const agenda=special('danube_agenda').contents.toString();
+  const turns=new Map();
+  for(const [,name,turn] of agenda.matchAll(/\b(\w+) if turn = (\d+)\b/g)){
+    if(turns.has(name))throw Error('Duplicate dispatch in danube_agenda: '+name);
+    turns.set(name,Number(turn));
+  }
   const copy = {};
   const seen = new Set();
   for (const file of files) {
@@ -58,8 +47,15 @@ compiler.compileGame = function(files, callback) {
     if (seen.has(id)) throw Error('Duplicate scene ID in '+original);
     seen.add(id);
     file.name = file.name.replace(/[^/]+\.scene\.dry$/,id+'.scene.dry');
-    if (!/^step\d+$/.test(id)) continue;
-    if(rule)rules[Number(id.slice(4))]=rule.trim();
+    if (!turns.has(id)) {
+      if(rule || /^# Heading:/m.test(text))throw Error('Missing dispatch in danube_agenda: '+id);
+      continue;
+    }
+    const turn=turns.get(id);
+    if(rule){
+      if(rules[turn])throw Error('Duplicate decision rules for turn '+turn);
+      rules[turn]=rule.trim();
+    }else if(id!=='federal_chair')throw Error('Missing decision rules for '+id);
     const entries = copy[id] = {};
     for (const [,key,value] of text.matchAll(/^# ([A-Za-z][\w]*): ([^\r\n]+)/gm)) {
       if (Object.hasOwn(entries,key)) throw Error('Duplicate '+key+' in '+original);
@@ -74,25 +70,26 @@ compiler.compileGame = function(files, callback) {
   }
   const dest=path.join(__dirname,'out/html/danube.js');
   const old=fs.readFileSync(dest,'utf8');
-  for(let i=0;i<26;i++)if(!rules[i])throw Error('Missing decision rules for step'+i);
+  for(const id of turns.keys())if(!copy[id])throw Error('Unknown dispatch: '+id);
+  for(let i=0;i<26;i++)if(!rules[i])throw Error('Missing decision rules for turn '+i);
   if(!old.includes('/* DECISIONS */'))throw Error('Missing decisions in danube.js');
   const source=old.replace(/\/\* DECISIONS \*\/[\s\S]*?\/\* END_DECISIONS \*\//,
     ()=> '/* DECISIONS */\n'+rules.join(',\n')+'\n/* END_DECISIONS */');
   const slot=/\/\* SCENE_TEXT \*\/[\s\S]*?\/\* END_SCENE_TEXT \*\//;
   if(!slot.test(source))throw Error('Missing story section in danube.js');
-  for(const [,id,key] of source.replace(slot,'').matchAll(/story\.(step\d+)\.(\w+)/g)){
+  for(const [,id,key] of source.replace(slot,'').matchAll(/story\.(\w+)\.(\w+)/g)){
     if(!copy[id]?.[key])throw Error('Missing '+key+' for '+id);
   }
-  for (const [,id,key,token] of source.replace(slot,'').matchAll(/story\.(step\d+)\.(\w+)\.replace\('(\{\w+\})'/g)) {
+  for (const [,id,key,token] of source.replace(slot,'').matchAll(/story\.(\w+)\.(\w+)\.replace\('(\{\w+\})'/g)) {
     if (!copy[id][key].includes(token)) throw Error('Missing '+token+' in '+id+' '+key);
   }
   for (const key of ['Story_6','Story_7']) {
     for (const token of ['{home}','{away}']) {
-      if (!copy.step26[key].includes(token)) throw Error('Missing '+token+' in the federal election, '+key);
+      if (!copy.federal_chair[key].includes(token)) throw Error('Missing '+token+' in the federal election, '+key);
     }
   }
   for (const key of ['Story_5','Story_6']) {
-    if (!copy.step21[key].includes('{places}')) throw Error('Missing {places} in the second invitation, '+key);
+    if (!copy.right_to_leave[key].includes('{places}')) throw Error('Missing {places} in the second invitation, '+key);
   }
   const json=JSON.stringify(copy).replace(/</g,'\\u003c');
   const generated=source.replace(slot,()=> '/* SCENE_TEXT */const story='+json+';/* END_SCENE_TEXT */');

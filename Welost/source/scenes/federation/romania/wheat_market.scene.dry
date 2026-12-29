@@ -1,0 +1,31 @@
+# Scene ID: romanian_terms
+title: The wheat market
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/4/4b/Calea_Victoriei_around_1900.jpg
+
+= The wheat market
+
+The village delegates at Bucharest have agreed to join the federation if the charter guarantees the farmers their land and the right to set their own price for wheat. Before they sign, we must return the seed our army took.
+
+[? if ro = 2 : Our officers say they can find men in Bucharest who will sign today. ?] [? if cuts > 0 : The village delegates also insist that we lift the suspensions. ?]
+
+- @admit: Return the seed and admit Romania on these terms.
+- @force: Have our officers choose the Romanian signatories.
+- @decline: Reject the agreement.
+
+@admit
+choose-if: {! return !window.Line.obstacle(Q,'ro'); !}
+unavailable-subtitle: We cannot return the seed to the villages.
+on-arrival: {! window.Line.delegate(Q,'ro','admit'); !}
+go-to: danube_route
+
+@force
+view-if: ro = 2
+choose-if: votes > 1
+unavailable-subtitle: Our last union delegate refuses to sign a military decree.
+on-arrival: {! window.Line.delegate(Q,'ro','forced'); !}
+go-to: danube_route
+
+@decline
+on-arrival: {! window.Line.delegate(Q,'ro','decline'); !}
+go-to: danube_route

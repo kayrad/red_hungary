@@ -1,0 +1,29 @@
+# Scene ID: entente
+title: The Allied Missions
+card-image: https://upload.wikimedia.org/wikipedia/commons/a/a8/Franchet_d%27Esperey_-_photo_Henri_Manuel.jpg
+new-page: true
+is-card: true
+tags: party_affairs
+frequency: 100
+
+= The Allied Missions
+
+The Allied missions in Budapest decide on food shipments, coal deliveries and the demarcation lines. How should we approach them?
+
+- @meet: Meet with the Allied representatives in Budapest.
+- @socialists: Ask the French and British socialist parties to lobby their governments.
+- @easy_discard
+
+@meet
+on-arrival: actions_left -= 1; entente += 2; workers -= 1; left_dissent += 5; right_dissent -= 3
+
+We have met with several Allied representatives in Budapest. Some of our members object to the party dealing with the victors.
+
+- @after_card: Continue
+
+@socialists
+on-arrival: actions_left -= 1; entente += 1; legitimacy += 1; center_dissent -= 2
+
+Our contacts in the French and British socialist parties have promised to raise the matter with their governments.
+
+- @after_card: Continue

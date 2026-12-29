@@ -1,0 +1,30 @@
+# Scene ID: debate
+title: The Communists
+card-image: https://www.marxists.org/subject/art/posters/hungary/dont-hesitate.jpg
+new-page: true
+is-card: true
+tags: party_affairs
+frequency: 100
+view-if: kmp >= 2
+
+= The Communists
+
+The Communists are gaining ground among the unemployed, the war invalids and the demobilized soldiers. How should we answer them?
+
+- @factories: Hold open debates in the factories.
+- @ideology: Publish a press campaign against the Communist program.
+- @easy_discard
+
+@factories
+on-arrival: actions_left -= 1; kmp -= 1; workers += 1; center_strength += 1
+
+We have sent our best speakers to debate the Communists in the factories.
+
+- @after_card: Continue
+
+@ideology
+on-arrival: actions_left -= 1; kmp -= 2; left_dissent += 8
+
+Our articles on the Communist program draw a reply from the Left of our own party.
+
+- @after_card: Continue

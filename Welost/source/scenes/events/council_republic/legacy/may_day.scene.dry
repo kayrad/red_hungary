@@ -1,0 +1,39 @@
+# Scene ID: may_day
+title: May Day in Vienna
+new-page: true
+
+= May Day in Vienna
+
+*May 1922*
+
+A dispute over tramway wages has brought out most of the municipal employees in Vienna. The strike committee wants bread. One of our younger comrades has offered to send a speaker.
+
+- @vote0: Put the Danube barges at the disposal of the strike committee.
+- @vote1: Have the unions take up a collection.
+- @vote2: Invite the municipal authorities to Budapest.
+
+@vote0
+new-page: true
+choose-if: (vienna >= 3 and bread >= 3) and left_strength >= 25
+unavailable-subtitle: The Left lacks the support to carry this motion. Requires 3 Vienna contacts and 3 food.
+on-arrival: left_strength += 5; vienna += 2; bread -= 2; congress = 1
+
+The flour reaches Vienna, accompanied by the party speaker.
+
+- @committee_check: Continue
+
+@vote1
+new-page: true
+on-arrival: center_strength += 5; vienna += 1; sd_influence += 1
+
+The printers contribute a day’s pay and undertake to publish the accounts.
+
+- @committee_check: Continue
+
+@vote2
+new-page: true
+on-arrival: right_strength += 5; bread += 2; vienna -= 1
+
+The municipality signs a new contract with us. The strike committee learns of it from the evening edition.
+
+- @committee_check: Continue

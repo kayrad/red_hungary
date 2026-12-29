@@ -1,0 +1,52 @@
+# Scene ID: predeal
+title: The Predeal Pass
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/3/34/Tropas-rumanas-c%C3%A1rpatos--rumaniassacrific00neguuoft.png
+on-arrival: {! window.Line.recon(Q); !}
+
+= The Predeal Pass
+
+Romanian mountain troops hold the ridge above the railway at Predeal. Their guns have forced our first train to stop short of the tunnel. A second battery is coming up the road.
+
+[? if annexed = 1 : The railwaymen have been on strike since we annexed Transylvania. Soldiers now guard every bridge. ?][? if annexed = 1 and local_land = 3 : The tunnel guards have joined the tenants in demanding title to the land they farm. ?][? if guides = 0 and annexed = 0 : None of the villagers will guide us around the ridge. ?][? if guides = 1 : Local shepherds have shown us a path behind the Romanian guns. ?]
+
+[? if spent = 1 : The men from the Tisza have slept only two nights this week. ?][? if spent = 0 and rail = 2 : Our artillery has arrived at the station. ?][? if rail != 2 : Our field guns are still waiting for a train. ?]
+
+- @storm: Storm the ridge before the second battery arrives.
+- @hold: Dig in above Brașov and wait for the Romanian attack.
+- @trap: Let the advance guard into the station, then cut the line behind it.
+- @back: Take the wounded with us and withdraw to Cluj.
+
+@storm
+choose-if: r >= 3 and grain >= 1
+unavailable-subtitle: We need three battalions and enough food for the march.
+on-arrival: {! window.Line.passOrder(Q,'storm'); !}
+
+[? if passHeld = 1 : Our men reach the guns at dawn. The gunners surrender, leaving us several wagons of provisions. ?][? if passHeld = 0 : The second battery opens fire as our men climb the slope. All three battalions take heavy losses and fall back. ?][? if lostCluj = 1 : The Romanians reach Cluj before we can form a second line. ?]
+
+- @danube_route: Continue
+
+@hold
+choose-if: r >= 1 and grain >= 1 and (spent = 0 or r >= 2)
+unavailable-subtitle: We need food and a fresh battalion, or two if the men are exhausted.
+on-arrival: {! window.Line.passOrder(Q,'hold'); !}
+
+[? if passHeld = 1 : Heavy rain delays the attack long enough for our men to dig in. The Romanian infantry fails to dislodge them. ?][? if passHeld = 0 : The tunnel guards let the Romanians through. The railwaymen take the first battalion all the way to Cluj, where the garrison surrenders. ?]
+
+- @danube_route: Continue
+
+@trap
+choose-if: guides = 1 and spent = 0 and votes > 1 and r > 0
+unavailable-subtitle: We need local guides, rested troops, a reserve battalion and union support.
+on-arrival: {! window.Line.passOrder(Q,'trap'); !}
+
+The railwaymen stop the ammunition train while our reserves occupy the tunnel. The Romanian advance guard surrenders when its cartridges run out.
+
+- @danube_route: Continue
+
+@back
+on-arrival: {! window.Line.passOrder(Q,'back'); !}
+
+The wounded leave on the last train for Cluj. Romanian troops take the pass and the railway to Ploiești.
+
+- @danube_route: Continue

@@ -1,0 +1,6 @@
+# Scene ID: committee_check
+title: The balance of forces
+on-arrival: {!
+window.Caucus.settle(Q);
+!}
+go-to: conclusion if workers <= 0 or sd_influence <= 0; committee if workers > 0 and sd_influence > 0

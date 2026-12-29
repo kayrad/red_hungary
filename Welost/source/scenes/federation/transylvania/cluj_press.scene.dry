@@ -1,0 +1,74 @@
+# Scene ID: cluj_press
+# Heading: The Cluj printing works
+# Story: The miners in Cluj have voted to print their union paper in Hungarian and Romanian. They can pay the printers out of their dues if we buy the type.
+# Story_2: The Whites still hold Szolnok. No troop train can cross the Tisza there.
+# Story_3: We hold the bridge at Szolnok. Romanian patrols guard the station at Oradea.
+#
+# Choice_1: Buy the type for the miners.
+# Result_1: The first issue carries an appeal from the Romanian unions.
+#
+# Choice_2: Send two battalions across the Tisza to take Oradea.
+# Result_2: Our men have taken the station at Oradea.
+#
+# Choice_3: Stick to buying coal from the miners.
+# Result_3: The bakeries have enough fuel to work a second shift.
+#
+title: [Heading]
+new-page: true
+face-image: https://www.marxists.org/subject/art/posters/hungary/literacy-1.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: oradea if railhead = 1 and ended = 0; danube_route if railhead = 0 or ended = 1
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+@oradea
+new-page: true
+
+= The line to Cluj
+
+Our battalions have taken Oradea. The Romanian patrols pulled up the rails before leaving. The railwaymen can put them back by morning if we feed the repair crews.
+
+- @march: Send the grain and take the first train to Cluj.
+- @hold_station: Hold Oradea and send one battalion back to Szolnok.
+
+@march
+choose-if: grain >= 1
+unavailable-subtitle: There is no grain for the repair crews.
+on-arrival: {! window.Line.oradea(Q,true); !}
+go-to: danube_route
+
+@hold_station
+on-arrival: {! window.Line.oradea(Q,false); !}
+go-to: danube_route
+
+# Decision rules
+bill('August 1920',D,'tr','brother-help-1',story.cluj_press.Heading,
+story.cluj_press.Story+' '+(d<2?story.cluj_press.Story_2:story.cluj_press.Story_3),
+opt(story.cluj_press.Choice_1,{tr:1,press:1,grain:g-1},story.cluj_press.Result_1,bread()),
+d<2?opt('Counterattack at '+south[push]+'.',{d:push,guard:1,r:r-1},'Our troops have retaken '+south[push]+'.',troops()):opt(story.cluj_press.Choice_2,{railhead:1,r:r-2},story.cluj_press.Result_2,troops(2)),
+opt(story.cluj_press.Choice_3,{votes:v+1,grain:g+1},story.cluj_press.Result_3))

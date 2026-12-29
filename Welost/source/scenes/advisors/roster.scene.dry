@@ -1,0 +1,160 @@
+title: Change advisors
+card-image: https://upload.wikimedia.org/wikipedia/commons/3/31/K%C3%A1rolyi_korm%C3%A1nya.jpg
+is-pinned-card: true
+new-page: true
+on-arrival: {!
+Q.vacant = 4;
+Q.replacing = '';
+Q.garami_advisor = Q.garami_advisor || 0; Q.vacant -= Q.garami_advisor;
+Q.bohm_advisor = Q.bohm_advisor || 0; Q.vacant -= Q.bohm_advisor;
+Q.kunfi_advisor = Q.kunfi_advisor || 0; Q.vacant -= Q.kunfi_advisor;
+Q.weltner_advisor = Q.weltner_advisor || 0; Q.vacant -= Q.weltner_advisor;
+Q.peidl_advisor = Q.peidl_advisor || 0; Q.vacant -= Q.peidl_advisor;
+Q.landler_advisor = Q.landler_advisor || 0; Q.vacant -= Q.landler_advisor;
+Q.candidates = Q.vacant + 2 - 2 * (Q.right_out + Q.center_out + Q.left_out);
+!}
+
+= Party advisors
+
+[? if candidates > 0 : Who should we replace? ?][? if candidates = 0 : Everyone available is already an advisor. ?]
+
+- @vacancy
+- @remove_garami
+- @remove_bohm
+- @remove_kunfi
+- @remove_weltner
+- @remove_peidl
+- @remove_landler
+- @desk: Keep the advisors.
+
+@vacancy
+title: Fill an open seat.
+view-if: vacant > 0 and candidates > 0
+go-to: roster.pick
+
+@remove_garami
+title: Ernő Garami (right)
+subtitle: The Entente and Parliament
+view-if: garami_advisor = 1 and candidates > 0
+on-arrival: {! Q.replacing = 'garami'; !}
+go-to: roster.pick
+
+@remove_bohm
+title: Vilmos Böhm (center)
+subtitle: The army and the defense of Budapest
+view-if: bohm_advisor = 1 and candidates > 0
+on-arrival: {! Q.replacing = 'bohm'; !}
+go-to: roster.pick
+
+@remove_kunfi
+title: Zsigmond Kunfi (left)
+subtitle: Workers’ schools and factory delegates
+view-if: kunfi_advisor = 1 and candidates > 0
+on-arrival: {! Q.replacing = 'kunfi'; !}
+go-to: roster.pick
+
+@remove_weltner
+title: Jakab Weltner (center)
+subtitle: The party paper and union shops
+view-if: weltner_advisor = 1 and candidates > 0
+on-arrival: {! Q.replacing = 'weltner'; !}
+go-to: roster.pick
+
+@remove_peidl
+title: Gyula Peidl (right)
+subtitle: Aid for the unemployed and the printers’ union
+view-if: peidl_advisor = 1 and candidates > 0
+on-arrival: {! Q.replacing = 'peidl'; !}
+go-to: roster.pick
+
+@remove_landler
+title: Jenő Landler (left)
+subtitle: Railways and strikes
+view-if: landler_advisor = 1 and candidates > 0
+on-arrival: {! Q.replacing = 'landler'; !}
+go-to: roster.pick
+
+@pick
+new-page: true
+
+= Choose an advisor
+
+[? if replacing != "" : Replacing an advisor will upset his faction. ?]
+
+[? if advisor_timer = 2 : 2 months until our advisors can act again. ?][? if advisor_timer = 1 : 1 month until our advisors can act again. ?]
+
+- @hire_garami
+- @hire_bohm
+- @hire_kunfi
+- @hire_weltner
+- @hire_peidl
+- @hire_landler
+- @roster: Go back.
+- @desk: Keep the advisors.
+
+@hire_garami
+title: Ernő Garami (right)
+subtitle: The Entente and Parliament
+view-if: garami_advisor = 0 and right_out = 0
+on-arrival: {!
+window.Caucus.releaseAdvisor(Q);
+Q.garami_advisor = 1; Q.garami_dismissed = 0;
+Q.replacing = '';
+!}
+go-to: desk
+
+@hire_bohm
+title: Vilmos Böhm (center)
+subtitle: The army and the defense of Budapest
+view-if: bohm_advisor = 0 and center_out = 0
+on-arrival: {!
+window.Caucus.releaseAdvisor(Q);
+Q.bohm_advisor = 1; Q.bohm_dismissed = 0;
+Q.replacing = '';
+!}
+go-to: desk
+
+@hire_kunfi
+title: Zsigmond Kunfi (left)
+subtitle: Workers’ schools and factory delegates
+view-if: kunfi_advisor = 0 and left_out = 0
+on-arrival: {!
+window.Caucus.releaseAdvisor(Q);
+Q.kunfi_advisor = 1; Q.kunfi_dismissed = 0;
+Q.replacing = '';
+!}
+go-to: desk
+
+@hire_weltner
+title: Jakab Weltner (center)
+subtitle: The party paper and union shops
+view-if: weltner_advisor = 0 and center_out = 0
+on-arrival: {!
+window.Caucus.releaseAdvisor(Q);
+Q.weltner_advisor = 1; Q.weltner_dismissed = 0;
+Q.replacing = '';
+!}
+go-to: desk
+
+@hire_peidl
+title: Gyula Peidl (right)
+subtitle: Aid for the unemployed and the printers’ union
+view-if: peidl_advisor = 0 and right_out = 0
+on-arrival: {!
+window.Caucus.releaseAdvisor(Q);
+Q.peidl_advisor = 1; Q.peidl_dismissed = 0;
+Q.replacing = '';
+!}
+go-to: desk
+
+@hire_landler
+title: Jenő Landler (left)
+subtitle: Railways and strikes
+view-if: landler_advisor = 0 and left_out = 0
+on-arrival: {!
+window.Caucus.releaseAdvisor(Q);
+Q.landler_advisor = 1; Q.landler_dismissed = 0;
+Q.replacing = '';
+!}
+go-to: desk
+

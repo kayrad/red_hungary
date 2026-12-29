@@ -1,0 +1,41 @@
+# Scene ID: bakery
+title: Union bread rations
+new-page: true
+
+= Union bread rations
+
+The bakers will supply bread to anyone with a union card. Many of our unemployed members can no longer pay their dues. Will we honor their cards?
+
+- @p0: Include the unemployed and their families.
+- @p1: Give bread only to members who have paid their dues.
+- @p2: Give the municipal kitchens a share of the flour.
+
+@p0
+on-arrival: {!
+Q.workers+=2; Q.center_dissent+=8; if(Q.chapter===2) Q.bread=Math.max(0,Q.bread-1); else Q.order--;
+window.Caucus.settle(Q);
+!}
+
+The bread runs out by noon. The union secretaries have to arrange a second delivery.
+
+- @resume_party: Continue
+
+@p1
+on-arrival: {!
+Q.center_strength+=6; Q.order+=2; Q.bread+=2; Q.left_dissent+=16; Q.workers--;
+window.Caucus.settle(Q);
+!}
+
+The union halls have bread to spare. Factory delegates take up a collection for the unemployed.
+
+- @resume_party: Continue
+
+@p2
+on-arrival: {!
+Q.right_strength+=4; Q.legitimacy++; Q.sd_influence++; Q.center_dissent+=8;
+window.Caucus.settle(Q);
+!}
+
+The city kitchens now serve bread with the soup. The union secretaries object to giving away their flour.
+
+- @resume_party: Continue

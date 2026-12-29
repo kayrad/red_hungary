@@ -1,0 +1,40 @@
+# Scene ID: s_strikes
+title: Strikes
+face-image: https://www.marxists.org/subject/art/posters/hungary/may-day-hungary.jpg
+subtitle: Unrest in the factories
+new-page: true
+
+= Strikes
+
+There is a wave of strikes in the factories. The Communists are calling for all power to the workers' councils. The Romanian army is advancing toward the Tisza and Czechoslovak troops hold the north. In Szeged, Count Gyula Károlyi, a relative of the president, has set up a counter-revolutionary government. Admiral Miklós Horthy is its war minister.
+
+[? if smuts = 1 : Nationalist circles are angry that we accepted Smuts's proposal. ?]
+
+- @assembly: Set a date for the Constituent Assembly elections.
+- @ban: Ban the Communist Party and arrest its leaders.
+- @bloc: Form a bloc with the moderate Communists.
+
+@assembly
+on-arrival: mayPolicy = 1; center_strength += 5; legitimacy += 2; kmp += 1; peasants += 1; order -= 1; left_dissent += 3; right_dissent -= 3
+
+We call elections for the fall. In the countryside, this is the first campaign in which most peasants are able to vote. The Communists call the election a bourgeois fraud, and tell the workers to boycott it.
+
+- @work: Continue
+
+@ban
+choose-if: right_strength >= 35
+unavailable-subtitle: The Right lacks the support to carry this motion.
+on-arrival: mayPolicy = 2; right_strength += 5; kmp -= 2; workers -= 1; order += 1; legitimacy -= 1; left_dissent += 10; right_dissent -= 4; left_strength -= 2; right_strength += 2
+
+The police close the Communist press and break up the party’s meetings. In the unions some of our own comrades have taken to calling us the police party.
+
+- @work: Continue
+
+@bloc
+choose-if: left_strength >= 25
+unavailable-subtitle: The Left lacks the support to carry this motion.
+on-arrival: mayPolicy = 3; left_strength += 5; workers += 2; entente -= 1; kmp += 1; left_dissent -= 5; right_dissent += 8
+
+We form a bloc with the moderate Communists, who agree to stop calling for the overthrow of the government. The working-class districts are calmer. The Entente representatives warn us that we are letting the Bolsheviks in. Garami asks for a vote on the agreement.
+
+- @work: Continue

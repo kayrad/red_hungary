@@ -1,0 +1,49 @@
+# Scene ID: s_romania
+title: The Romanian Ultimatum
+face-image: https://www.marxists.org/subject/art/posters/hungary/to-arms.jpg
+subtitle: The Romanian army on the Tisza
+new-page: true
+
+= The Romanian Ultimatum
+
+The Romanian army is on the Tisza. In Szeged, the counter-revolutionary government is gaining the Entente's attention. There is still not enough food in Budapest.
+
+The Entente representatives have told us that we can come to an arrangement with Szeged, or deal with the Romanians on our own.
+
+- @negotiate: Send a delegation to Paris and Bucharest to negotiate.
+- @defend: Call for national defense, and send the union guards and volunteers to the front.
+- @szeged: Open talks with Szeged about a coalition government.
+
+@negotiate
+on-arrival: {!
+Q.right_strength += 5;
+if (Q.entente >= 6) {
+    Q.entente += 2;
+    Q.order += 1;
+    Q.talks_text = 1;
+} else {
+    Q.entente -= 1;
+    Q.legitimacy -= 1;
+    Q.talks_text = 0;
+}
+!}
+
+[? if talks_text = 1 : Our delegation is received seriously in Paris. The Entente even discusses a timetable for the withdrawal of the Romanian army. ?][? if talks_text = 0 : Our delegates in Paris spend a week calling on officials who have no authority to negotiate a withdrawal. ?]
+
+- @work: Continue
+
+@defend
+on-arrival: center_strength += 5; army += 2; workers += 1; entente -= 1; order -= 1; army += 1 if army >= 3; left_dissent -= 3; right_dissent += 3
+
+The union guards and several thousand volunteers go to the front. The Entente representatives tell us that this amounts to a declaration of war.
+
+- @work: Continue
+
+@szeged
+choose-if: right_strength >= 40 and right_strength > center_strength and right_strength > left_strength
+unavailable-subtitle: The Right needs more support and must lead the party.
+on-arrival: right_strength += 5; legitimacy += 1; workers -= 2; entente += 2; kmp += 1; szeged_deal = 1; left_dissent += 14; center_dissent += 6; right_dissent -= 6; right_strength += 3; left_strength -= 3
+
+Representatives of the Szeged government give us their conditions for a coalition. The Entente representatives are pleased. In the unions and on the left wing of the party, people say that we are making a deal with the counter-revolution.
+
+- @work: Continue

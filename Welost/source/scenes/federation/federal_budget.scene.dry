@@ -1,0 +1,73 @@
+# Scene ID: federal_budget
+# Heading: The first federal budget
+#
+# Heading_2: The {city} budget
+#
+# Heading_4: The December congress
+# Story: The chairman has included the expense in his budget. Several delegates object to giving him the power to collect taxes.
+# Story_2: We have agreed on what to pay the army. The finance committee proposes a federal treasury to collect the money and pay the troops.
+# Story_3: The foreign bureau has spent the year trying to bring our neighbors into a federation. Its staff have asked us for another year’s pay. The officers on the executive propose a defense treaty instead.
+#
+# Choice_1: Approve the chairman’s budget.
+# Choice_1_2: Give the federation its own treasury.
+# Result_1: The federal budget passed.
+#
+# Choice_2: Have the republics pay their shares directly.
+# Choice_2_2: Leave the payments to the member councils.
+# Result_2: Each council will pay its share directly to the army.
+#
+# Choice_3: Sign a defense treaty with the other republics.
+# Result_3: The armies will hold joint exercises in the spring.
+# Blocked_3: No independent republic is available to sign a treaty.
+#
+# Choice_4: Close the foreign bureau.
+# Result_4: The district branches have taken over the bureau’s correspondence.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/f/f4/Pepperspeaks.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+- @a3: [Choice_4]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+@a3
+view-if: {! return !window.Line.card(Q).choices[3].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[3].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,3); !}
+go-to: danube_route
+
+# Decision rules
+bill('December 1923',D,group[0]||'B','proles-unite',q.fedChair?story.federal_budget.Heading_2.replace('{city}',capital(q,q.fedChair)):union?story.federal_budget.Heading:story.federal_budget.Heading_4,
+q.fedChair?''+platforms[q.fedChair].budget+(' '+story.federal_budget.Story):union?story.federal_budget.Story_2:story.federal_budget.Story_3,
+opt(q.fedChair?story.federal_budget.Choice_1:story.federal_budget.Choice_1_2,{compact:1,grain:g-1},story.federal_budget.Result_1,bread(),!union),
+opt(q.fedChair?story.federal_budget.Choice_2:story.federal_budget.Choice_2_2,{compact:2},story.federal_budget.Result_2,'',!union),
+opt(story.federal_budget.Choice_3,{compact:3},story.federal_budget.Result_3,!free.length?story.federal_budget.Blocked_3:'',union),
+opt(story.federal_budget.Choice_4,{compact:4,votes:v+1},story.federal_budget.Result_4,'',union))

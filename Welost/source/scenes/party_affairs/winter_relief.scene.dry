@@ -1,0 +1,31 @@
+# Scene ID: winter
+title: Winter Relief
+card-image: https://upload.wikimedia.org/wikipedia/commons/5/5d/Bundesarchiv_Bild_146-1970-051-41%2C_Revolution_in_Berlin%2C_Verpflegung_im_Reichstag.jpg
+new-page: true
+is-card: true
+tags: party_affairs
+frequency: 100
+max-visits: 1
+view-if: step >= 3 and step <= 6
+
+= Winter Relief
+
+There is almost no coal in Budapest, and many families have no heating. What should the unions do?
+
+- @coal: Organize emergency coal deliveries.
+- @soup: Run soup kitchens in the party halls.
+- @easy_discard
+
+@coal
+on-arrival: actions_left -= 1; order += 2
+
+We have found coal in warehouses outside the city, and the unions are distributing it by district.
+
+- @after_card: Continue
+
+@soup
+on-arrival: actions_left -= 1; workers += 1; order += 1
+
+We have opened soup kitchens in the party halls. They serve one meal a day to anyone who comes.
+
+- @after_card: Continue

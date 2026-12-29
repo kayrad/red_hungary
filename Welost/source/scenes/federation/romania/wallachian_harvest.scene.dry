@@ -1,0 +1,28 @@
+# Scene ID: romanian_fields
+title: The harvest in Wallachia
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/2/24/Nicolae_Ionescu_-_Central_Market%2C_1926.jpg
+
+= The harvest in Wallachia
+
+A landlord’s agent has come back to an estate near Ploiești with an escort of soldiers. He means to collect the rent in wheat. The tenants have asked the Romanian council for deeds to the fields they farm.
+
+[? if national >= 25 : Our Nationalists want Hungarian officers to take charge of the harvest. ?][? if ro = 2 : The villagers have stopped bringing wheat to the station. ?]
+
+- @plots: Help the tenants get their deeds and send them seed.
+- @villages: Let the villages elect a board to work each estate.
+- @seize: Send our own officers to collect the grain.
+
+@plots
+choose-if: grain >= 1
+unavailable-subtitle: We have no seed to spare.
+on-arrival: {! window.Line.fields(Q,1); !}
+go-to: iasi if ro >= 2; danube_route if ro < 2
+
+@villages
+on-arrival: {! window.Line.fields(Q,2); !}
+go-to: iasi if ro >= 2; danube_route if ro < 2
+
+@seize
+on-arrival: {! window.Line.fields(Q,3); !}
+go-to: iasi if ro >= 2; danube_route if ro < 2

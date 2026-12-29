@@ -1,0 +1,56 @@
+title: The officers from Szeged
+new-page: true
+on-arrival: repStage = 3
+
+= The officers from Szeged
+
+Horthy has offered the government the services of his National Army. The officers want to keep their men together under their own command.
+
+[? if cabinet = 7 : The Communist ministers refuse to sign an order admitting Horthy’s men. ?][? if szeged_deal = 1 : They have brought a copy of the terms we discussed with them last June. ?][? if cabinet = 6 : The cabinet has already agreed in principle. Our men in the railway yards know when the first train is due. ?][? if cabinet != 6 : The Budapest garrison refuses to admit them to the capital without a written order. ?]
+
+- @disband: Disband the units. Take men into the army one at a time.
+- @accept: Accept Horthy’s offer.
+- @inquiry: Have the Assembly investigate the officers before they take up their posts.
+- @observers: Ask the Allied missions to send observers to Szeged.
+- @pickets: Ask the railway unions to stop the troop trains.
+
+@disband
+view-if: cabinet != 6
+on-arrival: {! window.Ballot.policy(Q,3,1); !}
+
+Most of the privates take their discharge pay and go home. The officers keep their clubs and their subscription lists.
+
+- @tenancy: Continue
+
+@accept
+view-if: cabinet != 6
+on-arrival: {! window.Ballot.policy(Q,3,2); !}
+
+The National Army takes over the southern garrisons. Several of our branch secretaries cross the Tisza to sleep at night.
+
+[? if redBreak = 3 : The Communist ministers resign as the first troop train leaves Szeged. ?][? if redBreak = 3 and cabinet = 6 : We lose the confidence vote and go into opposition. ?][? if redBreak = 3 and cabinet = 1 : We have enough seats to carry on alone. ?]
+
+- @tenancy: Continue
+
+@inquiry
+on-arrival: {! window.Ballot.policy(Q,3,3); !}
+
+The hearings run on for weeks. Three railwaymen identify an officer who had them beaten at Szeged. His appointment is held up. [? if foreignOurs = 0 and cabinet != 6 : Károlyi obtains copies of the French reports on the other officers. ?]
+
+- @tenancy: Continue
+
+@observers
+view-if: foreignOurs = 1
+on-arrival: {! window.Ballot.policy(Q,3,5); !}
+
+Our Foreign Ministry sends the list of officers to the Allied missions. Horthy agrees to separate interviews with each officer. Several refuse to attend.
+
+- @tenancy: Continue
+
+@pickets
+view-if: cabinet = 6
+on-arrival: {! window.Ballot.policy(Q,3,4); !}
+
+The trains stop outside the city. The cabinet finds barracks for the men in the provinces, well beyond the reach of the Budapest unions.
+
+- @tenancy: Continue

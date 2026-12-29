@@ -1,0 +1,50 @@
+title: Ernő Garami
+card-image: https://upload.wikimedia.org/wikipedia/commons/e/e0/Garami_Ern%C5%91_(Vajda_M._P%C3%A1l%2C_1913).jpg
+is-pinned-card: true
+tags: advisor
+new-page: true
+view-if: garami_advisor = 1
+
+= Ernő Garami
+
+[? if advisor_timer = 2 : 2 months until our advisors can act again. ?][? if advisor_timer = 1 : 1 month until our advisors can act again. ?]
+
+Ernő Garami is the leader of the right wing of the party. He is a minister in the Károlyi government, and favors cooperation with the Entente and with the liberal parties.
+
+- @entente_contacts
+- @legal_framework
+- @organize
+- @desk: Return to the desk
+
+@entente_contacts
+title: Meet with the Entente
+subtitle: Garami has friends among the Allied officials.
+choose-if: advisor_timer <= 0
+unavailable-subtitle: Garami has friends among the Allied officials.
+on-arrival: actions_left -= 1; advisor_timer = 2; entente += 2; workers -= 1; right_strength += 3; right_dissent -= 10; left_dissent += 4
+
+Garami spends the afternoon with the Allied mission. At the next meeting the union delegates ask what he promised in our name.
+
+- @after_card: Continue
+
+@legal_framework
+title: Draft a reform bill
+subtitle: Garami wants Parliament to pass our reforms.
+choose-if: advisor_timer <= 0
+unavailable-subtitle: Garami wants Parliament to pass our reforms.
+on-arrival: actions_left -= 1; advisor_timer = 2; legitimacy += 2; right_strength += 2; right_dissent -= 8; left_dissent += 8
+
+Garami has a bill ready for Parliament. The Left wants to know how long we’ll have to wait for a vote.
+
+- @after_card: Continue
+
+@organize
+title: Visit the local branches
+subtitle: Build support for the right in the party.
+choose-if: advisor_timer <= 0
+unavailable-subtitle: Build support for the right in the party.
+on-arrival: actions_left -= 1; advisor_timer = 2; right_strength += 10; right_dissent -= 5
+
+Garami spends the week visiting the district secretaries. Several agree to send reformist delegates to the next meeting.
+
+- @after_card: Continue

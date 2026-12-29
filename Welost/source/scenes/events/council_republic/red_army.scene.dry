@@ -1,0 +1,40 @@
+# Scene ID: v_front
+title: The Fronts
+face-image: https://upload.wikimedia.org/wikipedia/commons/7/71/Fegyverbe!.png
+subtitle: The Red Army
+new-page: true
+
+= The Red Army
+
+The Romanian and Czechoslovak armies are pressing on Hungary. War Commissar Vilmos Böhm has recruited union guards and former army officers into the Red Army. At the end of May, the northern campaign begins. Hungarian troops push the Czechoslovak army back, and in June the Slovak Soviet Republic is proclaimed.
+
+On June 13, a note arrives from French Prime Minister Clemenceau. If the Hungarian army withdraws from Slovakia, the Romanians will also withdraw from the Tisza.
+
+- @north: Continue the northern campaign.
+- @hold: Stay on the defensive, and keep negotiating with the Entente.
+- @clemenceau: Accept Clemenceau's condition, and withdraw from Slovakia.
+
+@north
+choose-if: left_strength >= 25
+unavailable-subtitle: The Left lacks the support to carry this motion.
+on-arrival: left_strength += 5; army += 1; workers += 1; entente -= 2; peasants -= 1; north = 1; right_dissent += 4; left_dissent -= 3
+
+We continue the offensive. The Red Army's victories are celebrated in the Budapest factories. The Entente says that this is Bolshevik expansionism.
+
+- @work: Continue
+
+@hold
+on-arrival: center_strength += 5; entente += 1; north = 0
+
+We hold our positions while the talks continue. The long wait has done little for morale.
+
+- @work: Continue
+
+@clemenceau
+choose-if: right_strength >= 25
+unavailable-subtitle: The Right lacks the support to carry this motion.
+on-arrival: right_strength += 5; entente += 1; army -= 2; workers -= 1; north = 0; left_dissent += 10; right_dissent -= 3
+
+We order the army to withdraw from Slovakia. The soldiers are angry, and morale falls sharply. It is not clear whether the Romanians will withdraw from the Tisza as promised. The left wing of the party calls it a betrayal.
+
+- @work: Continue

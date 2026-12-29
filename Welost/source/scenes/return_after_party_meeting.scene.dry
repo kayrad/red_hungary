@@ -1,0 +1,4 @@
+# Scene ID: resume_party
+title: Back to business
+on-arrival: {! if(Q.danube)window.Line.resume(Q); !}
+go-to: danube_route if danube = 1; tick if chapter != 2; sessions if danube != 1 and chapter = 2 and workers > 0 and sd_influence > 0; conclusion if danube != 1 and chapter = 2 and (workers <= 0 or sd_influence <= 0)

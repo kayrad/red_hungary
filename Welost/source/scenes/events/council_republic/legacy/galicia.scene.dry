@@ -1,0 +1,41 @@
+# Scene ID: galicia
+title: The other side of the mountains
+new-page: true
+
+= The other side of the mountains
+
+*August 1920*
+
+A revolutionary committee has set up a government in Tarnopol. Soviet troops are advancing in Galicia. For a few days we can get a message through to them by telegraph.
+
+If we are ever to have a common frontier with Soviet Ukraine, we must secure the passes now.
+
+- @vote0: Order Böhm to cross the pass.
+- @vote1: Bring the Galician organizers to safety.
+- @vote2: Keep the army out of Galicia.
+
+@vote0
+new-page: true
+choose-if: (track >= 3 and slovak >= 2 and army >= 5 and bread >= 2) and left_strength >= 25
+unavailable-subtitle: The Left lacks the support to carry this motion. Requires 3 railway, 2 Slovak support, 5 army and 2 food.
+on-arrival: left_strength += 5; sortie = 1; bread -= 1
+
+The Ruthenian councils have agreed to let us through. At dawn the leading company comes under fire just short of the summit.
+
+- @pass: Get Böhm on the telephone.
+
+@vote1
+new-page: true
+on-arrival: center_strength += 5; sortie = 2; slovak += 2; workers += 1
+
+The last train brings out the printers of the committee newspaper, together with several hundredweight of type.
+
+- @committee_check: Continue
+
+@vote2
+new-page: true
+on-arrival: right_strength += 5; bread += 2; sd_influence += 1
+
+The advance has stalled. Böhm cancels the requisition of horses for the mountain batteries.
+
+- @committee_check: Continue

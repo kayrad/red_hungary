@@ -1,0 +1,53 @@
+# Scene ID: northern_line
+# Heading: The railway to Munkács
+# Story: We have heard nothing from the stations beyond Miskolc for three days. A patrol has followed the tracks as far as Sátoraljaújhely. The line is clear, but our wounded are still waiting for a train in Munkács.
+#
+# Choice_1: Send a battalion up the line to Munkács.
+# Result_1: Our men reach Munkács and get the telegraph working again. The stationmaster asks us to send a hospital train.
+#
+# Choice_2: Ask the railwaymen in Slovakia to send a train for the wounded.
+# Result_2: The train brings the wounded back to Miskolc. The crew agrees to take supplies up the line on the return trip.
+# Blocked_2: We need the support of the Slovak council or the railway unions.
+#
+# Choice_3: Keep the army on the Tisza and send out patrols.
+# Result_3: The patrols take up positions at Sátoraljaújhely. The river guard relieves one of our battalions.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/5/53/Hungarian-Romanian_War_of_1919_%28National_Military_Museum_Collection%29_03.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+# Decision rules
+bill('May 1920',F,'M','to-arms',story.northern_line.Heading,
+story.northern_line.Story,
+opt(story.northern_line.Choice_1,{n:2,r:r-1,d:guard?d:fall},story.northern_line.Result_1,troops()),
+opt(story.northern_line.Choice_2,{n:2,grain:g-1},story.northern_line.Result_2,sk!==3&&rail!==3?story.northern_line.Blocked_2:bread()),
+opt(story.northern_line.Choice_3,{n:1,d:push,guard:1,r:r+1},story.northern_line.Result_3))

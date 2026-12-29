@@ -6,9 +6,9 @@ is-special: true
 
 Date: [+ step : date +]
 
-Actions left this month: [+ actions_left +]
-
 Internal dissent: [+ dissent_percent : dissent +]
+
+[? if path = 0 and joinedCabinet = 1 : MSZDP: in Károlyi’s cabinet ?][? if path = 0 and joinedCabinet = 0 : MSZDP: on the National Council ?][? if (path = 1 and ending = 0) or ending = 1 : MSZDP: in government ?][? if path = 4 and ending = 0 : The unions are handling government business. ?][? if path = 2 or path = 3 : MSZDP: united with the KMP ?]
 
 = Public support
 
@@ -28,6 +28,8 @@ Order and food supply: [+ order : level +]
 
 = Communists
 
-KMP strength: [+ kmp : level +]
+[? if step < 3 : Kun’s supporters: [+ kmp : level +] ?][? if step >= 3 and mayPolicy != 2 and path != 2 and path != 3 : KMP strength: [+ kmp : level +] ?][? if mayPolicy = 2 : The KMP is banned. ?]
+
+[? if path = 2 or path = 3 : Communist influence in the joint party: [+ kmp : level +] ?]
 
 [? if sd_influence > 0 : Social Democratic influence in the Soviet Republic: [+ sd_influence : level +] ?]

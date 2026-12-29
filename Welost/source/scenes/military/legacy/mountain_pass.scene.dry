@@ -1,0 +1,50 @@
+# Scene ID: pass
+title: The Verecke Pass
+new-page: true
+
+= The Verecke Pass
+
+The fog has lifted. From the ridge our men can see the Ukrainian column in the valley below. A Polish detachment still holds the road between them. Our field telephone works well enough for us to hear the firing.
+
+- @a0: Send the armored train through the cutting.
+- @a1: Ask the Slovak volunteers to take us round by the old customs path.
+- @a2: Press on up the road.
+- @a3: Break off the attack.
+
+@a0
+new-page: true
+choose-if: train = 1
+unavailable-subtitle: We needed the armored train in the north.
+on-arrival: train = 3; link = 1; army -= 1
+
+The train comes to a halt with its front wheels off the rails. The Poles withdraw during the fighting around the cutting. A Ukrainian patrol helps the crew carry the wounded down.
+
+- @committee_check: Read the next dispatch.
+
+@a1
+new-page: true
+choose-if: slovak >= 4
+unavailable-subtitle: We have too little support in Slovakia.
+on-arrival: slovak -= 1; link = 1; bread -= 1
+
+By dusk the Polish detachment has surrendered.
+
+- @committee_check: Read the next dispatch.
+
+@a2
+new-page: true
+choose-if: army >= 7
+unavailable-subtitle: We cannot spare enough men to hold the pass.
+on-arrival: army -= 3; link = 1; front += 1
+
+The two columns meet shortly before dark. We have to draw replacements from the Tisza garrison.
+
+- @committee_check: Read the next dispatch.
+
+@a3
+new-page: true
+on-arrival: army -= 1; workers += 1
+
+The last stretcher party comes in at midnight. We can still see the fires on the other side of the pass.
+
+- @committee_check: Read the next dispatch.

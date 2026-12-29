@@ -1,0 +1,70 @@
+# Scene ID: csepel
+# Heading: The siding at Csepel
+#
+# Heading_2: The engines at Csepel
+# Story: The oil train from Ploiești and the mechanics from Brno are due at Csepel the same morning. The city wants the only free siding for flour deliveries.
+# Story_2: The oil workers in Ploiești will send us a trainload of fuel if we return the empty tank cars. The city wants the siding for flour deliveries.
+# Story_3: Mechanics from Brno can repair our armored train at Csepel. The city wants the shops to work on freight engines.
+# Story_4: The Csepel shops can have two engines ready by June. Budapest wants both for the flour trains.
+#
+# Choice_1: Take the Romanian fuel for our armored cars.
+# Result_1: The armored cars have full tanks. The empty tank cars are on their way back to Ploiești.
+#
+# Choice_2: Have the Brno mechanics repair the armored train.
+# Result_2: The armored train has left the repair shop under its own power.
+#
+# Choice_3: Give the flour trains priority.
+# Result_3: The Budapest bakeries have received a fresh supply of flour.
+#
+# Choice_4: Ask the depot committees to organize a night shift.
+# Result_4: The crews have put together a relief train. The union wants to know when we will pay for the extra hours.
+# Blocked_4: The railway unions must control the timetable.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/f/f3/V50.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+- @a3: [Choice_4]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+@a3
+view-if: {! return !window.Line.card(Q).choices[3].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[3].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,3); !}
+go-to: danube_route
+
+# Decision rules
+bill('May 1923',D,oil?'ro':fitters?'cz':'B','railway-workers-1',oil||fitters?story.csepel.Heading:story.csepel.Heading_2,
+oil&&fitters?story.csepel.Story:oil?story.csepel.Story_2:fitters?story.csepel.Story_3:story.csepel.Story_4,
+opt(story.csepel.Choice_1,{aid:1},story.csepel.Result_1, '',!oil),
+opt(story.csepel.Choice_2,{aid:2},story.csepel.Result_2, '',!fitters),
+opt(story.csepel.Choice_3,{grain:g+2},story.csepel.Result_3),
+opt(story.csepel.Choice_4,{aid:3,votes:v-1},story.csepel.Result_4,rail!==3?story.csepel.Blocked_4:'',oil&&fitters))

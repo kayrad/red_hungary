@@ -1,0 +1,26 @@
+# Scene ID: evacuation
+title: The trains from Galicia
+new-page: true
+
+= The trains from Galicia
+
+[? if sortie = 2 : The Galician printers have set up shop in a railway carriage. ?] The last refugee train is held up at the frontier. The local commander wants the men of military age handed over.
+
+- @a0: Send the guards to escort the train across.
+- @a1: Ask the Austrian unions for transit papers.
+
+@a0
+new-page: true
+on-arrival: army -= 1; slovak += 2; workers += 1
+
+There is a brief exchange of fire. Two hundred families reach the reception camp that evening.
+
+- @interval: Continue
+
+@a1
+new-page: true
+on-arrival: vienna += 2; bread -= 1
+
+Our Viennese comrades obtain permission for the passengers to travel on to Austria.
+
+- @interval: Continue

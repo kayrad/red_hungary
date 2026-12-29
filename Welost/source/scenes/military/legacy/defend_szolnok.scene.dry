@@ -1,0 +1,37 @@
+# Scene ID: defend_szolnok
+title: The bridge at Szolnok
+new-page: true
+
+= The bridge at Szolnok
+
+The bridge guard has gone over to the National Army. A railway clerk got through on the telephone before the exchange changed hands. He says the men on the bridge are still wearing our armbands.
+
+Böhm can have a battalion there by morning. The railwaymen are already on the spot.
+
+- @a0: Give the railwaymen the keys to the armoury.
+- @a1: Send our regulars across before daylight.
+- @a2: Pull back to the junction and take the rolling stock with us.
+
+@a0
+new-page: true
+on-arrival: guard = 1; workers += 1; front += 1
+
+The men get the engines away under fire. By morning we hold the station and the Whites hold the bridge. The railwaymen elect a committee to command their new battalion.
+
+- @interval: Continue
+
+@a1
+new-page: true
+on-arrival: army -= 1; front -= 1; wounded = 1
+
+A company crosses in fishing boats and takes the bridge, but half its men are wounded.
+
+- @interval: Continue
+
+@a2
+new-page: true
+on-arrival: front += 1; track += 2; bread += 1
+
+The rolling stock reaches the yard at Cegléd.
+
+- @interval: Continue

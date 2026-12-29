@@ -1,0 +1,55 @@
+# Scene ID: zilina
+# Heading: The junction at Žilina
+# Story: The Slovak council wants its own army. Its delegates have come to Žilina to take command of the border posts, just as a delegation from Prague arrives to discuss an armistice.
+# Story_2: At Žilina the railwaymen have stopped a train carrying Czech troops. The local council wants to raise a Slovak army to guard the border. Prague has offered to negotiate an armistice.
+#
+# Choice_1: Recognize the Slovak council's right to raise its own army.
+# Result_1: The Slovaks relieve our battalion at the border. The officers' delegate resigns in protest at the transfer of command.
+# Result_1_2: The council sends volunteers to guard the border. They agree to let our trains through to Moravia.
+#
+# Choice_2: Put the junction under Hungarian command.
+# Result_2: Our men take charge of the station. The Slovak delegates leave the meeting in protest.
+#
+# Choice_3: Accept an armistice and leave Slovakia to Prague.
+# Result_3: Our battalion returns to Budapest. The Czechs take over the Slovak railways.
+# Result_3_2: The union secures an amnesty for the men who stopped the train. The Czechs take charge of the station.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/2/29/Development_of_Hungarian_railways_1846-1913.png
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+# Decision rules
+bill('October 1921',F,'sk','to-arms',story.zilina.Heading,
+sk===3?story.zilina.Story:story.zilina.Story_2,
+opt(story.zilina.Choice_1,{sk:3,r:r+(sk>=2?1:0),votes:v-(sk>=2?1:0),grain:g-(sk===3?0:1)},sk>=2?story.zilina.Result_1:story.zilina.Result_1_2,sk===3?'':bread()),
+opt(story.zilina.Choice_2,{sk:2,r:r-(sk===2?0:1)},story.zilina.Result_2,sk===2?'':troops()),
+opt(story.zilina.Choice_3,{northPeace:1,sk:0,cz:0,n:0,link:0,r:r+(sk>=2?1:0),votes:v+1},sk>=2?story.zilina.Result_3:story.zilina.Result_3_2))

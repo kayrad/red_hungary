@@ -1,0 +1,52 @@
+# Scene ID: szolnok_bridge
+# Heading: The bridge at Szolnok
+# Story: The two companies of the National Army that crossed the Tisza have taken the bridge at Szolnok. We still hold the station, where several trains loaded with grain are waiting to leave for Budapest.
+#
+# Choice_1: Send a battalion across in fishing boats to attack from the rear.
+# Result_1: Our men cross the river in the dark and surprise the guards at dawn. The battalion stays in Szolnok to hold the bridge.
+#
+# Choice_2: Give rifles to the railwaymen coming off the night shift.
+# Result_2: The railwaymen hold the station while our troops withdraw. A whole company of them volunteers to join us.
+#
+# Choice_3: Send the grain trains to Budapest and abandon the station.
+# Result_3: The last train pulls out as the Whites enter the station. All the grain reaches Budapest.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/8/89/Romanian_troops_in_Budapest_1919.JPG
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+# Decision rules
+bill('September 1919',F,'S','railway-workers-1',story.szolnok_bridge.Heading,
+story.szolnok_bridge.Story,
+opt(story.szolnok_bridge.Choice_1,{r:r-1,guard:1},story.szolnok_bridge.Result_1,troops()),
+opt(story.szolnok_bridge.Choice_2,{votes:v+1,d:1,r:r+1},story.szolnok_bridge.Result_2),
+opt(story.szolnok_bridge.Choice_3,{grain:g+3,d:1},story.szolnok_bridge.Result_3))

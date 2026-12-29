@@ -1,0 +1,36 @@
+# Scene ID: s_july
+title: July
+face-image: https://www.marxists.org/subject/art/posters/hungary/defender-1.jpg
+subtitle: The Romanians cross the Tisza
+new-page: true
+
+= July
+
+The Romanian army has crossed the Tisza. The talks between the Entente and Romania, which have gone on since June, have produced nothing. The road to Budapest is open. At the factories the union guards wait for orders.
+
+- @stand: Keep fighting, and hold the front.
+- @transition: Negotiate a transitional arrangement with the Entente and the Romanian command.
+- @exile_prep: Prepare to move the party to Vienna and underground.
+
+@stand
+on-arrival: center_strength += 5; stance = 1; army += 1; order -= 1; left_dissent -= 2; right_dissent += 3
+
+We send the union guards to the front, and tell them to hold the line.
+
+- @work: Continue
+
+@transition
+choose-if: right_strength >= 25
+unavailable-subtitle: The Right lacks the support to carry this motion.
+on-arrival: right_strength += 5; stance = 2; legitimacy += 1; order += 1; right_dissent -= 3; left_dissent += 4
+
+We open talks on a temporary government. The factions have yet to agree on who should serve in it.
+
+- @work: Continue
+
+@exile_prep
+on-arrival: exile_prep = 1; stance = 4; workers -= 1; center_dissent -= 4
+
+We prepare funds, papers and routes to Vienna in secret, so that our comrades can cross the border without being arrested.
+
+- @work: Continue

@@ -1,0 +1,39 @@
+# Scene ID: winter_quarters
+title: Winter quarters
+new-page: true
+
+= Winter quarters
+
+*December 1919*
+
+Böhm wants to know how many men he can keep under arms over the winter. Most of the reservists have jobs to go back to, at least on paper.
+
+- @vote0: Retain the railway battalions.
+- @vote1: Send the older men home.
+- @vote2: Accept volunteers from Slovakia.
+
+@vote0
+new-page: true
+on-arrival: center_strength += 5; track += 2; bread -= 1
+
+By February the men have repaired enough rolling stock to run a daily goods train to the northeast.
+
+- @committee_check: Continue
+
+@vote1
+new-page: true
+on-arrival: right_strength += 5; army -= 2; bread += 3; workers += 1
+
+Many return to the union offices: their former employers refuse to take them back.
+
+- @committee_check: Continue
+
+@vote2
+new-page: true
+choose-if: (slovak >= 1) and left_strength >= 25
+unavailable-subtitle: The Left lacks the support to carry this motion. We lost touch with the Slovak units after the withdrawal.
+on-arrival: left_strength += 5; slovak += 2; army += 1; bread -= 1
+
+The Slovaks elect their own officers. Böhm has his doubts about this arrangement.
+
+- @committee_check: Continue

@@ -97,7 +97,7 @@ window.Caucus = (() => {
       q.chair=0;
       q[f+'_strength']-=8;
       for(const x of others){q[x+'_strength']+=8/others.length;q[x+'_dissent']-=10;}
-      if(q.chapter===2)q.sd_influence--;else q.actions_left--;
+      if(q.chapter===2)q.sd_influence--;
     } else {
       q.chair=0; q[f+'_strength']-=12; q[f+'_dissent']+=32;
       for(const x of others)q[x+'_strength']+=12/others.length;
@@ -120,7 +120,7 @@ window.Caucus = (() => {
     const f=wings[q.fringe-1];
     if(deal==='seats'){
       q[f+'_strength']+=12; q[f+'_dissent']-=35;
-      if(q.chapter===2)q.sd_influence--;else q.actions_left--;
+      if(q.chapter===2)q.sd_influence--;
     }else{
       q[f+'_strength']+=5; q[f+'_dissent']-=22;
       q.chair=0;

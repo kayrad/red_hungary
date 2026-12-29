@@ -1,0 +1,31 @@
+# Scene ID: suffrage
+title: Suffrage and the Eight-Hour Day
+card-image: https://upload.wikimedia.org/wikipedia/commons/3/31/Schwimmer%2C_Rosika_Bc.1910_(22475434393).jpg
+new-page: true
+is-card: true
+tags: party_affairs
+frequency: 100
+max-visits: 1
+view-if: step >= 2 and step <= 6
+
+= Suffrage and the Eight-Hour Day
+
+The Social Democrats have demanded universal and secret suffrage and the eight-hour day for decades. The government is ready to pass laws on both.
+
+- @vote: Lead the campaign for universal and secret suffrage.
+- @eight: Lead the campaign for the eight-hour day.
+- @easy_discard
+
+@vote
+on-arrival: franchise = 1; actions_left -= 1; legitimacy += 2; peasants += 1; right_dissent -= 3
+
+We have led the campaign for universal and secret suffrage. Many peasants will be able to vote for the first time.
+
+- @after_card: Continue
+
+@eight
+on-arrival: hours = 1; actions_left -= 1; workers += 2; legitimacy += 1; left_dissent -= 3
+
+The employers protest against the eight-hour day. With so little coal to go around, few factories can manage a full shift anyway.
+
+- @after_card: Continue

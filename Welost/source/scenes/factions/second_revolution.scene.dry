@@ -1,0 +1,27 @@
+# Scene ID: second_aster
+title: The Second Aster Revolution
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/1/1e/Karolyi-discurso--outlawsdiary00tormuoft.jpg
+
+= The Second Aster Revolution
+
+[? if strike = 3 : The wives of the railwaymen we arrested are leading a march through Budapest. ?][? if strike != 3 and petition = 3 : The printers have replaced the ballots we seized. This time they ask whether the commissars should stay in office. ?]
+
+The trams have stopped. Outside the Trades Hall, soldiers take asters from the crowd and pin them to their caps.
+
+The district councils demand new elections and the discharge of the reservists.
+
+[? if r > 0 and (r < 3 or workers <= 3 or votes <= 2) : The officer on duty doubts his men will obey him. ?]
+
+- @act1: Agree to new elections and send the reservists home.
+- @act2: Send the garrison to clear the square.
+
+@act1
+on-arrival: {! window.Line.domestic(Q,1); !}
+go-to: danube_route
+
+@act2
+choose-if: r > 0
+unavailable-subtitle: The barracks are empty.
+on-arrival: {! window.Line.domestic(Q,2); !}
+go-to: danube_route

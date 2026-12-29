@@ -1,0 +1,53 @@
+# Scene ID: medical_supplies
+# Heading: Supplies for the hospitals
+# Story: Medicine for the Budapest hospitals has been sitting in the freight yard for eleven days. The depot committees blame the army for taking the engines they set aside for the hospitals.
+# Story_2: Two winters ago we gave the committees the right to set the timetable.
+#
+# Choice_1: Give the depot committees a seat on the Council.
+# Result_1: The crews have agreed to run a Sunday train with medicine and food for the sick.
+#
+# Choice_2: Run a daily train for the hospitals and markets.
+# Result_2: The first train brought medicine to the hospitals and flour to the city bakeries.
+#
+# Choice_3: Reserve the express for the army.
+# Result_3: Reinforcements have reached the frontier. The hospitals are still waiting.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/6/67/Ganz_engine_Valtellina.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+# Decision rules
+bill('February 1922',C,'B','railway-workers-1',story.medical_supplies.Heading,
+story.medical_supplies.Story+(q.depotPledge?(' '+story.medical_supplies.Story_2):''),
+opt(story.medical_supplies.Choice_1,{rail:3,votes:v+2,grain:g-1},story.medical_supplies.Result_1,bread()),
+opt(story.medical_supplies.Choice_2,{rail:1,grain:g+2},story.medical_supplies.Result_2),
+opt(story.medical_supplies.Choice_3,{rail:2,r:r+2,votes:v-1},story.medical_supplies.Result_3))

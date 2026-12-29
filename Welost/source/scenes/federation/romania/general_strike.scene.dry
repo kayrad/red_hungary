@@ -1,0 +1,53 @@
+# Scene ID: general_strike
+# Heading: The Romanian general strike
+# Story: The Romanian unions have called a general strike. In Bucharest the police have arrested several of the strike leaders. The printers ask us for flour for the prisoners’ families and a place to work if the police close their press.
+#
+# Choice_1: Send the flour through the miners’ union.
+# Result_1: The flour reached Bucharest. We can now write directly to the shop stewards there.
+# Blocked_1: We have no one to put us in touch with the miners.
+#
+# Choice_2: Open a relief kitchen on the frontier.
+# Result_2: The strike committee has sent two of its members to help run the kitchen.
+#
+# Choice_3: Invite the printers to bring their families to Budapest.
+# Result_3: The printers have brought out the first issue of a Romanian weekly in Budapest.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/a/a4/Nicolae_Ionescu_-_Victory_Avenue_in_1923%2C_Sunday_at_noon.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+# Decision rules
+bill('October 1920',D,'ro','work',story.general_strike.Heading,
+story.general_strike.Story,
+opt(story.general_strike.Choice_1,{ro:1,grain:g-1},story.general_strike.Result_1,!strike?story.general_strike.Blocked_1:bread()),
+opt(story.general_strike.Choice_2,{ro:1,grain:g-2,votes:v+1},story.general_strike.Result_2,bread(2)),
+opt(story.general_strike.Choice_3,{votes:v+1,press:1},story.general_strike.Result_3))

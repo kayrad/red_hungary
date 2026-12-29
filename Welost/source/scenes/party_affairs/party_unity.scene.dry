@@ -1,0 +1,30 @@
+# Scene ID: unity
+title: Party Unity
+card-image: https://upload.wikimedia.org/wikipedia/commons/b/b8/Garbai_S%C3%A1ndor_%C3%A9s_csal%C3%A1dja_(Vajda_M._P%C3%A1l%2C_1917).jpg
+new-page: true
+is-card: true
+tags: party_affairs
+frequency: 100
+view-if: {! return Q.unityMonth !== Q.step; !}
+
+= Party Unity
+
+The factions disagree about most things: the Entente, the Communists, land reform. How should we hold the party together?
+
+- @compromise: Negotiate a compromise between the factions.
+- @rally: Hold a rally with the leaders of all the factions on the platform.
+- @easy_discard
+
+@compromise
+on-arrival: {! Q.unityMonth = Q.step; Q.right_dissent -= 6; Q.center_dissent -= 6; Q.left_dissent -= 6; !}
+
+The district secretaries agree on a single list of candidates.
+
+- @after_card: Continue
+
+@rally
+on-arrival: actions_left -= 1; workers += 1; right_dissent -= 2; center_dissent -= 4; left_dissent -= 2
+
+We have held a rally in Budapest, with the leaders of all the factions on the platform.
+
+- @after_card: Continue

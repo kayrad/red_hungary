@@ -1,0 +1,58 @@
+# Scene ID: border_offices
+title: The new border
+new-page: true
+
+= The new border
+
+[? if partium = 1 : The flour train from Satu Mare arrived empty. The booking office in Oradea had refused every order written in Romanian. ?][? if partium = 2 : The mills along the Maros have sent their freight cars to Arad for repairs. The army has just asked the same shop to repair its troop trains. ?][? if partition > 0 : Timber is piling up in Székelyföld. The stationmaster in Cluj has orders to turn back any shipment with papers issued in Sibiu. ?][? if annexed = 1 : Our prefect in Brașov refuses to honor permits issued before the annexation. The customs sheds are full of goods he has seized from local merchants. ?]
+
+[? if partium = 1 : The millers offer to pay a Romanian clerk. Meanwhile the army has asked for the empty cars. ?][? if partium = 2 : Orders in German and Romanian have been waiting a week for someone to translate them. ?][? if partition > 0 : The army offers to take the timber for its bridges. ?][? if annexed = 1 : The town council offers to issue new permits if we give it back its seal. ?]
+
+- @mills: Let the millers appoint a clerk at Oradea.
+- @freight: Give the army the empty cars.
+- @repair: Hire interpreters and take the millers’ orders first.
+- @troops: Repair the troop trains first.
+- @timber: Accept the papers from Sibiu and send the timber west.
+- @seize: Take the timber for the army.
+- @towns: Let the towns issue their own papers.
+- @prefect: Keep the prefect in charge. Send the seized goods to Budapest.
+
+@mills
+view-if: partium = 1
+on-arrival: {! window.Line.borderOffice(Q,1); !}
+go-to: danube_route
+
+@freight
+view-if: partium = 1
+on-arrival: {! window.Line.borderOffice(Q,2); !}
+go-to: danube_route
+
+@repair
+view-if: partium = 2
+on-arrival: {! window.Line.borderOffice(Q,1); !}
+go-to: danube_route
+
+@troops
+view-if: partium = 2
+on-arrival: {! window.Line.borderOffice(Q,2); !}
+go-to: danube_route
+
+@timber
+view-if: partition > 0
+on-arrival: {! window.Line.borderOffice(Q,1); !}
+go-to: danube_route
+
+@seize
+view-if: partition > 0
+on-arrival: {! window.Line.borderOffice(Q,2); !}
+go-to: danube_route
+
+@towns
+view-if: annexed = 1
+on-arrival: {! window.Line.borderOffice(Q,1); !}
+go-to: danube_route
+
+@prefect
+view-if: annexed = 1
+on-arrival: {! window.Line.borderOffice(Q,2); !}
+go-to: danube_route

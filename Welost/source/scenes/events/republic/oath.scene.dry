@@ -1,0 +1,46 @@
+title: The oath
+new-page: true
+on-arrival: repStage = 9
+
+= The oath
+
+Parliament has ordered every officer to swear allegiance to the republic. [? if officers = 2 : The regiments we took over from Horthy refuse as a body. ?][? if officers != 2 : Several officers in the southern garrisons say their old oath to the king still binds them. ?]
+
+[? if cabinet = 6 : The ministry needs our votes to dismiss the officers. ?][? if cabinet != 6 : The president asks whether he can rely on the Budapest garrison. ?]
+
+- @army: Vote to dismiss the officers. Call up the reserves.
+- @unions: Call a general strike until the officers resign.
+- @police: Put the Budapest police in charge of the bridges and stations.
+- @frontiers: Ask the neighboring governments to close the frontier to the officers.
+- @guarantee: Ask the Allied missions to recognize only officers who take the oath.
+
+@army
+on-arrival: {! window.Ballot.policy(Q,9,1); !}
+
+The orders go out over the army telegraph. The regimental committees have until morning to reply.
+
+- @republic_end: Continue
+
+@unions
+on-arrival: {! window.Ballot.policy(Q,9,2); !}
+
+The tramwaymen stop work at noon. The railwaymen have sent a delegation to the barracks.
+
+- @republic_end: Continue
+
+@police
+view-if: interiorOurs = 1
+on-arrival: {! window.Ballot.policy(Q,9,4); !}
+go-to: republic_end
+
+@frontiers
+view-if: foreignOurs = 1
+on-arrival: {! window.Ballot.policy(Q,9,5); !}
+go-to: republic_end
+
+@guarantee
+on-arrival: {! window.Ballot.policy(Q,9,3); !}
+
+The president receives the Allied representatives while the Assembly sits in closed session.
+
+- @republic_end: Continue

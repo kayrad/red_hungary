@@ -1,0 +1,42 @@
+# Scene ID: second_congress
+title: The Second Congress
+face-image: https://upload.wikimedia.org/wikipedia/commons/3/37/LeninSecCom.jpg
+new-page: true
+
+= The Second Congress
+
+*July 1920*
+
+Our delegates have arrived in Russia for the congress of the Communist International. One of the proposed conditions of membership concerns the expulsion of reformists. Several members of our delegation would be obliged to expel themselves.
+
+- @vote0: Vote with the Russian delegation.
+- @vote1: Insist that the unions choose their own officers.
+- @vote2: Concentrate on arranging a meeting with the Ukrainian delegates.
+
+@vote0
+new-page: true
+choose-if: left_strength >= 35
+unavailable-subtitle: The Left lacks the support to carry this motion.
+on-arrival: left_strength += 5; russian = 1; army += 2; sd_influence -= 2
+
+Kun cables home that the Hungarian party is unanimously in favor, despite our objections.
+
+- @committee_check: Continue
+
+@vote1
+new-page: true
+choose-if: center_strength >= 25
+unavailable-subtitle: The Center lacks the support to carry this motion.
+on-arrival: center_strength += 5; sd_influence += 2; vienna += 1
+
+The Austrians have asked for a copy of our minority report. There is some difficulty in finding a printer for it here.
+
+- @committee_check: Continue
+
+@vote2
+new-page: true
+on-arrival: right_strength += 5; track += 1; slovak += 1
+
+We meet the Ukrainian delegates to discuss the railway.
+
+- @committee_check: Continue

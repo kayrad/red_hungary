@@ -1,0 +1,10 @@
+# Scene ID: result
+title: Congress report
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/9/93/A_Tan%C3%A1csk%C3%B6zt%C3%A1rsas%C3%A1g_kiki%C3%A1lt%C3%A1sa_-_1919._m%C3%A1rcius_21%2C_Kossuth_t%C3%A9r.jpg
+
+= Congress report
+
+DispatchText
+
+- @root.start_menu: Play again.

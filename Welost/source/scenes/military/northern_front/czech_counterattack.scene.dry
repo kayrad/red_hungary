@@ -1,0 +1,113 @@
+# Scene ID: czech_counterattack
+# Heading: Discharge papers
+# Story: The armistice commission reports that all is quiet on the border. At Miskolc two regiments have been waiting for their discharge papers since May. The harvest has begun.
+#
+# Choice_1: Send the farmhands home first.
+# Result_1: The men reach their villages in time to help bring in the wheat.
+#
+# Choice_2: Keep both regiments on railway duty.
+# Result_2: We send a battalion to guard the line to Győr. The unions protest that the men have served their time.
+#
+# Choice_3: Let the factory councils arrange for the men to return to work.
+# Result_3: The factories agree to take the men back at their old jobs.
+#
+# Heading_2: North of Miskolc
+#
+# Heading_3: The defense of Žilina
+#
+# Heading_4: The road to Brno
+# Story_2: Czech troops are shelling the bridge on the road to Brno with French guns. The telephone line is down.
+# Story_3: Men from the old Prague garrison are marching on the bridge over the Morava.
+# Story_4: In Hungary, the Whites are advancing on the Tisza.
+# Story_5: The river guard has taken up positions alongside our artillery.
+# Story_6: Our gunners are the only troops left at the crossing.
+# Story_7: The Brno factory committee asks us to hold the bridge.
+# Story_8: Czech troops have crossed into Slovakia. The railwaymen in Žilina are handing out rifles at the station and have asked us for help.
+# Story_9: Czech troops have reached the border north of Miskolc. Our patrols along the railway are falling back toward the town.
+# Choice_1_2: Send the guns north by train.
+# Result_1_2: The crews unload the guns beside the tracks and open fire. The Czech infantry falls back.
+# Blocked_1: We cannot move the guns while the Whites are at the gates of Budapest.
+# Choice_2_2: Ask the railwaymen in Brno to stop the troop trains.
+# Result_2_2: The crews leave the trains on a siding outside Brno. The Czech commander waits a day for reinforcements and then withdraws.
+# Blocked_2: We need the Brno strike committee and union control of the timetable.
+# Blocked_2_2: The pickets need troops to protect them from the French guns.
+# Blocked_2_3: The unions lack the votes to call a strike.
+# Choice_3_2: Keep the railway open until the civilians are out.
+# Result_3_2: The last of our patrols returns to Miskolc. We have given up the northern line.
+# Result_3_3: Czech troops enter Prague as the last train pulls out for Budapest.
+# Result_3_4: The railwaymen leave Žilina on the last train to Budapest. Czech troops occupy the junction.
+#
+# Choice_4: Agree to a ceasefire and withdraw from Czechia.
+# Choice_4_2: Offer a ceasefire along the Morava.
+# Result_4: The old government returns to office in Prague. Both armies withdraw from the river.
+# Result_4_2: The Czech commander accepts. His troops withdraw to the agreed border.
+#
+# Heading_5: Armored cars from Szeged
+# Story_10: Two armored cars of the National Army have broken through our lines on the Szeged road. A column of trucks follows some distance behind them.
+# Choice_1_3: Set up the guns at the bend in the road.
+# Result_1_3: Our gunners knock out the first car as it rounds the bend. The second turns back toward Szeged.
+# Choice_2_3: Ask our neighbors to cut the road behind the cars.
+# Result_2_3: A border patrol stops the trucks carrying the gasoline. The crews turn back before they run out of fuel.
+# Blocked_2_4: We have no independent republic to call on for troops.
+# Choice_3_3: Fall back and ask the Budapest unions for volunteers.
+# Result_3_6: The unions raise two battalions. So many clerks enlist that several district offices have to close.
+#
+title: [Heading]
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/1/12/Hungarian-Romanian_War_of_1919_%28National_Military_Museum_Collection%29_36.jpg
+
+= [Heading]
+
+[Story]
+
+- @a0: [Choice_1]
+- @a1: [Choice_2]
+- @a2: [Choice_3]
+- @a3: [Choice_4]
+
+@a0
+view-if: {! return !window.Line.card(Q).choices[0].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[0].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,0); !}
+go-to: danube_route
+
+@a1
+view-if: {! return !window.Line.card(Q).choices[1].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[1].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,1); !}
+go-to: danube_route
+
+@a2
+view-if: {! return !window.Line.card(Q).choices[2].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[2].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,2); !}
+go-to: danube_route
+
+
+@a3
+view-if: {! return !!window.Line.card(Q).choices[3] && !window.Line.card(Q).choices[3].hide; !}
+choose-if: {! return !window.Line.card(Q).choices[3].why; !}
+unavailable-subtitle: Unavailable
+on-arrival: {! window.Line.order(Q,3); !}
+go-to: danube_route
+
+# Decision rules
+q.northPeace&&over?bill('August 1922',C,'B','defender-1',story.czech_counterattack.Heading,
+ story.czech_counterattack.Story,
+ opt(story.czech_counterattack.Choice_1,{grain:g+2,r:r-1},story.czech_counterattack.Result_1,troops()),
+ opt(story.czech_counterattack.Choice_2,{r:r+1,votes:v-1},story.czech_counterattack.Result_2),
+ opt(story.czech_counterattack.Choice_3,{votes:v+1},story.czech_counterattack.Result_3)):
+ !q.northPeace&&(over||cz>=2)?bill('August 1922',F,threatened,'defender-1',threatened==='hu'?story.czech_counterattack.Heading_2:threatened==='sk'?story.czech_counterattack.Heading_3:story.czech_counterattack.Heading_4,
+ cz>=2?(aid?(story.czech_counterattack.Story_2+' '):(story.czech_counterattack.Story_3+' '))+(!over?(story.czech_counterattack.Story_4+' ')+(guard?story.czech_counterattack.Story_5:story.czech_counterattack.Story_6):story.czech_counterattack.Story_7):sk>=2?story.czech_counterattack.Story_8:story.czech_counterattack.Story_9,
+ opt(story.czech_counterattack.Choice_1_2,{r:r-guns,grain:g-1,guard:0,d:over||guard?d:fall},story.czech_counterattack.Result_1_2,!over&&!guard&&d<=0?story.czech_counterattack.Blocked_1:troops(guns)||bread()),
+ opt(story.czech_counterattack.Choice_2_2,{votes:v-2,guard:guard,r:r-(aid?1:0)},story.czech_counterattack.Result_2_2,!q.czechStrike||rail!==3?story.czech_counterattack.Blocked_2:aid&&r<1?story.czech_counterattack.Blocked_2_2:v<=2?story.czech_counterattack.Blocked_2_3:''),
+ opt(story.czech_counterattack.Choice_3_2,threatened==='hu'?{r:r+1,guard:0,votes:v-2,n:0,link:0}:{[threatened]:0,r:r+1,guard:0,votes:v-1},threatened==='hu'?story.czech_counterattack.Result_3_2:threatened==='cz'?story.czech_counterattack.Result_3_3:story.czech_counterattack.Result_3_4),
+ opt(cz>=2?story.czech_counterattack.Choice_4:story.czech_counterattack.Choice_4_2,{cz:0,northPeace:3,r:r+(cz===2?1:0)+(sk===2?1:0),votes:v-1,sk:sk===2?3:sk},cz>=2?story.czech_counterattack.Result_4:story.czech_counterattack.Result_4_2)):
+bill('August 1922',F,'C','defender-1',story.czech_counterattack.Heading_5,
+story.czech_counterattack.Story_10,
+opt(story.czech_counterattack.Choice_1_3,{r:r-1,d:push,guard:1},story.czech_counterattack.Result_1_3,troops()),
+opt(story.czech_counterattack.Choice_2_3,{d:push,grain:g-1},story.czech_counterattack.Result_2_3,!free.length?story.czech_counterattack.Blocked_2_4:bread()),
+opt(story.czech_counterattack.Choice_3_3,{d:fall,r:r+2,votes:v-1,guard:0},story.czech_counterattack.Result_3_6))

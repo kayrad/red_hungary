@@ -1,0 +1,31 @@
+# Scene ID: officers
+title: Former Officers
+card-image: https://www.marxists.org/subject/art/posters/hungary/into-red-army-1.jpg
+new-page: true
+is-card: true
+tags: party_affairs
+frequency: 100
+max-visits: 2
+view-if: step >= 2
+
+= Former Officers
+
+The army has dissolved, and few officers are loyal to the republic. Many former officers are looking for work.
+
+- @recruit: Recruit former officers to train the defense squads.
+- @loyal: Accept only officers who are vouched for by the unions.
+- @easy_discard
+
+@recruit
+on-arrival: actions_left -= 1; army += 2; left_dissent += 8; right_dissent -= 3
+
+The new instructors know their business. Several shop stewards refuse to trust the old imperial officers with the keys to the armory.
+
+- @after_card: Continue
+
+@loyal
+on-arrival: actions_left -= 1; army += 1; order += 1
+
+We have accepted only officers who are vouched for by the unions. There are not many of them.
+
+- @after_card: Continue

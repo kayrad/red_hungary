@@ -1,0 +1,38 @@
+# Scene ID: leadership
+title: A vote for the chair
+new-page: true
+
+[? if contest = 1 : **The district secretaries** ?][? if contest = 2 : **The union vote** ?][? if contest = 3 : **The factory delegates** ?]
+
+[? if contest = 1 : The printers have endorsed the district secretaries’ list for the executive. The reformists want a vote today. ?][? if contest = 2 : The printers have joined the metalworkers and railwaymen in backing Weltner’s list. ?][? if contest = 3 : The factory delegates have drawn up their own list. The outgoing executive has lost its majority. ?]
+
+[? if contest = 1 : The Right ?][? if contest = 2 : The Center ?][? if contest = 3 : The Left ?] has the votes to lead [? if chapter = 2 : the MSZDP delegation in the united party. ?][? if chapter != 2 : the MSZDP. ?]
+
+- @elect: Put their list to a vote.
+- @share: Propose a joint list and rotate the chair.
+- @block: Challenge the credentials of the new delegates.
+
+@elect
+on-arrival: {! window.Caucus.chair(Q,'elect'); !}
+
+[? if chair = 1 : The Right ?][? if chair = 2 : The Center ?][? if chair = 3 : The Left ?] wins the chair of [? if chapter = 2 : the MSZDP delegation. ?][? if chapter != 2 : the MSZDP. ?]
+
+[? if chair = 1 : The district secretaries have resumed talks with the liberals. ?][? if chair = 2 : Union secretaries now hold most seats on the executive. ?][? if chair = 3 : The factory councils can now bring motions directly to the executive. ?]
+
+- @resume_party: Continue
+
+@share
+choose-if: chapter != 2 or sd_influence > 1
+unavailable-subtitle: Our delegates have too little influence to agree on a joint list.
+on-arrival: {! window.Caucus.chair(Q,'share'); !}
+
+The factions agree to take turns in the chair. The joint list passes on the third ballot.
+
+- @resume_party: Continue
+
+@block
+on-arrival: {! window.Caucus.chair(Q,'block'); !}
+
+We refuse to seat the new delegates and postpone the vote. The [? if contest = 1 : Right ?][? if contest = 2 : Center ?][? if contest = 3 : Left ?] denounces the ruling.
+
+- @resume_party: Continue

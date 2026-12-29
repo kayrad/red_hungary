@@ -1,0 +1,46 @@
+# Scene ID: iasi
+title: The royal counterattack
+new-page: true
+on-arrival: {! Q.clujGuard = window.Line.holdsCluj(Q) ? 1 : 0; !}
+face-image: https://upload.wikimedia.org/wikipedia/commons/1/1b/Romanian_troops_at_Marasesti_in_1917.jpg
+
+= The royal counterattack
+
+Three trains carrying royal troops have left Iași. The first is due tonight at Ploiești, the junction on the line to Bucharest.
+
+[? if kitchens = 1 : The women from our relief kitchens are serving soup to the pickets at the station. ?][? if kitchens = 0 and ro = 3 : The engine crews ask how their families will get bread during a strike. ?][? if ro = 2 : When our officers ask the railwaymen for help, the men ask how long we intend to occupy Bucharest. ?]
+
+[? if clujGuard = 0 : The commander at Cluj has no men to send to the passes. ?][? if clujGuard = 1 : Local guards have taken up positions in the passes leading to Cluj. ?]
+
+- @army: Bring the guns down from Brașov.
+- @strike: Ask the railwaymen to stop the trains.
+- @retreat: Withdraw from Bucharest by rail.
+
+@army
+choose-if: {! return !window.Line.counter(Q)[0].why; !}
+unavailable-subtitle: We cannot supply the guns in time.
+on-arrival: {! window.Line.resolveCounter(Q,'army'); !}
+
+Our men get the guns into position just as the first train arrives. The royal troops scatter under fire and retreat toward Iași.
+
+With the junction in our hands, we cut off supplies to the Whites at Szeged. The garrison surrenders.
+
+- @danube_route: Continue
+
+@strike
+choose-if: {! return !window.Line.counter(Q)[1].why; !}
+unavailable-subtitle: We lack the local backing for a railway strike.
+on-arrival: {! window.Line.resolveCounter(Q,'strike'); !}
+
+Our patrols block the road to Ploiești while the engine crews leave the troop trains on a siding. By morning most of the conscripts are walking home.
+
+The last train carrying supplies to the Whites never leaves the yard. Cut off from Romania, the garrison at Szeged surrenders.
+
+- @danube_route: Continue
+
+@retreat
+on-arrival: {! window.Line.resolveCounter(Q,'retreat'); !}
+
+The royal army retakes Bucharest. [? if lostCluj = 1 : Our troops abandon Cluj as well. ?][? if lostCluj = 0 : The local guards hold the passes into Transylvania. ?] Meanwhile the Whites advance along the Tisza.
+
+- @danube_route: Continue

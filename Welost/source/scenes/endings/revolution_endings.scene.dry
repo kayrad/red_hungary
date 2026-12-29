@@ -1,0 +1,119 @@
+# Scene ID: final
+title: August 1919
+new-page: true
+on-arrival: {!
+var e = 0;
+Q.rally = 0;
+if (Q.stance == 4) { e = 4; } else if (Q.path_sd == 1) {
+    if (Q.entente >= 6 && Q.legitimacy >= 6 && Q.order >= 4 && Q.army >= 3 && Q.unity >= 6) {
+        e = 1;
+    } else if (Q.army >= 7 && Q.workers >= 7 && Q.order >= 5 && Q.legitimacy >= 5 && Q.unity >= 4) {
+        e = 1;
+        Q.rally = 1;
+    } else if (Q.workers >= 4 && Q.unity >= 4) {
+        e = 3;
+    } else if (Q.exile_prep == 1) {
+        e = 4;
+    } else {
+        e = 5;
+    }
+} else {
+    if (Q.stance == 1 && Q.army >= 7 && Q.workers >= 7 && Q.peasants >= 5 && Q.order >= 3) {
+        e = 2;
+    } else if (Q.stance == 1 && Q.sd_influence >= 6 && Q.peasants >= 4 && Q.entente >= 3 && Q.army >= 5) {
+        e = 2;
+    } else if (Q.stance == 1 && Q.army >= 5 && Q.workers >= 5) {
+        e = 3;
+    } else if ((Q.stance == 2 || Q.trade_union_gov == 1) && Q.unity >= 4) {
+        e = 3;
+    } else if (Q.exile_prep == 1 || Q.stance == 4) {
+        e = 4;
+    } else {
+        e = 5;
+    }
+}
+Q.ending = e;
+!}
+go-to: end_sdrep if ending = 1; end_sovsurvive if ending = 2; end_peyer if ending = 3; end_exile if ending = 4; end_terror if ending = 5
+
+@end_sdrep
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/e/e3/Declaration_of_the_Republic_of_Hungary_K%C3%A1rolyi_and_Hock.jpg
+
+= The Republic Stands
+
+It is August 1919. There are no Romanian troops in Budapest, and the government has survived the summer. [? if rally = 0 : The Entente recognizes our government. ?][? if rally = 1 : Our negotiators are still waiting for recognition from the Entente. ?] Hungary remains a republic, though a much smaller one than we had hoped for in October.
+
+[? if mayPolicy = 1 : The printing office asks whether we still mean to hold the election on the date we gave them in May. ?][? if mayPolicy != 1 : The county offices are at last ready to hold elections to the Constituent Assembly. ?]
+
+- @campaign_vote: Start the campaign.
+
+@end_sovsurvive
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/f/f8/Bela-kun--outlawsdiary00tormuoft.png
+
+= The Council Republic Stands
+
+It is August 1919. The Red Army has stopped the Romanian advance on the Tisza. [? if land = 1 : The families on the former estates have kept their plots. ?][? if land = 2 : The cooperatives are preparing for the harvest. ?] The Entente still refuses to recognize the Council Republic.
+
+[? if congressOutcome = 1 : The union majority elected in June has held together through the retreat. ?][? if congressOutcome = 2 : The Communists and Social Democrats still share the commissariats under the June agreement. ?][? if congressOutcome = 3 : Kun controls the executive. We still run the War Commissariat. ?]
+
+The railwaymen in Vienna have asked whether it is safe to send their delegation.
+
+- @autumn: Tell them to come.
+- @root.start_menu: Play again.
+
+@end_peyer
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/3/34/Peidl_Cabinet.jpg
+
+= The Counterrevolution
+
+[? if path_sd = 0 : On August 1 the Council resigns. ?][? if path_sd = 1 : With the Romanian army approaching Budapest, our government resigns. ?] Gyula Peidl has agreed to form a cabinet drawn largely from the trade unions. Some of us hope the Allies might be willing to deal with him.
+
+By August 6, with Romanian troops in Budapest, Peidl is out of office. The men who force his resignation have come to the cabinet meeting armed. István Friedrich forms a government with the backing of Archduke Joseph.
+
+Admiral Horthy enters Budapest at the head of the National Army on November 16. By then the unions have been receiving reports for months of arrests and murders in the countryside. Socialists, Communists and Jews are among the victims of the White Terror.
+
+On March 1, 1920, the National Assembly elects Horthy regent. Hungary is once again a kingdom.
+
+[? if trade_union_gov = 1 : We had drawn up lists of union men to take charge of the ministries. We now use the same lists to find out who is still at liberty. ?]
+
+In December 1921 our party reaches an agreement with Prime Minister Bethlen. We can organize openly again, at the cost of giving up much of our work among railwaymen, civil servants and agricultural laborers.
+
+- @root.start_menu: Play again.
+
+@end_exile
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/1/14/RomanianCavalryBudapest.png
+
+= Exile in Vienna
+
+By the time the Romanian army enters Budapest in August, most of the executive has reached Vienna. The money and travel papers we put aside have served us well.
+
+Horthy's White Terror begins. Thousands of people are killed or imprisoned. From Vienna, the exiled Social Democrats report on the terror to the foreign press and to the socialist parties of Europe. The comrades who stayed in Hungary rely on the couriers and the printing presses that we left behind.
+
+When the Bethlen-Peyer pact allows us to work openly again in 1921, many of the old branches are still there.
+
+- @root.start_menu: Play again.
+
+@end_terror
+new-page: true
+face-image: https://upload.wikimedia.org/wikipedia/commons/a/a9/Horthy_bevonul%C3%A1sa_Budapestre.jpg
+
+= The White Terror
+
+It is August 1919. The Romanian army enters Budapest, and Horthy's army follows in the autumn. We have made no plans for an evacuation. Within days we lose contact with most of the party executive. Some of our comrades manage to cross the border. Others are arrested or killed.
+
+The unions are closed and the newspapers are banned. Thousands of workers, intellectuals and peasants are killed in the White Terror. Hungary is entering a long period of authoritarian rule.
+
+- @root.start_menu: Play again.
+
+@credits_end
+new-page: true
+
+= The party records
+
+[? if land = 1 : The village registers still bear the names of the families who received plots. ?][? if land = 2 : The farm boards have deposited their accounts with the union. ?][? if land = 0 : The petitions for land remain in the files of the district branches. ?]
+
+- @root.start_menu: Play again.

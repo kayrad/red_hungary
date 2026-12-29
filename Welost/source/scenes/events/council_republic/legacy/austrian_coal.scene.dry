@@ -1,0 +1,37 @@
+# Scene ID: austrian_coal
+title: The price of coal
+new-page: true
+
+= The price of coal
+
+*September 1919*
+
+The Austrians can get us coal on credit, provided we deliver grain before Christmas. The Budapest bakers have already paid for a good part of the grain in question.
+
+- @vote0: Give the railwaymen the contract.
+- @vote1: Let the two cities deal directly with one another.
+- @vote2: Keep the grain in Budapest.
+
+@vote0
+new-page: true
+on-arrival: left_strength += 5; vienna += 2; bread -= 2
+
+The first wagons go straight to the municipal bakeries in Vienna. Our own bakers have sent their bill to the Council.
+
+- @committee_check: Continue
+
+@vote1
+new-page: true
+on-arrival: center_strength += 5; vienna += 1; sd_influence += 1
+
+Weltner has got the Austrian unions to accept a trial shipment. For once we have carried a motion without having to consult Kun.
+
+- @committee_check: Continue
+
+@vote2
+new-page: true
+on-arrival: right_strength += 5; bread += 2; workers += 1
+
+The bakers resume the sale of white bread on Sundays.
+
+- @committee_check: Continue

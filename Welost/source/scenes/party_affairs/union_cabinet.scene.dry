@@ -1,0 +1,28 @@
+# Scene ID: tu_cadre
+title: Union Cadres
+card-image: https://www.marxists.org/subject/art/posters/hungary/railway-workers-1.jpg
+new-page: true
+is-card: true
+tags: party_affairs
+frequency: 100
+max-visits: 1
+view-if: step >= 6
+
+= Union Cadres
+
+If the government collapses, someone will have to run the cities, the railways and the food supply. The unions have the only trained people.
+
+- @prepare: Prepare a union cadre to take over the administration.
+- @decline: Leave the unions out of this.
+- @easy_discard
+
+@prepare
+on-arrival: actions_left -= 1; trade_union_gov = 1; center_dissent -= 5; center_strength += 2; left_dissent += 2
+
+We have asked union leaders to list the people who could run the railways, the post office and the food stores if the government collapses.
+
+- @after_card: Continue
+
+@decline
+subtitle: Discard for the rest of this game.
+go-to: desk
