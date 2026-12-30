@@ -633,3 +633,34 @@ body.cover.plain-paper #content ul.choices{background:#f3f3f3}
  body.cover #content .cover-byline{margin:0 -3%;background:linear-gradient(90deg,transparent,#f7f3e5ed 12% 88%,transparent)}
  body.cover #content ul.choices :is(a,button){padding:.72em 0}
 }
+
+#music{color:#422e12;font:1.08rem/1.4 Georgia,serif;background:#f3f2ee;border:1px solid #88725b;padding:1.1em;width:min(26em,84vw);max-height:85vh;box-shadow:0 6px 24px #1d140955}
+#music::backdrop{background:#24190970}
+#music h1{text-align:center;letter-spacing:.1em;font:normal 1.4em Georgia;text-transform:uppercase;margin:.1em 0 .7em}
+#music button{color:#970c09;background:none;border:0;cursor:pointer;font:inherit;padding:.35em .15em;text-align:left}
+#music button:hover{text-decoration:underline}
+#music button:disabled{color:inherit;cursor:default;text-decoration:none}
+#music .controls,#music li{display:flex;align-items:center;gap:.5em}
+#music .controls{justify-content:space-between;flex-wrap:wrap}
+#music input{accent-color:#971511;cursor:pointer}
+#music input[type=range]{width:34%}
+#music p{font-size:.91em;text-indent:0;margin:.75em 0;text-align:center;font-style:italic}
+#music ol{margin:0;padding:0;border:1px solid #8a7966}
+#music li{padding:.24em .45em;margin:0;list-style:none}
+#music li+li{border-top:1px solid #aa9b89}
+#music .song{flex:1;font-style:italic}
+#music .playing{background:#d4ddc9}
+#music .skipped{background:#ead6d2}
+#music .grip{width:2em;height:2em;cursor:grab;touch-action:none;color:#5a4835;display:grid;place-items:center}
+#music .grip::before{content:"";width:14px;height:21px;background:radial-gradient(circle,currentColor 1.6px,transparent 1.8px) 0 0/7px 7px}
+#content a[href^="https://www.silvermansound.com"]{overflow-wrap:anywhere}
+#music .grip:focus-visible{background-color:#d3b675}
+#music .song{text-align:center}
+#music li{user-select:none;min-height:2em;background-color:#e9e6df}
+#music .song:disabled{opacity:.58}
+#music li.moving{position:relative;z-index:1;box-shadow:0 3px 12px #26160760;outline:1px solid #735538}
+#music li.moving .grip{cursor:grabbing}
+#music li input{width:1em;height:1em;margin:0 .4em}
+#music footer{text-align:center;margin-top:.5em}
+
+

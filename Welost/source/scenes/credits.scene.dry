@@ -3,7 +3,7 @@ new-page: true
 
 = Credits
 
-- @picture_credits: Picture credits
+- @picture_credits: Picture & Music Credits
 - @game_credits: Game credits
 - @start_menu: Back
 
@@ -33,7 +33,37 @@ u/PuddleOfDoom and u/EtCeterata reported that cards stayed in your hand when you
 @picture_credits
 new-page: true
 
-= Picture credits
+= Picture & Music Credits
+
+**Music**
+
+**Soviet March**
+
+Music: Soviet March by Shane Ivers - {!<a href="https://www.silvermansound.com" target="_blank" rel="noopener">https://www.silvermansound.com</a>!}
+
+{!<a href="https://www.silvermansound.com/free-music/soviet-march" target="_blank" rel="noopener">© 2016 Shane Ivers</a>!} · {!<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>!}
+
+**Bánk bán**
+
+Music by Ferenc Erkel. The Zuglói Filharmónia, Szent István Szimfonikus Zenekar, conducted by Gábor Horváth. Recorded at the Pesti Vigadó in Budapest on 7 June 2015. Audio extracted from the concert videos and adjusted for volume.
+
+{!<a href="https://www.youtube.com/watch?v=8loVfYg81hY" target="_blank" rel="noopener">Előjáték</a>!} · Magyar Művészeti Akadémia MMA · {!<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>!} · {!<a href="https://commons.wikimedia.org/wiki/File:Erkel_Ferenc-_B%C3%A1nk_b%C3%A1n_%E2%80%93_El%C5%91j%C3%A1t%C3%A9k.webm" target="_blank" rel="noopener">License record</a>!}
+
+{!<a href="https://www.youtube.com/watch?v=bJ8mSViOesU" target="_blank" rel="noopener">Csárdás</a>!} · Magyar Művészeti Akadémia MMA · {!<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>!} · {!<a href="https://commons.wikimedia.org/wiki/File:Erkel_Ferenc-_B%C3%A1nk_b%C3%A1n_%E2%80%93_Cs%C3%A1rd%C3%A1s.webm" target="_blank" rel="noopener">License record</a>!}
+
+**Workers' Marseillaise**
+
+{!<a href="https://commons.wikimedia.org/wiki/File:Рабочая_Марсельеза.ogg" target="_blank" rel="noopener">Рабочая Марсельеза</a>!}. Music credited to Claude Joseph Rouget de Lisle, arranged by Alexander Glazunov. Piano sequence and recording by Paulina Emilia, released into the public domain. Salamander Grand Piano v3 by Alexander Holm · {!<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>!}
+
+**Song of the Volga Boatmen**
+
+Traditional Russian song. {!<a href="https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1100688" target="_blank" rel="noopener">Song of the Volga Boatmen</a>!} by Kevin MacLeod (incompetech.com) · {!<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>!}
+
+**Whirlwinds of Danger**
+
+{!<a href="https://www.youtube.com/watch?v=CaSfXV_EaNA" target="_blank" rel="noopener">Warszawianka 1905</a>!}. Piano and vocals by Monsieur Jack. Converted to MP3. Listed on {!<a href="https://commons.wikimedia.org/wiki/File:Whirlwinds_of_Danger_-_Warszawianka_1905_(piano-vocals).opus" target="_blank" rel="noopener">Wikimedia Commons</a>!} under {!<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>!}. License review pending.
+
+**Pictures**
 
 **Czechoslovak Legion, Wenceslas Square, 1918.** Unknown photographer. Unmodified. {!<a href="https://commons.wikimedia.org/wiki/File:Cseh_L%C3%A9gi%C3%B3_-_Vencel_t%C3%A9r%2C_Pr%C3%A1ga_-_1918._december_21.png" target="_blank" rel="noopener">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>!}
 
@@ -46,3 +76,4 @@ new-page: true
 **Winter Relief.** Food distribution at the Reichstag, Berlin, November 1918. Bundesarchiv, Bild 146-1970-051-41, photographer unknown. Unmodified. {!<a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1970-051-41%2C_Revolution_in_Berlin%2C_Verpflegung_im_Reichstag.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/de/" target="_blank" rel="noopener">CC BY-SA 3.0 DE</a>!}
 
 - @credits: Back
+

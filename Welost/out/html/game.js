@@ -42,7 +42,7 @@
     author.className='cover-byline';
     author.textContent='by Autumn Chen, modded by Kayra';
     plate.before(author);
-    for(const [title,action] of [['Load game',()=>dendryUI.showSaveSlots()],['Library',()=>document.getElementById('library-link').click()],['Options',()=>dendryUI.showOptions()]]){
+    for(const [title,action] of [['Load game',()=>dendryUI.showSaveSlots()],['Library',()=>document.getElementById('library-link').click()],['Music',()=>window.openMusic()],['Options',()=>dendryUI.showOptions()]]){
       const li=document.createElement('li'),b=document.createElement('button');
       b.type='button';b.className='title-action';b.textContent=title;
       b.addEventListener('click',action);
