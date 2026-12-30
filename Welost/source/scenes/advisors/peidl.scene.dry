@@ -21,7 +21,7 @@ title: Open the union relief fund
 subtitle: The unemployed have been selling their tools.
 choose-if: advisor_timer <= 0
 unavailable-subtitle: The unemployed have been selling their tools.
-on-arrival: actions_left -= 1; advisor_timer = 2; workers += 1; order += 2; right_strength += 2; right_dissent -= 6
+on-arrival: advisor_timer = 2; workers += 1; order += 2; right_strength += 2; right_dissent -= 6
 
 The printers agree to give a day’s pay to keep the union kitchen open for the unemployed.
 
@@ -32,7 +32,7 @@ title: Print a paper for the countryside
 subtitle: The district branches want a paper of their own.
 choose-if: advisor_timer <= 0
 unavailable-subtitle: The district branches want a paper of their own.
-on-arrival: actions_left -= 1; advisor_timer = 2; peasants += 2; legitimacy += 1; right_strength += 2; right_dissent -= 5
+on-arrival: advisor_timer = 2; peasants += 2; legitimacy += 1; right_strength += 2; right_dissent -= 5
 
 Peidl finds a press in Szeged. The first issue carries the going rates for farm labor in six counties. Several estate managers have tried to buy up the whole edition.
 
@@ -43,7 +43,7 @@ title: Hold a union vote
 subtitle: Peidl wants the members to elect their delegates by secret ballot.
 choose-if: advisor_timer <= 0
 unavailable-subtitle: Peidl wants the members to elect their delegates by secret ballot.
-on-arrival: actions_left -= 1; advisor_timer = 2; right_strength += 7; right_dissent -= 8; kmp -= 1; left_dissent += 5
+on-arrival: advisor_timer = 2; right_strength += 7; right_dissent -= 8; kmp -= 1; left_dissent += 5
 
 The printers elect all of Peidl’s candidates. At the ironworks the Communists lose two seats and demand a recount.
 

@@ -1,6 +1,34 @@
 @credits
 new-page: true
 
+= Credits
+
+- @picture_credits: Picture credits
+- @game_credits: Game credits
+- @start_menu: Back
+
+@game_credits
+new-page: true
+
+= Game credits
+
+**AI used in the mod's development**
+
+Thanks to the players who reported these issues.
+
+**Hotfix 2: Credits and advisor change**
+
+u/themadkiller10 pointed out that using an advisor took up the whole month. Advisors now leave your monthly action available.
+
+**Hotfix 1: New game problem**
+
+u/PuddleOfDoom and u/EtCeterata reported that cards stayed in your hand when you started a new game.
+
+- @credits: Back
+
+@picture_credits
+new-page: true
+
 = Picture credits
 
 **Czechoslovak Legion, Wenceslas Square, 1918.** Unknown photographer. Unmodified. {!<a href="https://commons.wikimedia.org/wiki/File:Cseh_L%C3%A9gi%C3%B3_-_Vencel_t%C3%A9r%2C_Pr%C3%A1ga_-_1918._december_21.png" target="_blank" rel="noopener">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>!}
@@ -13,4 +41,4 @@ new-page: true
 
 **Winter Relief.** Food distribution at the Reichstag, Berlin, November 1918. Bundesarchiv, Bild 146-1970-051-41, photographer unknown. Unmodified. {!<a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1970-051-41%2C_Revolution_in_Berlin%2C_Verpflegung_im_Reichstag.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/de/" target="_blank" rel="noopener">CC BY-SA 3.0 DE</a>!}
 
-- @start_menu: Back
+- @credits: Back

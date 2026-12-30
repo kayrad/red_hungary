@@ -21,7 +21,7 @@ title: Write an editorial for *Népszava*
 subtitle: Weltner decides what the party newspaper says.
 choose-if: advisor_timer <= 0
 unavailable-subtitle: Weltner decides what the party newspaper says.
-on-arrival: actions_left -= 1; advisor_timer = 2; legitimacy += 1; center_strength += 3; center_dissent -= 10
+on-arrival: advisor_timer = 2; legitimacy += 1; center_strength += 3; center_dissent -= 10
 
 Weltner reads his editorial to the party executive. Both wings agree to print it.
 
@@ -32,7 +32,7 @@ title: Share food among the union shops
 subtitle: The paper reaches most districts.
 choose-if: advisor_timer <= 0
 unavailable-subtitle: The paper reaches most districts.
-on-arrival: actions_left -= 1; advisor_timer = 2; workers += 1; order += 1; center_strength += 2; center_dissent -= 8
+on-arrival: advisor_timer = 2; workers += 1; order += 1; center_strength += 2; center_dissent -= 8
 
 The vans that deliver *Népszava* now carry food to the union shops as well.
 
@@ -43,7 +43,7 @@ title: Meet the shop stewards
 subtitle: Build support for the center in the party.
 choose-if: advisor_timer <= 0
 unavailable-subtitle: Build support for the center in the party.
-on-arrival: actions_left -= 1; advisor_timer = 2; center_strength += 10; center_dissent -= 5
+on-arrival: advisor_timer = 2; center_strength += 10; center_dissent -= 5
 
 Weltner gets the smaller unions to agree on a joint slate. For once the printers and the metalworkers vote together.
 

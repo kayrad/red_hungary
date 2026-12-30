@@ -21,7 +21,7 @@ title: Let the flour trains go first
 subtitle: The mills have flour waiting on the sidings.
 choose-if: advisor_timer <= 0
 unavailable-subtitle: The mills have flour waiting on the sidings.
-on-arrival: actions_left -= 1; advisor_timer = 2; order += 2; workers += 1; left_strength += 2; left_dissent -= 6
+on-arrival: advisor_timer = 2; order += 2; workers += 1; left_strength += 2; left_dissent -= 6
 
 Landler gets the dispatchers to hold the passenger trains at Szolnok. The first wagons reach the Budapest bakeries before dawn.
 
@@ -32,7 +32,7 @@ title: Recruit at the railway depots
 subtitle: The railwaymen can put us in touch with the smaller towns.
 choose-if: advisor_timer <= 0
 unavailable-subtitle: The railwaymen can put us in touch with the smaller towns.
-on-arrival: actions_left -= 1; advisor_timer = 2; workers += 1; peasants += 1; left_strength += 5; left_dissent -= 5
+on-arrival: advisor_timer = 2; workers += 1; peasants += 1; left_strength += 5; left_dissent -= 5
 
 The night crews take bundles of membership forms down the line. At Hatvan the porters have already elected a branch secretary.
 
@@ -43,7 +43,7 @@ title: Send Landler to the strike committee
 subtitle: The men have asked for a lawyer to draw up their terms.
 choose-if: advisor_timer <= 0
 unavailable-subtitle: The men have asked for a lawyer to draw up their terms.
-on-arrival: actions_left -= 1; advisor_timer = 2; workers += 2; left_strength += 4; right_dissent += 6; kmp -= 1
+on-arrival: advisor_timer = 2; workers += 2; left_strength += 4; right_dissent += 6; kmp -= 1
 
 The company agrees to take back the dismissed men. The strikers vote to return to work over the objections of the Communist delegates.
 

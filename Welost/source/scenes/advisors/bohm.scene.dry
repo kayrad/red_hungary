@@ -21,7 +21,7 @@ title: Put the officers under one command
 subtitle: Böhm wants the volunteers to report to army headquarters.
 choose-if: advisor_timer <= 0
 unavailable-subtitle: Böhm wants the volunteers to report to army headquarters.
-on-arrival: actions_left -= 1; advisor_timer = 2; army += 2; center_strength += 2; left_dissent += 6; center_dissent -= 6
+on-arrival: advisor_timer = 2; army += 2; center_strength += 2; left_dissent += 6; center_dissent -= 6
 
 The volunteers report to headquarters. Several delegates on the Left recognize their old commanding officers.
 
@@ -32,7 +32,7 @@ title: Plan the defense of Budapest
 subtitle: Böhm fears an attack from the east.
 choose-if: advisor_timer <= 0
 unavailable-subtitle: Böhm fears an attack from the east.
-on-arrival: actions_left -= 1; advisor_timer = 2; army += 1; order += 1; center_dissent -= 6; center_strength += 1
+on-arrival: advisor_timer = 2; army += 1; order += 1; center_dissent -= 6; center_strength += 1
 
 Böhm has drawn up a plan for the defense of Budapest. We still need men to carry it out.
 
@@ -43,7 +43,7 @@ title: Find jobs for returning soldiers
 subtitle: The metalworkers know which shops are hiring.
 choose-if: advisor_timer <= 0
 unavailable-subtitle: The metalworkers know which shops are hiring.
-on-arrival: actions_left -= 1; advisor_timer = 2; order += 2; workers += 1; center_strength += 2; center_dissent -= 4
+on-arrival: advisor_timer = 2; order += 2; workers += 1; center_strength += 2; center_dissent -= 4
 
 The men queue outside the union hall with their discharge papers. By Saturday the railway workshops have taken on two hundred fitters.
 

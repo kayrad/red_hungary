@@ -21,7 +21,7 @@ title: Meet with the Entente
 subtitle: Garami has friends among the Allied officials.
 choose-if: advisor_timer <= 0
 unavailable-subtitle: Garami has friends among the Allied officials.
-on-arrival: actions_left -= 1; advisor_timer = 2; entente += 2; workers -= 1; right_strength += 3; right_dissent -= 10; left_dissent += 4
+on-arrival: advisor_timer = 2; entente += 2; workers -= 1; right_strength += 3; right_dissent -= 10; left_dissent += 4
 
 Garami spends the afternoon with the Allied mission. At the next meeting the union delegates ask what he promised in our name.
 
@@ -32,7 +32,7 @@ title: Draft a reform bill
 subtitle: Garami wants Parliament to pass our reforms.
 choose-if: advisor_timer <= 0
 unavailable-subtitle: Garami wants Parliament to pass our reforms.
-on-arrival: actions_left -= 1; advisor_timer = 2; legitimacy += 2; right_strength += 2; right_dissent -= 8; left_dissent += 8
+on-arrival: advisor_timer = 2; legitimacy += 2; right_strength += 2; right_dissent -= 8; left_dissent += 8
 
 Garami has a bill ready for Parliament. The Left wants to know how long we’ll have to wait for a vote.
 
@@ -43,7 +43,7 @@ title: Visit the local branches
 subtitle: Build support for the right in the party.
 choose-if: advisor_timer <= 0
 unavailable-subtitle: Build support for the right in the party.
-on-arrival: actions_left -= 1; advisor_timer = 2; right_strength += 10; right_dissent -= 5
+on-arrival: advisor_timer = 2; right_strength += 10; right_dissent -= 5
 
 Garami spends the week visiting the district secretaries. Several agree to send reformist delegates to the next meeting.
 
