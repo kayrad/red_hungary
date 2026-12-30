@@ -1,17 +1,17 @@
 (() => {
   const titles = ['Song of the Volga Boatmen','Bánk bán · Előjáték','Bánk bán · Csárdás',
-    "Workers’ Marseillaise",'Whirlwinds of Danger','Soviet March'];
-  const names=['volga.mp3','elojatek.mp3','csardas.mp3','workers.ogg','whirlwinds.mp3','soviet.mp3'];
+    "Workers’ Marseillaise",'Whirlwinds of Danger','Soviet March','The Red Army Is the Strongest','Boldly, Comrades, in Step','A Las Barricadas'];
+  const names=['volga.mp3','elojatek.mp3','csardas.mp3','workers.ogg','whirlwinds.mp3','soviet.mp3','red-army.mp3','comrades.mp3','barricadas.opus'];
   const sources=names.map(name=>'music/'+name);
   const order=titles.map((_,i)=>i);
   const key = 'red-hungary.music.1';
   let prefs = {enabled:true,volume:45,skip:[]};
   try { Object.assign(prefs, JSON.parse(localStorage.getItem(key))); } catch {}
   function save(){ try { localStorage.setItem(key,JSON.stringify(prefs)); } catch {} }
-  if(Array.isArray(prefs.order)&&prefs.order.length===order.length&&order.every(i=>prefs.order.includes(i)))order.splice(0,order.length,...prefs.order);
+  if(Array.isArray(prefs.order)){const saved=[...new Set(prefs.order.filter(i=>order.includes(i)))];order.splice(0,order.length,...saved,...order.filter(i=>!saved.includes(i)));}
   prefs.order=order;
   const music = new Audio();
-  const levels=[0.83,1,1,1,0.61,0.51];
+  const levels=[0.83,1,1,1,0.61,0.51,0.73,0.67,0.45];
   function updateVolume(){music.volume=prefs.volume/100*(levels[current]||1)}
   const dialog = document.createElement('dialog');
   dialog.id='music';
