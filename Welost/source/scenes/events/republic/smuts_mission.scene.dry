@@ -35,6 +35,6 @@ choose-if: left_strength >= 25
 unavailable-subtitle: The Left lacks the support to carry this motion.
 on-arrival: left_strength += 5; legitimacy += 1; entente -= 2; army += 1; workers += 1; smuts = 0; right_dissent += 6; left_dissent -= 4
 
-Thousands turn out in Budapest at our call for resistance. Garami can no longer get a hearing at the Allied missions.
+Thousands turn out in Budapest at our call for resistance. Garami comes back from the French mission. They refused to see him this morning.
 
 - @work: Continue

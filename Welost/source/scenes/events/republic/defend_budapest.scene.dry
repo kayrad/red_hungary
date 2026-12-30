@@ -6,10 +6,10 @@ new-page: true
 
 = July
 
-The Romanian army has crossed the Tisza. The talks between the Entente and Romania, which have gone on since June, have produced nothing. The road to Budapest is open. At the factories the union guards wait for orders.
+The Romanian army has crossed the Tisza. [? if talks_text = 1 : We have heard nothing more from Paris about a withdrawal. ?] Our railwaymen report that the road to Budapest is open. The factory guards are waiting for orders.
 
 - @stand: Keep fighting, and hold the front.
-- @transition: Negotiate a transitional arrangement with the Entente and the Romanian command.
+- @transition: Ask the Allies to arrange an armistice with Romania.
 - @exile_prep: Prepare to move the party to Vienna and underground.
 
 @stand
@@ -22,9 +22,9 @@ We send the union guards to the front, and tell them to hold the line.
 @transition
 choose-if: right_strength >= 25
 unavailable-subtitle: The Right lacks the support to carry this motion.
-on-arrival: right_strength += 5; stance = 2; legitimacy += 1; order += 1; right_dissent -= 3; left_dissent += 4
+on-arrival: alliedSponsor = 1 if entente >= 7; right_strength += 5; stance = 2; legitimacy += 1; order += 1; right_dissent -= 3; left_dissent += 4
 
-We open talks on a temporary government. The factions have yet to agree on who should serve in it.
+We ask the Romanian command to halt its advance while we negotiate. The Allies want to know who will keep order in Budapest if our troops come home.
 
 - @work: Continue
 

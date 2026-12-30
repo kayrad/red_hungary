@@ -16,9 +16,11 @@ The Entente representatives have told us that we can come to an arrangement with
 
 @negotiate
 on-arrival: {!
+Q.sentDelegation = 1;
 Q.right_strength += 5;
 if (Q.entente >= 6) {
     Q.entente += 2;
+    Q.alliedSponsor = 1;
     Q.order += 1;
     Q.talks_text = 1;
 } else {
@@ -28,7 +30,7 @@ if (Q.entente >= 6) {
 }
 !}
 
-[? if talks_text = 1 : Our delegation is received seriously in Paris. The Entente even discusses a timetable for the withdrawal of the Romanian army. ?][? if talks_text = 0 : Our delegates in Paris spend a week calling on officials who have no authority to negotiate a withdrawal. ?]
+[? if talks_text = 1 : The French agree to put our case to Bucharest. They ask how soon we can take over the railway stations if the Romanians withdraw. We still have no date for the withdrawal. ?][? if talks_text = 0 : We spend a week in Paris. None of the officials who receive us can order a withdrawal. ?]
 
 - @work: Continue
 

@@ -5,6 +5,8 @@ on-arrival: {! window.Ballot.open(Q); !}
 
 = The first campaign
 
+[? if augustTreaty = 1 : In the market towns we can hardly get a meeting under way before someone asks who signed away Transylvania. We have had to borrow to pay the men we sent home. ?]
+
 For the first time most of the men and women at our meetings have a vote. The county branches have asked for every speaker we can spare. The Budapest unions want them for the factories.
 
 [? if land = 1 : The Smallholders claim the credit for dividing the estates. ?][? if land = 2 : On the estates the Smallholders are promising each family a plot if they win. ?][? if land = 0 : Károlyi has divided his own estate. The other landowners are waiting for the Assembly to meet. ?]

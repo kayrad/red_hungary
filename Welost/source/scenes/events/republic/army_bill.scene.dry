@@ -4,12 +4,15 @@ on-arrival: repStage = 3
 
 = The officers from Szeged
 
-Horthy has offered the government the services of his National Army. The officers want to keep their men together under their own command.
+Horthy offers to put his National Army at the disposal of the government. His officers insist on keeping their own commands.
 
-[? if cabinet = 7 : The Communist ministers refuse to sign an order admitting Horthy’s men. ?][? if szeged_deal = 1 : They have brought a copy of the terms we discussed with them last June. ?][? if cabinet = 6 : The cabinet has already agreed in principle. Our men in the railway yards know when the first train is due. ?][? if cabinet != 6 : The Budapest garrison refuses to admit them to the capital without a written order. ?]
+[? if augustTreaty = 1 : Under the armistice we must break up these units. The Allied commission will let us keep one reserve brigade if we pay off the officers and hand over the rest of their guns. ?]
+
+[? if cabinet = 7 : The Communist ministers refuse to sign an order admitting Horthy’s men. ?][? if szeged_deal = 1 : They have brought a copy of the terms we discussed with them last June. ?][? if cabinet = 6 and augustTreaty = 1 : We hear that the cabinet intends to ask for an exemption. ?][? if cabinet = 6 and augustTreaty != 1 : The cabinet has already agreed in principle. Our men in the railway yards know when the first train is due. ?][? if cabinet != 6 : The Budapest garrison refuses to admit them to the capital without a written order. ?]
 
 - @disband: Disband the units. Take men into the army one at a time.
 - @accept: Accept Horthy’s offer.
+- @brigade: Pay off the officers and register one reserve brigade.
 - @inquiry: Have the Assembly investigate the officers before they take up their posts.
 - @observers: Ask the Allied missions to send observers to Szeged.
 - @pickets: Ask the railway unions to stop the troop trains.
@@ -22,8 +25,18 @@ Most of the privates take their discharge pay and go home. The officers keep the
 
 - @tenancy: Continue
 
+@brigade
+view-if: augustTreaty = 1 and cabinet != 6
+on-arrival: {! window.Ballot.policy(Q,3,6); !}
+
+We borrow the money for the officers’ pensions. It takes us six weeks to collect the rifles. The commission signs the call-up papers for one brigade.
+
+- @tenancy: Continue
+
 @accept
 view-if: cabinet != 6
+choose-if: {! return !Q.augustTreaty; !}
+unavailable-subtitle: We agreed to disband these units under the August armistice.
 on-arrival: {! window.Ballot.policy(Q,3,2); !}
 
 The National Army takes over the southern garrisons. Several of our branch secretaries cross the Tisza to sleep at night.

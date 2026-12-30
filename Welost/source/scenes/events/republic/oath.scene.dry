@@ -8,6 +8,8 @@ Parliament has ordered every officer to swear allegiance to the republic. [? if 
 
 [? if cabinet = 6 : The ministry needs our votes to dismiss the officers. ?][? if cabinet != 6 : The president asks whether he can rely on the Budapest garrison. ?]
 
+[? if augustTreaty = 1 and reservePermit = 1 : We still have the call-up papers for the brigade we formed at Szeged. ?][? if augustTreaty = 1 and reservePermit = 0 : We ask the Allied commission for permission to call up the reserves. They refuse. ?]
+
 - @army: Vote to dismiss the officers. Call up the reserves.
 - @unions: Call a general strike until the officers resign.
 - @police: Put the Budapest police in charge of the bridges and stations.
@@ -15,6 +17,8 @@ Parliament has ordered every officer to swear allegiance to the republic. [? if 
 - @guarantee: Ask the Allied missions to recognize only officers who take the oath.
 
 @army
+choose-if: {! return !Q.augustTreaty || !!Q.reservePermit; !}
+unavailable-subtitle: We have no reserve units authorized under the armistice.
 on-arrival: {! window.Ballot.policy(Q,9,1); !}
 
 The orders go out over the army telegraph. The regimental committees have until morning to reply.

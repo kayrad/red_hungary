@@ -4,6 +4,8 @@ on-arrival: repStage = 7; pollOpen = 1
 
 = The May election
 
+[? if augustTreaty = 1 : In the towns our opponents are handing out copies of the armistice again. They have underlined the clause on Transylvania. ?]
+
 [? if cabinet = 6 : Our deputies take the floor for the last time before the dissolution. ?][? if cabinet != 6 : The ministry has presented its last budget before the election. ?] In 1919 we won [+ firstSeats +] seats.
 
 [? if strikeLaw = 1 : At Csepel the men have hung our posters over the factory gate. ?][? if strikeLaw = 2 : The men laid off at Csepel follow our speakers from meeting to meeting. ?][? if landBill = 4 : The farmhands’ branches offer to put us up for the night on our tour of the villages. ?][? if rolls = 2 : In some factory districts half the chairs at the voters’ meetings are empty. ?]

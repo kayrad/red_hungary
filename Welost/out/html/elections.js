@@ -4,7 +4,7 @@ window.Ballot = (() => {
   const colours=['#dc1017','#53924a','#4984b8','#dfc53a','#28231f','#860006'];
   const cabinets=['Negotiations','MSZDP','MSZDP and Civic Radicals','MSZDP and Independence','MSZDP and Smallholders','MSZDP, Independence and Civic Radicals','Opposition','MSZDP and KMP'];
   function reset(q){
-    for(const k of ['franchise','hours','ruralBranch','ruralPact','mayPolicy','localVote','unionDelegates','kunMajority','congressOutcome','pollYear','cabinet','previousCabinet','firstSeats','pollOpen','repStage','landBill','officers','strikeLaw','brokePact','publicHousing','banned','rolls','campaign','repEnd','repDebt','repSafety','repTrust','firstVotes','presidentVote','councilShare','kunDelegates','constitutionBill','firstCabinet','redBreak','redBlock','redSeats','raids','joinedCabinet','talks','agricultureDeal','foreignDeal','interiorDeal','laborDeal','agricultureOurs','foreignOurs','interiorOurs','laborOurs']) q[k]=0;
+    for(const k of ['sentDelegation','augustTreaty','reservePermit','offerTerms','talksFailed','franchise','hours','ruralBranch','ruralPact','mayPolicy','localVote','unionDelegates','kunMajority','congressOutcome','pollYear','cabinet','previousCabinet','firstSeats','pollOpen','repStage','landBill','officers','strikeLaw','brokePact','publicHousing','banned','rolls','campaign','repEnd','repDebt','repSafety','repTrust','firstVotes','presidentVote','councilShare','kunDelegates','constitutionBill','firstCabinet','redBreak','redBlock','redSeats','raids','joinedCabinet','talks','agricultureDeal','foreignDeal','interiorDeal','laborDeal','agricultureOurs','foreignOurs','interiorOurs','laborOurs']) q[k]=0;
   }
   const clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
   const cap=n=>clamp(n||0,0,13);
@@ -50,7 +50,7 @@ window.Ballot = (() => {
     earlyFlags(q);q.repStage=1;q.pollOpen=1;q.banned=Number(q.mayPolicy===2);
     q.repSafety=(q.szeged_deal?0:1)+(q.army>=7?1:0);
     q.repTrust=q.legitimacy>=7?2:1;
-    q.repDebt=0;
+    q.repDebt=q.augustTreaty?1:0;
   }
   const rank=n=>['hostile','cold','cool','neutral','warm','close'][clamp(n+3,0,5)];
   const merged=q=>q.path===2||q.path===3;
@@ -89,7 +89,7 @@ window.Ballot = (() => {
     const towns=9+7*q.franchise+(q.entente>=6?4:0)+(second&&q.constitutionBill===1?3:0);
     const factory=clamp(52+3*w+2*o+2*trust-3*k+5*q.hours+(q.mayPolicy===3?6:0)+(campaign===1?mills:0),12,86);
     const village=clamp(10+2*p+(q.land===1?9:q.land===2?-5:0)+4*q.ruralBranch+3*q.ruralPact+trust+(campaign===2?farms:0),4,67);
-    const town=clamp(19+2*l+2*o+3*q.franchise+trust+(q.mayPolicy===2?-4:0)+(q.army>=7?2:0)+(campaign===3?towns:0),6,72);
+    const town=clamp(19-(q.augustTreaty?(second?3:6):0)+2*l+2*o+3*q.franchise+trust+(q.mayPolicy===2?-4:0)+(q.army>=7?2:0)+(campaign===3?towns:0),6,72);
     const weights=second&&q.rolls===2?[23,54,23]:[30,48,22];
     const across=Array(6).fill(0),districts=[];
     function district(i,share,others){
@@ -198,6 +198,7 @@ window.Ballot = (() => {
     }
     if(stage===3){
       q.officers=choice;
+      if(choice===6){q.reservePermit=1;q.repDebt++;q.repSafety++;q.order--;}
       if(choice===1){q.repSafety+=2;q.repDebt++;q.workers++;q.order--;}
       if(choice===2){q.order+=2;q.repSafety-=2;q.workers-=2;q.right_dissent-=5;}
       if(choice===3){q.legitimacy++;q.repSafety++;q.order--;q.left_dissent+=3;}
@@ -441,7 +442,7 @@ window.Ballot = (() => {
       head('Public support');
       const rating=n=>window.dendryUI.dendryEngine._getQDisplay(n,'level');
       line('Labor support: '+rating(q.workers));line('Peasant support: '+rating(q.peasants));line('Public order: '+rating(q.order));
-      head('Republic');line('Treasury: '+(q.repDebt>=3?'in arrears':q.repDebt?'borrowing':'balanced'));
+      head('Republic');if(q.augustTreaty)line('Reserves: '+(q.reservePermit?'one brigade authorized':'call-up suspended'));line('Treasury: '+(q.repDebt>=3?'in arrears':q.repDebt?'borrowing':'balanced'));
       line('Army loyalty: '+(q.repSafety>=3?'firm':q.repSafety>=1?'uncertain':'poor'));
       return true;
     }
