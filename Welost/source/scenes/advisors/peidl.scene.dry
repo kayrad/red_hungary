@@ -21,7 +21,7 @@ title: Open the union relief fund
 subtitle: The unemployed have been selling their tools.
 choose-if: advisor_timer <= 0
 unavailable-subtitle: The unemployed have been selling their tools.
-on-arrival: advisor_timer = 2; workers += 1; order += 2; right_strength += 2; right_dissent -= 6
+on-arrival: advisor_timer = 2; unionRelief = 1; workers += 1; order += 2; right_strength += 2; right_dissent -= 6
 
 The printers agree to give a day’s pay to keep the union kitchen open for the unemployed.
 

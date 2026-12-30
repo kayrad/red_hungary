@@ -33,7 +33,7 @@ The police break up several Communist meetings and seize copies of *Vörös Újs
 @coopt
 choose-if: left_strength >= 25
 unavailable-subtitle: The Left lacks the support to carry this motion.
-on-arrival: left_strength += 5; kmp += 2; workers += 1; entente -= 1; kun_policy = 0; right_dissent += 12; left_dissent -= 6; left_strength += 3; right_strength -= 2
+on-arrival: left_strength += 5; kmp += 2; workers += 1; entente -= 1; publicWorks = 1; kun_policy = 0; right_dissent += 12; left_dissent -= 6; left_strength += 3; right_strength -= 2
 
 The city takes on some of the unemployed for public works. At their first union meeting a Communist speaks from our platform, much to Garami’s disgust.
 

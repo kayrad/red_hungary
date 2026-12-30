@@ -457,10 +457,9 @@ img {
 
 .party-balance {border-bottom:1px solid #baa994; margin-bottom:.8em; padding-bottom:.6em;}
 #qualities .party-balance {border-bottom:none;padding-bottom:0;margin-bottom:0}
-#qualities .party-name{border-bottom:1px dotted currentColor;cursor:help}
+#qualities .party-name{cursor:help}
 #qualities .overview-tabs button{flex:1 1 auto}
 #qualities .overview-tabs:has(button:nth-child(4)) button{font-size:.82em}
-#qualities .poll-table .ballot-color{width:.72em;height:.72em;margin-right:.35em}
 #qualities .party-balance h1 {margin:.15em 0 .5em;}
 .party-balance small {color:#665443;font-size:.82em;}
 .party-balance .restless {color:#970e11;font-weight:bold;}
@@ -503,11 +502,6 @@ img {
 @media(max-width:480px){.pacts div{display:block}.pacts div span+span::before{content:": "}.pacts small{display:block}.election-table :is(th,td)+:is(td,th){padding-left:.23em}}
 .delegate-key{display:flex;flex-wrap:wrap;justify-content:space-around;font-size:.9em}
 @media(max-width:590px){.election-table{font-size:clamp(12px,3.4vw,17px)}.election-table th:first-child{max-width:9em}.pacts{font-size:.9em}}
-.seat-bar{display:flex;height:.65em;margin:.7em 0}
-.poll-table{width:100%;border-collapse:collapse;font-size:.88em;font-variant-numeric:tabular-nums}
-.poll-table :is(td,th){text-align:right;padding:.38em 0;border-bottom:1px dotted #b39f84}
-.poll-table :is(td,th):first-child{text-align:left}
-.poll-table tbody tr:first-child{color:#941c19;font-weight:bold}
 #qualities:empty{display:none}
 #stats_sidebar:has(#qualities:empty){display:none}
 
@@ -558,7 +552,7 @@ body:not(.plain-paper) #bg2::before{
 }
 body:not(.plain-paper) #page>header{position:relative;isolation:isolate}
 body:not(.plain-paper) #page>header::before{
- content:"";position:absolute;inset:-1em 0 -.65em;z-index:-1;
+ content:"";position:absolute;inset:-1em 0 -.65em;z-index:-1;pointer-events:none;
  background:radial-gradient(ellipse closest-side,#f5f0dc 20%,#f8f1dde8 66%,transparent 100%);
  transform:scaleY(1.35);
 }
@@ -664,3 +658,13 @@ body.cover.plain-paper #content ul.choices{background:#f3f3f3}
 #music footer{text-align:center;margin-top:.5em}
 
 
+
+.cabinet-talks{margin:1em 0}
+.cabinet-talks label{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:.5em;margin:.35em 0}
+.cabinet-talks select{font:inherit;color:inherit;background:#faf8ef;border:1px solid #948573;min-width:0;padding:.15em}
+.cabinet-share{border-block:1px solid #ab9b87;padding:.5em 0;margin:.7em 0}
+@media(max-width:500px){.cabinet-talks label{grid-template-columns:1fr;gap:.1em;margin:.65em 0}}
+
+.cabinet-talks .portfolio-note{grid-column:1/-1;font-size:.87em;color:#67543f;font-style:italic;line-height:1.25;margin:-.25em 0 .35em}
+.cabinet-talks .portfolio-note.at-risk{color:#981c16}
+@media(max-width:500px){.cabinet-talks .portfolio-note{margin-top:.18em}}

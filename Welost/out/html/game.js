@@ -260,8 +260,7 @@
       if (!q.started || /^root\.(start_menu|credits)$/.test(st.sceneId)) {earlyTab='Main';return}
       const nav=$('<nav class="overview-tabs" aria-label="Status panels">').appendTo('#qualities');
       const tabs=['Main','Politics'];
-      if(!Ballot.merged(q)&&(!q.ending||q.ending===1||q.repStage)&&!q.repEnd&&q.pollYear!==1922)tabs.push('Polls');
-      if(q.pollYear)tabs.push('Assembly');
+      if(!Ballot.merged(q)&&q.repEnd!==1&&(q.pollYear||(!q.repEnd&&(!q.ending||q.ending===1||q.repStage))))tabs.push('Polls');
       if(q.localVote)tabs.push('Councils');
       if(!tabs.includes(earlyTab))earlyTab='Main';
       for(const label of tabs)nav.append($('<button type="button">').attr('data-overview',label).attr('aria-pressed',String(earlyTab===label)).text(label));

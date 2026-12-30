@@ -4,31 +4,31 @@ on-arrival: repStage = 10
 
 = The constitution
 
-The Assembly has voted to keep the republic. The draft gives the president power to rule by decree when Parliament cannot meet. A deputy asks who is to decide when that is.
+Our deputies are debating the new constitution. The cabinet answers to the Assembly. If fighting cuts off Budapest and the deputies cannot meet, who can authorize the cabinet to issue emergency decrees?
 
-[? if cabinet = 6 : The ministry is divided. Our amendment may carry. ?][? if cabinet = 2 or cabinet = 5 : Jászi has drawn up an amendment requiring a vote of the Assembly within a week. ?]
+[? if cabinet = 6 : The ministry is divided. Our amendment may carry. ?][? if cabinet = 2 or cabinet = 5 : Jászi proposes that a small committee of deputies stay in Budapest. ?]
 
-- @limit: Have the Assembly confirm every decree within a week.
-- @powers: Leave the decision to the president.
-- @unions: Give the unions a seat on the emergency committee.
+- @limit: Let a committee elected by the Assembly approve each decree.
+- @powers: Let the president approve the decrees.
+- @unions: Require the consent of both the deputies’ committee and the trade unions.
 
 @limit
 on-arrival: {! window.Ballot.policy(Q,10,1); !}
 
-The amendment passes. Several officers who had counted on the president to ban strikes by decree resign their commissions.
+The Assembly elects the committee. Our deputies win the right to call the ministers before it.
 
 - @army_bill: Read the officers’ petition.
 
 @powers
 on-arrival: {! window.Ballot.policy(Q,10,2); !}
 
-The president signs the constitution. The Budapest unions ask whether a rail strike now counts as an emergency.
+The president can now authorize a decree without consulting our deputies. The railwaymen ask whether a strike could be declared an emergency.
 
 - @army_bill: Read the officers’ petition.
 
 @unions
 on-arrival: {! window.Ballot.policy(Q,10,3); !}
 
-The printers’ secretary takes the first seat. The Smallholders ask why no one thought of inviting the farmers.
+The unions can now block a decree. The Smallholders demand the same right for the farmers.
 
 - @army_bill: Read the officers’ petition.

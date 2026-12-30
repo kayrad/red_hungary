@@ -40,7 +40,7 @@ Q.sd_influence = 0;
 Q.path = 0;
 Q.kun_contact = 0;
 Q.trade_union_gov = 0;
-Q.danube=0;Q.land = 0;
+Q.danube=0;Q.land = 0; Q.landPromise = 0;
 Q.kun_policy = 1;
 Q.path_sd = 0;
 Q.stance = 0;

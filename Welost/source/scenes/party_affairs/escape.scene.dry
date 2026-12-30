@@ -6,7 +6,7 @@ is-card: true
 tags: party_affairs
 frequency: 100
 max-visits: 1
-view-if: step >= 5
+view-if: exile_prep = 0 and step >= 5
 
 = Contingency Planning
 
@@ -17,6 +17,7 @@ Nobody in the party wants to say it, but we should prepare for the possibility o
 - @easy_discard
 
 @prepare
+view-if: exile_prep = 0
 on-arrival: actions_left -= 1; exile_prep = 1; workers -= 1; left_dissent += 5
 
 We have asked a few trusted comrades to move part of the party's funds across the border, and to arrange papers and safe houses in Vienna. We have not put any of it in writing. Some on the left wing call it defeatism.

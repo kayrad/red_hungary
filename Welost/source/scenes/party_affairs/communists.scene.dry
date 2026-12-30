@@ -5,11 +5,11 @@ new-page: true
 is-card: true
 tags: party_affairs
 frequency: 100
-view-if: kmp >= 2
+view-if: step >= 3 and kmp >= 2 and mayPolicy != 2
 
 = The Communists
 
-The Communists are gaining ground among the unemployed, the war invalids and the demobilized soldiers. How should we answer them?
+[? if path_sd = 1 or path = 0 : The Communists are gaining ground among the unemployed, the war invalids and the demobilized soldiers. ?][? if path = 2 or path = 3 : Kun’s supporters in the united party have called a meeting at the railway works. ?] How should we answer them?
 
 - @factories: Hold open debates in the factories.
 - @ideology: Publish a press campaign against the Communist program.

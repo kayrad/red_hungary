@@ -60,34 +60,32 @@ new-page: true
 
 = Cabinet talks
 
-[? if talks = 7 and pollYear = 1919 : The Communists want the Labor Ministry. The men at Csepel have asked them to put a stop to layoffs. Our union secretaries would rather offer them Health. ?][? if talks = 4 and pollYear = 1919 : Szabó wants Agriculture. The farmers have waited long enough for cheap credit, he says. We could offer him Trade instead. ?][? if (talks = 3 or talks = 5) and pollYear = 1919 : Károlyi wants Foreign Affairs. He has kept in touch with the Allied missions since he left office. ?][? if (talks = 2 or talks = 5) and pollYear = 1919 : Jászi asks for the Interior Ministry. He wants to see who draws up the voting lists in the villages. ?][? if talks = 7 and pollYear = 1922 : The Communists have brought a petition from the tram depots. They want the Labor Ministry to make employers provide housing for their workers. ?][? if talks = 4 and pollYear = 1922 : Szabó asks for Agriculture. The villages have a buyer for their timber, provided the city goes ahead with its housing bill. ?][? if (talks = 3 or talks = 5) and pollYear = 1922 : The French mission has asked who will speak for Hungary in Paris. Károlyi wants Foreign Affairs. ?][? if (talks = 2 or talks = 5) and pollYear = 1922 : Jászi wants the Interior Ministry. The head of the Budapest police is due to retire and the Radicals want a say in the appointment. ?]
-
-- @agree: [? if talks = 7 : Give the KMP Labor. ?][? if talks = 4 : Give Szabó Agriculture. ?][? if talks = 3 : Give Károlyi Foreign Affairs. ?][? if talks = 2 : Give Jászi the Interior Ministry. ?][? if talks = 5 : Give Károlyi Foreign Affairs and Jászi the Interior Ministry. ?]
-- @keep_foreign: Keep Foreign Affairs. Offer Károlyi Justice and give Jászi the Interior Ministry.
-- @keep_interior: Keep the Interior Ministry. Offer Jászi Education and give Károlyi Foreign Affairs.
-- @counteroffer: [? if talks = 7 : Keep Labor and offer the KMP Health. ?][? if talks = 4 : Keep Agriculture and offer Szabó Trade. ?][? if talks = 3 : Keep Foreign Affairs and offer Károlyi Justice. ?][? if talks = 2 : Keep the Interior Ministry and offer Jászi Education. ?][? if talks = 5 : Keep both ministries. Offer Károlyi Justice and Jászi Education. ?]
+- @submit: Put our offer to the delegates.
 - @back_to_returns: Leave the talks.
 
+@submit
+on-arrival: {! window.Ballot.submit(Q); !}
+go-to: reply
+
+@reply
+new-page: true
+
+= The delegates reply
+
+- @agree: [? if offerStatus = 1 : Sign the cabinet agreement. ?][? if offerStatus = 2 : Promise our votes and sign the agreement. ?]
+- @revise: Change our offer.
+- @back_to_returns: Leave the talks.
+
+@revise
+go-to: talks_table
+
 @agree
+view-if: offerStatus > 0
 on-arrival: {! window.Ballot.bargain(Q); !}
 go-to: ministry
 
-@keep_foreign
-view-if: talks = 5
-on-arrival: {! window.Ballot.bargain(Q,'foreign'); !}
-go-to: ministry
-
-@keep_interior
-view-if: talks = 5
-on-arrival: {! window.Ballot.bargain(Q,'interior'); !}
-go-to: ministry
-
-@counteroffer
-on-arrival: {! window.Ballot.bargain(Q,'all'); !}
-go-to: ministry
-
 @back_to_returns
-on-arrival: talks = 0
+on-arrival: {! window.Ballot.leaveTalks(Q); !}
 go-to: assembly_vote
 
 @ministry
@@ -95,19 +93,41 @@ new-page: true
 
 = The new cabinet
 
-[? if cabinet = 1 : The president has accepted our list of ministers. ?][? if cabinet = 7 and laborOurs = 0 and pollYear = 1922 : The KMP takes Labor. The tram workers are the minister’s first visitors. ?][? if cabinet = 7 and laborOurs = 0 and pollYear = 1919 : The KMP takes Labor. Its deputies keep their own benches in the Assembly. ?][? if cabinet = 7 and laborOurs = 1 : The KMP accepts Health. Its delegates make it clear that we will have to answer for every dismissal. ?][? if cabinet = 4 and agricultureOurs = 0 and pollYear = 1922 : Szabó takes Agriculture. He has already asked the city for an estimate of its timber needs. ?][? if cabinet = 4 and agricultureOurs = 0 and pollYear = 1919 : Szabó takes Agriculture. He has promised the farmers that no one will make them join a cooperative. ?][? if cabinet = 4 and agricultureOurs = 1 : Szabó accepts Trade. Several Smallholders walk out of the meeting when they hear who will run Agriculture. ?]
-
-[? if (cabinet = 3 or cabinet = 5) and foreignOurs = 0 and pollYear = 1922 : Károlyi takes Foreign Affairs and asks for a list of vacant posts at the embassies. ?][? if (cabinet = 3 or cabinet = 5) and foreignOurs = 0 and pollYear = 1919 : Károlyi takes Foreign Affairs. The first telegram from Paris is addressed to him personally. ?][? if (cabinet = 3 or cabinet = 5) and foreignOurs = 1 : Károlyi takes Justice. His party votes to join us by a narrow margin. ?][? if (cabinet = 2 or cabinet = 5) and interiorOurs = 0 and pollYear = 1922 : Jászi takes the Interior Ministry. The police chief’s retirement papers are waiting on his desk. ?][? if (cabinet = 2 or cabinet = 5) and interiorOurs = 0 and pollYear = 1919 : Jászi takes the Interior Ministry. He asks the county offices for copies of the voting lists. ?][? if (cabinet = 2 or cabinet = 5) and interiorOurs = 1 : Jászi agrees to take Education. The Radicals insist on a separate vote on the electoral law. ?][? if cabinet = 6 and oppSeats >= 101 : The parties of the center and right have agreed on a cabinet. Our parliamentary group moves to the opposition benches. ?][? if cabinet = 6 and oppSeats < 101 : The president appoints a minority cabinet. It will have to bargain with us over every budget. ?]
+[? if cabinet = 1 : The president has accepted our list of ministers. ?][? if cabinet = 6 and oppSeats >= 101 : The parties of the center and right have agreed on a cabinet. Our parliamentary group moves to the opposition benches. ?][? if cabinet = 6 and oppSeats < 101 : The president appoints a minority cabinet. It will have to bargain with us over every budget. ?]
 
 [? if cabinet != 6 : The ministry can count on [+ cabinetSeats +] votes in the Assembly. ?][? if pollYear = 1922 and previousCabinet = 6 and cabinet != 6 : Our deputies cross the floor to take their seats on the government benches. ?][? if pollYear = 1922 and previousCabinet != 6 and cabinet = 6 : Our ministers hand in their keys. ?]
 
-- @national_army: Take up the constitution.
-- @rents: Hear the tenants’ deputation.
+- @business: Open the session.
 
-@national_army
-view-if: pollYear = 1919
-go-to: constitution_vote
+@business
+go-to: partner_bill if sponsor > 0; constitution_vote if sponsor = 0 and pollYear = 1919; housing_bill if sponsor = 0 and pollYear = 1922
 
-@rents
-view-if: pollYear = 1922
-go-to: housing_bill
+@partner_bill
+new-page: true
+
+= [? if sponsor = 1 : The Smallholders ?][? if sponsor = 2 : The Independence Party ?][? if sponsor = 3 : The Civic Radicals ?][? if sponsor = 5 : The Communists ?]
+
+- @support: Vote for the bill.
+- @amend: [? if sponsor = 1 and pollYear = 1919 : Limit relief to farms facing foreclosure. ?][? if sponsor = 1 and pollYear = 1922 : Exempt only the smallest farms. ?][? if sponsor = 2 and pollYear = 1919 : Allow inspections at the freight yards only. ?][? if sponsor = 2 and pollYear = 1922 : Lift the duty on spare parts. ?][? if sponsor = 3 and pollYear = 1919 : Let the boards hear complaints but leave dismissals to the minister. ?][? if sponsor = 3 and pollYear = 1922 : Start with the first year of school. ?][? if sponsor = 5 and pollYear = 1919 : Give committees two weeks to review dismissals. ?][? if sponsor = 5 and pollYear = 1922 : Supply the union kitchens first. ?]
+- @reject_bill: Vote against the bill.
+
+@support
+on-arrival: {! window.Ballot.decideBill(Q,1); !}
+go-to: bill_result
+
+@amend
+choose-if: {! return !JSON.parse(Q.pledges).includes(Q.sponsor); !}
+unavailable-subtitle: We pledged to support the bill as it stands.
+on-arrival: {! window.Ballot.decideBill(Q,2); !}
+go-to: bill_result
+
+@reject_bill
+on-arrival: {! window.Ballot.decideBill(Q,3); !}
+go-to: bill_result
+
+@bill_result
+new-page: true
+
+= The vote
+
+- @business: Continue

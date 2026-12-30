@@ -16,14 +16,14 @@ The Assembly has called an election for May. In the industrial suburbs the clerk
 @equal
 on-arrival: {! window.Ballot.policy(Q,6,1); !}
 
-The court orders the clerks to put the lodgers back on the rolls. [? if cabinet != 6 and interiorOurs = 0 : Jászi sends a copy of the order to every village in the country. ?] [? if mayPolicy = 2 : For the first time since the ban, the Communists have a place on the ballot. ?]
+The court orders the clerks to put the lodgers back on the rolls. [? if interiorPartner = 1 : Jászi sends a copy of the order to every village in the country. ?] [? if mayPolicy = 2 : For the first time since the ban, the Communists have a place on the ballot. ?]
 
 - @second_campaign: Continue
 
 @restrict
 on-arrival: {! window.Ballot.policy(Q,6,2); !}
 
-Thousands of workers lose their vote. [? if firstCabinet = 2 or firstCabinet = 5 : The Radicals leave the cabinet and campaign against us. ?]
+Thousands of workers lose their vote. [? if rollSplit = 1 : The Radicals leave the cabinet and campaign against us. ?]
 
 [? if redBreak = 6 : The Communist ministers resign and join the protests outside the Assembly. ?][? if redBreak = 6 and cabinet = 6 : We lose the confidence vote and go into opposition. ?][? if redBreak = 6 and cabinet = 1 : We have enough seats to carry on alone. ?]
 

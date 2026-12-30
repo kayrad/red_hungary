@@ -46,7 +46,7 @@ go-to: danube_route
 
 # Decision rules
 bill('November 1919',C,'B','work',story.mezohegyes.Heading,
-story.mezohegyes.Story,
-opt(story.mezohegyes.Choice_1,{land:1,grain:g-1},story.mezohegyes.Result_1,bread()),
-opt(story.mezohegyes.Choice_2,{land:2,votes:v+2},story.mezohegyes.Result_2),
-opt(story.mezohegyes.Choice_3,{land:3,grain:g+3,votes:v-1},story.mezohegyes.Result_3))
+story.mezohegyes.Story+(q.landPromise?' The delegates remind us that we promised them their own plots.':''),
+opt(story.mezohegyes.Choice_1,{land:1,grain:g-1,votes:v+(q.landPromise?1:0)},story.mezohegyes.Result_1,bread()),
+opt(story.mezohegyes.Choice_2,{land:2,votes:v+(q.landPromise?1:2)},story.mezohegyes.Result_2),
+opt(story.mezohegyes.Choice_3,{land:3,grain:g+3,votes:v-(q.landPromise?2:1)},story.mezohegyes.Result_3))

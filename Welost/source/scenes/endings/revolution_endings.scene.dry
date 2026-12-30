@@ -10,7 +10,7 @@ if (Q.stance == 4) { e = 4; } else if (Q.path_sd == 1) {
     } else if (Q.army >= 7 && Q.workers >= 7 && Q.order >= 5 && Q.legitimacy >= 5 && Q.unity >= 4) {
         e = 1;
         Q.rally = 1;
-    } else if (Q.workers >= 4 && Q.unity >= 4) {
+    } else if ((Q.workers >= 4 || Q.trade_union_gov === 1) && Q.unity >= 4) {
         e = 3;
     } else if (Q.exile_prep == 1) {
         e = 4;
@@ -114,7 +114,9 @@ face-image: https://upload.wikimedia.org/wikipedia/commons/e/e3/Declaration_of_t
 
 = The Republic Stands
 
-[? if augustTreaty = 1 : We sign in August. The Romanian columns halt outside Budapest. At the Eastern Station we watch the reservists board the trains home. The Allied officers have already asked us for the keys to the depots. ?][? if augustTreaty = 0 and rally = 0 : We are still in office in August. The Allies have recognized our government and the Romanian army has stayed out of Budapest. ?][? if rally = 1 : We have held Budapest through the summer. We still have no word of recognition from Paris. ?]
+[? if path = 4 : The caretaker cabinet agrees to hold elections. Our delegates return to the unions to start the campaign. ?]
+
+[? if augustTreaty = 1 : We sign in August. The Romanian columns halt outside Budapest. At the Eastern Station we watch the reservists board the trains home. The Allied officers have already asked us for the keys to the depots. ?][? if augustTreaty = 0 and rally = 0 : The republic survives the summer. The Allies have recognized our government and the Romanian army has stayed out of Budapest. ?][? if rally = 1 : We have held Budapest through the summer. We still have no word of recognition from Paris. ?]
 
 [? if mayPolicy = 1 : The printing office asks whether we still mean to hold the election on the date we gave them in May. ?][? if mayPolicy != 1 : The county offices are at last ready to hold elections to the Constituent Assembly. ?]
 
@@ -141,7 +143,7 @@ face-image: https://upload.wikimedia.org/wikipedia/commons/3/34/Peidl_Cabinet.jp
 
 = The Counterrevolution
 
-[? if path_sd = 0 : On August 1 the Council resigns. ?][? if path_sd = 1 : With the Romanian army approaching Budapest, our government resigns. ?] Gyula Peidl has agreed to form a cabinet drawn largely from the trade unions. Some of us hope the Allies might be willing to deal with him.
+[? if path_sd = 0 : On August 1 the Council resigns. ?][? if path = 1 : With the Romanian army approaching Budapest, our government resigns. ?][? if path = 4 : With the Romanian army approaching Budapest, the union committees ask Peidl to take office. ?] Gyula Peidl has agreed to form a cabinet drawn largely from the trade unions. Some of us hope the Allies might be willing to deal with him.
 
 By August 6, with Romanian troops in Budapest, Peidl is out of office. The men who force his resignation have come to the cabinet meeting armed. István Friedrich forms a government with the backing of Archduke Joseph.
 

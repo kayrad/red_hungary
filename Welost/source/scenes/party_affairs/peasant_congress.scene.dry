@@ -12,7 +12,7 @@ view-if: step >= 4
 [? if land = 0 : The district delegates want a date for the division of the estates. ?][? if land = 1 : The new smallholders have brought their deeds to Budapest. Several villages are still waiting for seed. ?][? if land = 2 : The estate committees want a say in the price the state pays for grain. ?]
 
 - @invite: Invite peasant delegates, and give them a place in the party program.
-- @promise: Promise the congress an early land reform.
+- @promise: Promise to divide the estates among the families who work them.
 - @seed: Send seed to the new smallholders.
 - @prices: Let the cooperatives bargain collectively.
 - @easy_discard
@@ -26,9 +26,9 @@ Peasant delegates have come to Budapest from across the country. Their demands w
 
 @promise
 view-if: land = 0
-on-arrival: actions_left -= 1; peasants += 3; legitimacy -= 1; right_dissent += 3
+on-arrival: landPromise = 1; actions_left -= 1; peasants += 3; legitimacy -= 1; right_dissent += 3
 
-We have promised the congress an early land reform. We will have to keep the promise.
+We put the pledge in writing. The delegates ask for a copy to take home to each village.
 
 - @after_card: Continue
 

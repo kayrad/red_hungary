@@ -6,7 +6,7 @@ new-page: true
 
 = The Smuts Mission
 
-[? if path = 1 : Our government has been formed, and the Communist leaders are still in prison. ?][? if path = 4 : We have called for a Constituent Assembly, and the union committees are trying to fill the gap left by the government. ?]
+[? if path = 1 : Our government has been formed, and the Communist leaders are still in prison. ?][? if path = 4 : A caretaker cabinet is running the ministries until the elections. The unions have asked us to speak for them in the talks. ?]
 
 At the beginning of April, the South African general Jan Smuts arrives in Budapest as an envoy of the Entente. He proposes that Hungary accept the neutral zone from the Vix Note, in return for lifting the blockade and sending food. He makes no promises about the Romanian army.
 

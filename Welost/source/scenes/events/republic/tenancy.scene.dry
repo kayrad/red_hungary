@@ -6,7 +6,9 @@ on-arrival: repStage = 4
 
 [? if land = 0 : A year has passed since the peasants petitioned us for land. At Kápolna they are already sowing their own fields. On the next estate the bailiff still collects the rent. ?][? if land = 1 : The new smallholders have their deeds. Many had to sell their horses to pay for seed. At the district bank the manager wants the farm itself as security. ?][? if land = 2 : On the cooperatives the machines are working again. The farmhands who leave at the end of the season have no claim on the harvest. ?]
 
-[? if cabinet = 4 : Szabó will take the Smallholders out of the cabinet if we turn the estates into cooperatives. ?][? if cabinet = 6 : Our deputies can still amend the farm bill in committee. ?]
+[? if landPromise = 1 : The delegates have brought the minutes of the Peasant Congress. Our promise to divide the estates is on the first page. ?]
+
+[? if cabinet = 4 and land = 0 : Szabó will take the Smallholders out of the cabinet if we turn the estates into cooperatives. ?][? if cabinet = 6 : Our deputies can still amend the farm bill in committee. ?]
 
 - @deeds: Divide the estates and compensate the owners in bonds.
 - @boards: Hand the estates to elected cooperatives.

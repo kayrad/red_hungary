@@ -4,7 +4,8 @@ window.Ballot = (() => {
   const colours=['#dc1017','#53924a','#4984b8','#dfc53a','#28231f','#860006'];
   const cabinets=['Negotiations','MSZDP','MSZDP and Civic Radicals','MSZDP and Independence','MSZDP and Smallholders','MSZDP, Independence and Civic Radicals','Opposition','MSZDP and KMP'];
   function reset(q){
-    for(const k of ['sentDelegation','augustTreaty','reservePermit','offerTerms','talksFailed','franchise','hours','ruralBranch','ruralPact','mayPolicy','localVote','unionDelegates','kunMajority','congressOutcome','pollYear','cabinet','previousCabinet','firstSeats','pollOpen','repStage','landBill','officers','strikeLaw','brokePact','publicHousing','banned','rolls','campaign','repEnd','repDebt','repSafety','repTrust','firstVotes','presidentVote','councilShare','kunDelegates','constitutionBill','firstCabinet','redBreak','redBlock','redSeats','raids','joinedCabinet','talks','agricultureDeal','foreignDeal','interiorDeal','laborDeal','agricultureOurs','foreignOurs','interiorOurs','laborOurs']) q[k]=0;
+    clearTalks(q);
+    for(const k of ['landPromiseOpposition','publicWorks','unionRelief','sentDelegation','augustTreaty','reservePermit','offerTerms','talksFailed','franchise','hours','ruralBranch','ruralPact','mayPolicy','localVote','unionDelegates','kunMajority','congressOutcome','pollYear','cabinet','previousCabinet','firstSeats','pollOpen','repStage','landBill','officers','strikeLaw','brokePact','publicHousing','banned','rolls','campaign','repEnd','repDebt','repSafety','repTrust','firstVotes','presidentVote','councilShare','kunDelegates','constitutionBill','firstCabinet','redBreak','redBlock','redSeats','raids','joinedCabinet','talks','agricultureDeal','foreignDeal','interiorDeal','laborDeal','agricultureOurs','foreignOurs','interiorOurs','laborOurs']) q[k]=0;
   }
   const clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
   const cap=n=>clamp(n||0,0,13);
@@ -73,37 +74,65 @@ window.Ballot = (() => {
     }
     return scores;
   }
+  // Restricted rolls exclude more wage earners. The weights are game estimates.
   function forecast(state,year,campaign=0){
     const q={...state};
     earlyFlags(q);
     if(!q.repStage)open(q);
-    if(!hasKMP(state))q.banned=1;
+    const founded=hasKMP(state);
     const second=year===1922;
     const w=cap(q.workers)-7,p=cap(q.peasants)-4,l=cap(q.legitimacy)-5,o=cap(q.order)-4;
     const unity=Math.round(q.unity-6)-4*split(q);
-    const k=q.banned?0:cap(q.kmp);
+    const k=founded?cap(q.kmp):0;
+    const banBacklash=q.banned?Math.min(6,k):0;
     const record=second?(q.repTrust-2)*2-q.repDebt-(q.cabinet&&q.cabinet!==6?2:0):0;
     const trust=record+unity+(q.mayPolicy===1?2:0)-(q.szeged_deal?3:0);
     const mills=8+7*q.hours+(q.massMeetings?3:0)+(second&&q.strikeLaw===1?3:0);
     const farms=4+3*q.ruralBranch+3*q.ruralPact+(q.land===1?2:0);
     const towns=9+7*q.franchise+(q.entente>=6?4:0)+(second&&q.constitutionBill===1?3:0);
-    const factory=clamp(52+3*w+2*o+2*trust-3*k+5*q.hours+(q.mayPolicy===3?6:0)+(campaign===1?mills:0),12,86);
-    const village=clamp(10+2*p+(q.land===1?9:q.land===2?-5:0)+4*q.ruralBranch+3*q.ruralPact+trust+(campaign===2?farms:0),4,67);
+    const factory=extra=>clamp(52+3*w+2*o+2*trust-(q.banned?banBacklash:3*k)+5*q.hours+(q.mayPolicy===3?6:0)+(campaign===1?mills+extra:0),12,86);
+    const village=extra=>clamp(10+2*p+(q.land===1?9:q.land===2?-5:0)+4*q.ruralBranch+3*q.ruralPact+trust+(campaign===2?farms+extra:0),4,67);
     const town=clamp(19-(q.augustTreaty?(second?3:6):0)+2*l+2*o+3*q.franchise+trust+(q.mayPolicy===2?-4:0)+(q.army>=7?2:0)+(campaign===3?towns:0),6,72);
-    const weights=second&&q.rolls===2?[23,54,23]:[30,48,22];
-    const across=Array(6).fill(0),districts=[];
-    function district(i,share,others){
-      const seats=allocate(others,1000-10*share);
-      districts[i]=[share*10,...seats];
-      districts[i].forEach((v,j)=>across[j]+=weights[i]*v);
-    }
+    const restricted=second&&q.rolls===2;
+    const layoffs=q.strikeLaw===2;
+    const hiring=q.strikeLaw===1;
+    const jobsSaved=q.strikeLaw===3||q.strikeLaw===5;
+    const building=q.publicHousing===1;
+    const placingWorkers=building&&q.cabinet===7&&!q.laborOurs;
+    const publicJobs=q.publicWorks&&!second;
+    const jobless=clamp((second?5:7)+(layoffs?4:hiring?-2:jobsSaved?-1:0)-(publicJobs?2:0)-(placingWorkers?2:building?1:0)+(o<0?2:0)-(restricted?2:0),2,12);
+    const landless=(restricted?19:22)-(q.land===1?5:0);
+    const weights=restricted?[23-jobless,10,13,54-landless,landless,jobless]:
+      [30-jobless,10,12,48-landless,landless,jobless];
     const conservatives=Math.max(5,22-o-l+(q.szeged_deal?9:0)+(q.banned?4:0));
-    const red=q.banned?0:Math.max(2,4*k+(q.left_out?10:0));
-    district(0,factory,[3,9,11,conservatives/2,red]);
-    district(1,village,[46+(q.land===0?8:0),14,5,conservatives,red/6]);
-    district(2,town,[10,20+(q.smuts===1?6:0),17+q.franchise*3,conservatives,red/3]);
-    const votes=allocate(across,1000),seats=allocate(across,200);
-    return {votes,seats,districts,areas:[factory,village,town]};
+    const red=!founded||q.banned?0:Math.max(2,4*k+(q.left_out?10:0));
+    const credit=q.landBill===3, union=q.landBill===4, seed=q.landBill===6;
+    const labor=layoffs?-5:q.hours?3:0;
+    const tenantVote=q.publicHousing===2?-5:building||q.publicHousing===4?3:q.publicHousing===3?2:0;
+    const farmJobs=building&&q.cabinet===4&&!q.agricultureOurs;
+    const pledge=q.landPromise&&q.landBill?(q.land===1?2:q.landPromiseOpposition?-2:-6):0;
+    const farmUnion=union?7:seed?3:0;
+    const sectors=[];
+    function group(share,others){
+      const ours=clamp(Math.round(share),1,94)*10;
+      sectors.push([ours,...allocate(others,1000-ours)]);
+    }
+    group(factory(2)+2+labor+tenantVote,[2,8,11,conservatives/2,red*1.15]);
+    group(factory(-5)-6+o+tenantVote+(q.publicHousing===5?6:0)+(q.strikeLaw===4?5:0),[5,14,10,conservatives*.7,red*.6]);
+    group(village(4)+pledge+7+3*q.ruralBranch+farmUnion+(q.land===2?14:0)-(q.ruralPact?3:0),
+      [25,12,6,conservatives*.8,red*.4]);
+    group(village(-3)+pledge-6-2*q.ruralBranch+(credit?6:0)+(farmJobs?4:0)+(q.ruralPact?3:0)+(q.land===1?3:0)-(q.land===2?5:0),
+      [63,16,4,conservatives,red*.04]);
+    group(town-2+o-(second?q.repDebt:0)+(q.publicHousing===2?2:0),[13,22,11,conservatives*1.2,red*.2]);
+    group(town+2+l+tenantVote+(q.constitutionBill===1?3:0),[6,20+(q.smuts===1?8:0),24+q.franchise*4,conservatives*.8,red*.4]);
+    const relief=(q.publicWorks?(second?2:5):0)+(q.unionRelief?(second?2:5):0)
+      +(q.strikeLaw===5?8:hiring?5:layoffs?-9:q.strikeLaw===3?3:q.strikeLaw===4?4:0)
+      +(placingWorkers?6:building?3:0)+tenantVote;
+    group(32+w+trust+relief+(campaign===1?3:0)-(q.banned?banBacklash:k),[3,8,7,conservatives,red*1.7]);
+    const workers=allocate(names.map((_,i)=>sectors[0][i]*3+sectors[1][i]),1000);
+    const groups=[workers,sectors[5],sectors[4],sectors[3],sectors[2],sectors[6]];
+    const across=names.map((_,i)=>groups.reduce((sum,row,g)=>sum+weights[g]*row[i],0));
+    return {votes:allocate(across,1000),seats:allocate(across,200),groups};
   }
   function checkPact(q,seats){
     q.redSeats=seats[0]+seats[5];
@@ -112,18 +141,26 @@ window.Ballot = (() => {
   }
   function restore(state){
     const q=state.qualities;
+    if(q.sponsor==null)q.sponsor=0;
+    if(q.cabinet&&q.cabinet!==6&&!q.portfolios){
+      distribute(q,q.cabinet,partners[q.cabinet].filter(i=>q[offices[i][0]+'Ours']));
+    }
     if(q.repStage&&q.laborOurs==null)distribute(q,q.cabinet);
     if(state.sceneId==='assembly_vote'&&q.redBlock==null&&q.returns){
       checkPact(q,JSON.parse(q.returns).seats);
     }
   }
+  function clearTalks(q){
+    leaveTalks(q);q.pledges='[]';q.sponsor=0;q.lastSponsor=0;q.billAnswer=0;q.billFailed=0;q.rollSplit=0;q.portfolios='';
+  }
   function count(q,year,campaign){
-    const {votes,seats,areas}=forecast(q,year,campaign);
+    clearTalks(q);
+    const {votes,seats,groups}=forecast(q,year,campaign);
     const second=year===1922;
     const previous=second?JSON.parse(q.returns):null;
     q.pollOpen=0;q.pollYear=year;q.campaign=campaign;q.repStage=second?7:2;
     checkPact(q,seats);
-    q.returns=JSON.stringify({votes,seats,areas,prior:previous?.votes??null,priorSeats:previous?.seats??null});
+    q.returns=JSON.stringify({votes,seats,groups,demographicVersion:2,prior:previous?.votes??null,priorSeats:previous?.seats??null});
     q.radicalRefusal=Number(q.rolls===2);
     q.karolyiRefusal=Number(!!q.szeged_deal);
     q.rightSeats=seats[1]+seats[4];
@@ -144,21 +181,179 @@ window.Ballot = (() => {
   };
   function distribute(q,id,kept=[]){
     const allies=partners[id]||[];
+    const owners=posts.map(()=>0);
+    for(const i of allies)owners[first[i]+(kept.includes(i)?4:0)]=i;
+    q.foreignPartner=Number(owners[1]===2);q.interiorPartner=Number(owners[2]===3);
+    q.portfolios=id&&id!==6?JSON.stringify(owners):'';
     for(const [key,[office]] of Object.entries(offices)){
       const i=Number(key);
       q[office+'Ours']=Number(!!id&&id!==6&&(!allies.includes(i)||kept.includes(i)));
     }
   }
-  function bargain(q,keep){
-    const id=q.talks;
-    const kept=partners[id].filter(i=>keep==='all'||keep===offices[i][0]);
+  const posts=['Agriculture','Foreign Affairs','Interior','Labor','Trade','Justice','Education','Health'];
+  const first={1:0,2:1,3:2,5:3};
+  const bills={
+    1:[
+      ['Farm debts','Szabó wants the county banks to wait until harvest before collecting debts. The treasury would cover the interest.','The banks put off the sales. We have to borrow to pay the interest.','Only farms facing a forced sale qualify. The county clerks have a queue outside their door.'],
+      ['The grain tax','The Smallholders want the grain tax cut in half. The city bakeries buy flour with the proceeds.','The villages send us letters of thanks. Bread costs more in Budapest.','We exempt the smallest farms. The mills pay the difference.']],
+    2:[
+      ['The blockade','Károlyi wants the Allies to inspect our arms depots in exchange for coal. The garrison objects.','Coal trains arrive from the west. Two colonels refuse to let the inspectors in.','The Allies may inspect the freight yards. We pay for the first train in cash.'],
+      ['The customs bill','Károlyi wants to lift duties on Austrian machinery. The men who build engines in Budapest have asked us to oppose him.','The mills order new engines from Vienna. The machine shops cut a shift.','We lift the duty on spare parts alone. The customs office needs more clerks.']],
+    3:[
+      ['The county police','Jászi wants elected county boards to hear complaints against the police. Several prefects threaten to resign.','The first hearings draw a crowd. Two prefects hand in their resignations.','The boards can hear complaints. The minister keeps the power to dismiss an officer.'],
+      ['The village schools','Jászi asks the Assembly to pay for schoolbooks in the languages the children speak at home. The treasury has refused him twice.','The printers take on extra hands to fill the orders. We borrow to pay them.','The first books go to the youngest pupils. The other classes have to wait.']],
+    5:[
+      ['Factory committees','The KMP wants an elected committee in every factory to approve dismissals. The employers threaten to close their works.','The committees put the dismissed men back on the payroll. Some firms stop taking orders.','A committee can delay a dismissal for a fortnight. The unions must find work for the men in the meantime.'],
+      ['Coal for the unemployed','The KMP wants the city to give free coal to every family out of work. The railways would have to release part of their winter stock.','The relief offices issue coal tickets. We buy more fuel for the railways on credit.','The city supplies the kitchens run by the unions. The men on relief take their dinners there.']]
+  };
+  const speakers={1:'Szabó',2:'Károlyi',3:'Jászi',5:'The KMP'};
+  const billFor=(q,i)=>bills[i][Number(q.pollYear===1922)];
+  const countPosts=(owners,i)=>owners.filter(x=>x===i).length;
+  const assigned=q=>q.portfolios?JSON.parse(q.portfolios):[];
+  function shares(q){
+    const ids=[0,...partners[q.talks]],seats=JSON.parse(q.returns).seats;
+    const n=allocate(ids.map(i=>seats[i]),posts.length);
+    for(let j=0;j<n.length;j++)if(!n[j]){n[n.indexOf(Math.max(...n))]--;n[j]++;}
+    return Object.fromEntries(ids.map((i,j)=>[i,n[j]]));
+  }
+  function proposal(q){
+    if(q.draft)return JSON.parse(q.draft);
+    const quota=shares(q),owners=posts.map(()=>0);
+    for(const i of partners[q.talks])owners[first[i]]=i;
+    for(const i of partners[q.talks]){
+      for(const k of [first[i]+4,4,5,6,7,0,1,2,3]){
+        if(countPosts(owners,i)>=quota[i])break;
+        if(!owners[k])owners[k]=i;
+      }
+    }
+    return owners;
+  }
+  function response(q){
+    const owners=proposal(q),quota=shares(q),scores=relations(q);
+    const requests=[],promises=[];let ok=owners.includes(0);
+    if(!owners.includes(0))requests.push('Our executive refuses to join a cabinet without a ministry.');
+    for(const i of partners[q.talks]){
+      const n=countPosts(owners,i),missing=quota[i]-n,key=posts[first[i]],kept=owners[first[i]]!==i;
+      const loss=missing+Number(kept);
+      if(!n||loss>1||(loss===1&&scores[i]<0)){
+        ok=false;requests.push(speakers[i]+' insists on '+(quota[i]===1?'one ministry':quota[i]+' ministries')+', including '+key+'.');
+      }else if(loss===1){
+        promises.push(i);
+        requests.push(speakers[i]+' will sign if we support the bill on '+billFor(q,i)[0].toLowerCase()+'.');
+      }else requests.push(speakers[i]+' accepts our offer.');
+    }
+    return {owners,requests,promises,ok};
+  }
+  function submit(q){
+    const offer=response(q);
+    q.draft=JSON.stringify(offer.owners);
+    q.offerStatus=offer.ok?(offer.promises.length?2:1):0;
+  }
+  function leaveTalks(q){q.draft='';q.talks=0;q.offerStatus=0;}
+  function bargain(q){
+    const {owners,promises,ok}=response(q);
+    if(!ok)throw Error('Cabinet offer refused');
+    const id=q.talks,quota=shares(q);
     for(const i of partners[id]){
       const key=offices[i][0]+'Deal';
-      const old=q[key]||0;
-      if(kept.includes(i)&&old<0)q.repTrust--;
-      q[key]=clamp(old+(kept.includes(i)?-2:1),-4,2);
+      const loss=owners[first[i]]!==i;
+      q[key]=clamp((q[key]||0)+(loss?-2:countPosts(owners,i)<quota[i]?-1:1),-4,2);
     }
-    form(q,id,kept);
+    leaveTalks(q);
+    form(q,id);
+    assignPosts(q,owners);
+    q.pledges=JSON.stringify(promises);
+    q.sponsor=partners[id][0];
+  }
+  function assignPosts(q,owners){
+    q.foreignPartner=Number(owners[1]===2);q.interiorPartner=Number(owners[2]===3);
+    q.portfolios=JSON.stringify(owners);
+    for(const [i,[key]] of Object.entries(offices))q[key+'Ours']=Number(owners[first[i]]===0);
+  }
+  function withdraw(q,i){
+    const seats=JSON.parse(q.returns).seats;
+    if(q.cabinetSeats-seats[i]<101){losePartner(q);return;}
+    q.cabinetSeats-=seats[i];q.repTrust--;
+    const remaining=partners[q.cabinet].filter(p=>p!==i);
+    q.cabinet=remaining.length?(remaining[0]===2?3:2):1;
+    const owners=assigned(q).map(p=>p===i?0:p);
+    assignPosts(q,owners);
+  }
+  function decideBill(q,answer){
+    const i=q.sponsor,year=q.pollYear,deal=offices[i][0]+'Deal';
+    const pledged=JSON.parse(q.pledges).includes(i),next=partners[q.cabinet][1];
+    const full=answer===1;q.billFailed=0;
+    q[deal]=clamp(q[deal]+(full?1:answer===2?-1:-2),-4,2);
+    if(answer===3){
+      q.repTrust--;q.left_dissent+=i===5?6:0;
+      if(pledged){
+        withdraw(q,i);
+        q.billFailed=1;
+      }
+    }else{
+      const cheap=assigned(q)[first[i]+4]===i;
+      if(!full&&!cheap)q.order--;
+      if(i===1){q.peasants+=full?2:1;if(full){if(year===1919)q.repDebt++;else q.workers-=2;}}
+      if(i===2){q.entente+=full?2:1;if(year===1919){if(full){q.repSafety--;q.order++;}else q.repDebt++;}else if(full){q.workers-=2;q.order++;}}
+      if(i===3){q.legitimacy+=full?2:1;if(full){if(year===1919)q.repSafety--;else{q.repDebt++;q.workers++;}}}
+      if(i===5){q.workers+=full?2:1;q.kmp++;if(full){if(year===1919)q.order-=2;else q.repDebt++;}}
+    }
+    q.lastSponsor=i;q.billAnswer=answer;
+    q.sponsor=next&&next!==i&&partners[q.cabinet].includes(next)?next:0;
+    Caucus.settle(q);
+  }
+  function cabinetView(q,id,el,list){
+    const box=$('<section class="cabinet-talks">').insertBefore(list);
+    const line=t=>$('<p>').text(t).appendTo(box);
+    const label=t=>$('<strong>').text(t).appendTo(box);
+    if(id==='assembly_vote.talks_table'||id==='assembly_vote.reply'){
+      const ids=[0,...partners[q.talks]],quota=shares(q),seats=JSON.parse(q.returns).seats;
+      const owners=proposal(q);
+      if(id==='assembly_vote.reply'){
+        for(const msg of response(q).requests)line(msg);
+        for(const i of ids)line(names[i]+': '+posts.filter((_,k)=>owners[k]===i).join(', '));
+        return;
+      }
+      for(const i of ids.slice(1)){
+        const n=quota[i];
+        line(speakers[i]+' asks for '+(n===1?'one ministry':n+' ministries')+', including '+posts[first[i]]+'.');
+        line(billFor(q,i)[1]);
+      }
+      const tally=$('<div class="cabinet-share">').appendTo(box);
+      const update=()=>tally.text(ids.map(i=>names[i]+' ('+seats[i]+' seats): '+countPosts(owners,i)+' of 8').join(' · '));
+      update();
+      posts.forEach((post,k)=>{
+        const row=$('<label>').appendTo(box);
+        $('<span>').text(post).appendTo(row);
+        const menu=$('<select>').appendTo(row);
+        for(const i of ids)menu.append($('<option>').val(i).text(names[i]));
+        const claimant=ids.slice(1).find(i=>first[i]===k);
+        const note=claimant? $('<small class="portfolio-note" aria-live="polite">').appendTo(row):null;
+        function priority(){
+          if(!note)return;
+          const refused=owners[k]!==claimant;
+          const partner=claimant===2?'Independence Party':names[claimant];
+          note.toggleClass('at-risk',refused).text(refused
+            ? 'Signing this deal will hurt our relations with the '+partner+'.'
+            : 'The '+partner+' '+(claimant===2||claimant===5?'wants':'want')+' this post above all others.');
+        }
+        menu.val(owners[k]).on('change',()=>{owners[k]=Number(menu.val());q.draft=JSON.stringify(owners);update();priority()});
+        priority();
+      });
+    }else if(id==='assembly_vote.ministry'){
+      if(q.cabinet!==6){
+        label('Ministries');
+        for(const i of [0,...partners[q.cabinet]])line(names[i]+': '+posts.filter((_,k)=>assigned(q)[k]===i).join(', '));
+      }
+    }else if(id==='assembly_vote.partner_bill'){
+      const i=q.sponsor,bill=billFor(q,i);
+      label(bill[0]);line(bill[1]);
+      if(JSON.parse(q.pledges).includes(i))line('We promised our votes in the cabinet talks. Our partners will call a vote of confidence if we oppose the bill.');
+      else if(assigned(q)[first[i]+4]===i)line(['','The trade minister offers us the county offices to check the farm registers.','The justice minister has a narrower draft ready.','The education minister offers the use of the district offices.','','The health minister can put the union clinics at our disposal.'][i]);
+    }else if(id==='assembly_vote.bill_result'){
+      line(q.billAnswer===3?'Our deputies vote against the bill. '+speakers[q.lastSponsor]+' calls for a cabinet meeting.':billFor(q,q.lastSponsor)[q.billAnswer+1]);
+      if(q.billFailed)line(q.cabinet===6?'We lose the confidence vote. Our ministers resign.':'The sponsors leave the cabinet. We still have a majority.');
+    }
   }
   function form(q,id,kept=[]){
     q.talks=0;
@@ -181,8 +376,8 @@ window.Ballot = (() => {
     if(inOffice){
       if(q.cabinet===4&&!q.agricultureOurs&&((stage===4&&[1,3].includes(choice))||(stage===8&&choice===1)))q.repTrust++;
       if(q.cabinet===7&&!q.laborOurs&&choice===1&&(stage===5||stage===8))q.order++;
-      if(!q.foreignOurs&&((stage===3&&choice===3)||(stage===9&&choice===3)))q.repSafety++;
-      if(!q.interiorOurs&&((stage===6&&choice===1)||(stage===9&&choice===1)))q.repTrust++;
+      if(assigned(q)[1]===2&&((stage===3&&choice===3)||(stage===9&&choice===3)))q.repSafety++;
+      if(assigned(q)[2]===3&&((stage===6&&choice===1)||(stage===9&&choice===1)))q.repTrust++;
     }
     q.repStage=stage;
     if(q.cabinet===7&&choice===2&&[3,5,6,8].includes(stage)){
@@ -192,7 +387,7 @@ window.Ballot = (() => {
     }
     if(stage===10){
       q.constitutionBill=choice;
-      if(choice===1){q.legitimacy++;q.franchise=1;q.repTrust++;q.repSafety--;}
+      if(choice===1){q.legitimacy++;q.repTrust++;q.repSafety--;}
       if(choice===2){q.repSafety++;q.workers--;q.right_dissent-=4;q.left_dissent+=7;}
       if(choice===3){q.workers++;q.legitimacy--;q.repTrust++;q.center_dissent-=5;}
     }
@@ -207,6 +402,7 @@ window.Ballot = (() => {
     }
     if(stage===4){
       q.landBill=choice;
+      q.landPromiseOpposition=Number(!inOffice);
       if(choice===1){q.land=1;q.peasants+=3;q.repDebt++;q.workers--;}
       if(choice===2){q.land=2;q.workers+=2;q.peasants-=2;q.order++;
         if(q.cabinet===4)losePartner(q);}
@@ -217,7 +413,7 @@ window.Ballot = (() => {
     }
     if(stage===5){
       q.strikeLaw=choice;
-      if(choice===1){q.workers+=3;q.hours=1;q.repDebt++;q.order--;}
+      if(choice===1){q.workers+=3;q.repDebt++;q.order--;}
       if(choice===2){q.workers-=2;q.order+=2;q.repDebt=Math.max(0,q.repDebt-1);q.kmp+=2;}
       if(choice===3){q.workers++;q.order--;q.kmp--;q.center_dissent-=5;}
       if(choice===4){q.workers+=2;q.order-=2;q.repTrust++;}
@@ -229,7 +425,7 @@ window.Ballot = (() => {
       if(choice===4){q.legitimacy++;q.franchise=1;q.workers++;q.repDebt++;q.repTrust++;}
       if(choice===1){q.legitimacy+=2;q.banned=0;q.kmp++;q.repTrust++;}
       if(choice===2){q.repSafety++;q.legitimacy-=2;q.workers--;q.repTrust--;
-        if(q.cabinet===2||q.cabinet===5)losePartner(q);}
+        if(q.cabinet===2||q.cabinet===5){q.rollSplit=1;withdraw(q,3);}}
       if(choice===3){q.franchise=1;q.workers++;q.legitimacy++;q.order--;}
     }
     if(stage===8){
@@ -277,6 +473,12 @@ window.Ballot = (() => {
   }
   function showResults(state,opts){
     const q=state.qualities,id=state.sceneId;
+    if(id&&id.startsWith('assembly_vote.')){
+      const el=$('#content'),list=el.find('ul.choices').last();
+      el.find('.cabinet-talks').remove();
+      if(list.length)cabinetView(q,id,el,list);
+      return;
+    }
     if(id!=='assembly_vote'&&id!=='june_congress')return;
     const council=id==='june_congress';
     const el=$('#content'),heading=el.find('h1').first(),list=el.find('ul.choices').last();
@@ -376,23 +578,32 @@ window.Ballot = (() => {
       el.append($('<p>').append(party(i),document.createTextNode(': '+text)));
     }
   }
-  function polls(q,el){
-    const year=q.pollYear===1919?1922:1919;
-    const {votes,districts}=forecast(q,year);
-    const parties=order.filter(i=>i!==5||hasKMP(q));
-    el.append('<h1>Voting intentions</h1><p>Estimated vote today</p>');
-    const table=$('<table class="poll-table"><tbody></tbody></table>').appendTo(el);
+  const voters=['Workers','New Middle Class','Petty Bourgeoisie','Rural','Landless Peasants','Unemployed'];
+  const ink=['#b20f17','#356b32','#286497','#876305','#28231f','#760006'];
+  const brief=['MSZDP','Smallholders','Independence','Radicals','Christians','KMP'];
+  function returnsList(el,votes,parties){
     for(const i of parties){
-      const row=$('<tr>').appendTo(table.find('tbody'));
-      row.append($('<td>').append($('<i class="ballot-color" aria-hidden="true">').css('background',colours[i]),party(i)),
-        $('<td>').text(i===5&&barred(q)?'banned':(votes[i]/10).toFixed(1)+'%'));
+      const value=(votes[i]/10).toFixed(1)+'%';
+      el.append($('<p class="party-result">').append(
+        $('<strong>').text(names[i]+': ').css('color',ink[i]).attr('title',partyNotes[i]),document.createTextNode(value)));
     }
-    el.append('<h1>By district</h1>');
-    districts.forEach((values,index)=>{
-      const p=$('<p>').appendTo(el);
-      p.append($('<strong>').text(['Industrial districts','Villages','Other towns'][index]),'<br>');
-      p.append(document.createTextNode(parties.filter(i=>i!==5||!barred(q)).map(i=>names[i]+': '+values[i]/10+'%').join(', ')));
+  }
+  function breakdown(el,groups,parties){
+    el.append('<p><strong>Detailed results for each demographic</strong></p>');
+    groups.forEach((values,g)=>{
+      const p=$('<p class="voter-group">').appendTo(el);
+      p.text(voters[g]+': ');
+      p.append(document.createTextNode(parties.map(i=>brief[i]+' '+values[i]/10+'%').join(', ')));
     });
+  }
+  function polls(q,el){
+    const year=q.pollYear?1922:1919;
+    const {votes,groups}=forecast(q,year);
+    const parties=order.filter(i=>i!==5||hasKMP(q)&&!barred(q));
+    el.append('<h1>Projected results</h1><p>If we voted today</p>');
+    returnsList(el,votes,parties);
+    if(hasKMP(q)&&barred(q))el.append('<p>The KMP is banned.</p>');
+    breakdown(el,groups,parties);
   }
   function panel(q,tab,el){
     if(tab==='Politics'){politics(q,el);return false;}
@@ -419,13 +630,10 @@ window.Ballot = (() => {
         line('Coalition dissent: '+['very low','low','medium','high','very high'][clamp(2-weakest+strain,0,4)]);
       }
       line('Internal dissent: '+window.dendryUI.dendryEngine._getQDisplay(q.dissent_percent,'dissent'));
-      if(!q.repEnd&&partners[q.cabinet]?.length){
+      if(!q.repEnd&&q.cabinet&&q.cabinet!==6){
         head('Ministries');
-        for(const i of partners[q.cabinet]){
-          const [key,wanted,other]=offices[i];
-          line(names[i]+': '+(q[key+'Ours']?other:wanted));
-        }
-        line('MSZDP: '+Object.values(offices).filter(([key])=>q[key+'Ours']).map(([,name])=>name).join(', '));
+        const owners=assigned(q);
+        for(const i of [0,...partners[q.cabinet]])line(names[i]+': '+posts.filter((_,k)=>owners[k]===i).join(', '));
       }
       if(q.pollYear){
         head('Assembly');
@@ -446,21 +654,7 @@ window.Ballot = (() => {
       line('Army loyalty: '+(q.repSafety>=3?'firm':q.repSafety>=1?'uncertain':'poor'));
       return true;
     }
-    if(tab!=='Assembly')return false;
-    const t=JSON.parse(q.returns);
-    head(q.pollYear+' election');
-    const bar=$('<div class="seat-bar">').appendTo(el);
-    t.seats.forEach((v,i)=>bar.append($('<span>').css({width:v/2+'%',background:colours[i]})));
-    const table=$('<table class="poll-table"><thead><tr><th>Party</th><th>Vote</th><th>Seats</th></tr></thead><tbody></tbody></table>').appendTo(el);
-    names.forEach((name,i)=>{
-      const tr=$('<tr>').appendTo(table.find('tbody'));
-      for(const cell of [name,(t.votes[i]/10).toFixed(1)+'%',t.seats[i]])tr.append($('<td>').text(cell));
-    });
-    line('Majority: 101 of 200 seats.');
-    head('MSZDP vote');
-    ['Industrial districts','Villages','Other towns'].forEach((name,i)=>line(name+': '+t.areas[i]+'%'));
-    if(q.pollYear===1922)line('In 1919: '+q.firstVotes+'% ('+q.firstSeats+' seats).');
-    return true;
+    return false;
   }
-  return {reset,local,congress,chair,open,count,form,bargain,policy,panel,showResults,forecast,merged,restore};
+  return {reset,local,congress,chair,open,count,form,bargain,submit,leaveTalks,decideBill,policy,panel,showResults,forecast,merged,restore};
 })();

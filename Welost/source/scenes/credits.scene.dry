@@ -4,17 +4,29 @@ new-page: true
 = Credits
 
 - @picture_credits: Picture & Music Credits
-- @game_credits: Game credits
+- @game_credits: Game Credits & Updates
 - @start_menu: Back
 
 @game_credits
 new-page: true
 
-= Game credits
+= Game Credits & Updates
 
 **AI used in the mod's development**
 
-Thanks to the players who reported these issues.
+**Version 0.1**
+
+Polls now show how six groups vote. We’ve moved the seat count to Main.
+
+You can divide eight ministries between the parties. Coalition partners bring their own bills to the Assembly.
+
+The villages remember what you promised at the Peasant Congress.
+
+Fixed a few events after the Vix Note and some cards that kept coming back.
+
+Added nine songs. You can skip tracks or drag them into a new order.
+
+Fixed the western border on the map before the 1921 handover. Thanks to u/Avec-Tu-Parlent for spotting it!
 
 **hotfix 3 social democracy way smuts problem**
 

@@ -6,7 +6,7 @@ is-card: true
 tags: party_affairs
 frequency: 100
 max-visits: 1
-view-if: step >= 6
+view-if: trade_union_gov = 0 and step >= 6
 
 = Union Cadres
 
@@ -17,6 +17,7 @@ If the government collapses, someone will have to run the cities, the railways a
 - @easy_discard
 
 @prepare
+view-if: trade_union_gov = 0
 on-arrival: actions_left -= 1; trade_union_gov = 1; center_dissent -= 5; center_strength += 2; left_dissent += 2
 
 We have asked union leaders to list the people who could run the railways, the post office and the food stores if the government collapses.

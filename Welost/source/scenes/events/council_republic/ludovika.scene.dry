@@ -31,6 +31,7 @@ The unions secure an amnesty for many of the prisoners. Some of the men who put 
 - @work: Continue
 
 @prepare_tu
+view-if: trade_union_gov = 0
 choose-if: center_strength >= 25
 unavailable-subtitle: The Center lacks the support to carry this motion.
 on-arrival: center_strength += 5; trade_union_gov = 1; kmp -= 1; center_dissent -= 5; center_strength += 2; left_dissent += 2

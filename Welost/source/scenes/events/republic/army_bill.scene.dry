@@ -48,7 +48,7 @@ The National Army takes over the southern garrisons. Several of our branch secre
 @inquiry
 on-arrival: {! window.Ballot.policy(Q,3,3); !}
 
-The hearings run on for weeks. Three railwaymen identify an officer who had them beaten at Szeged. His appointment is held up. [? if foreignOurs = 0 and cabinet != 6 : Károlyi obtains copies of the French reports on the other officers. ?]
+The hearings run on for weeks. Three railwaymen identify an officer who had them beaten at Szeged. His appointment is held up. [? if foreignPartner = 1 : Károlyi obtains copies of the French reports on the other officers. ?]
 
 - @tenancy: Continue
 
