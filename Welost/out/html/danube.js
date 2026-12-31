@@ -992,7 +992,7 @@ function countries(q){
  const group=members(q).length>0;
  let out='<g stroke-linejoin="round" class="territories">';
  for(const [k,boundary] of Object.entries(borders)){
-  if(k==='tr'&&(integrated(q,k)||q.trRomania))continue;
+  if(integrated(q,k)||k==='tr'&&q.trRomania)continue;
   const joined=k==='hu'&&integrated(q,'tr');
   const contours=q.partition?splitBorders.north:q.partium===1?splitBorders.towns:q.partium===2?splitBorders.arad:{};
   const outline=joined?unitedBorder:k==='ro'&&q.trRomania?splitBorders.romania:contours[k]||boundary;
