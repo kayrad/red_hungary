@@ -289,6 +289,16 @@ blockquote + blockquote.attribution {
 .save_info {
     min-width: 10em;
 }
+@media (max-width: 540px) {
+  #saves_table {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 1em auto;
+    background: #323232;
+  }
+  #saves_table .save_info { min-width: 0; overflow-wrap: anywhere; }
+  #import_save { display: block; max-width: 85vw; }
+}
 .background {
     position: fixed;
     width: 100%;
@@ -540,7 +550,20 @@ main.reading #content,main.reading #dispatch,#library[hidden]{display:none!impor
 #content .card-caption { cursor:pointer }
 #content .card-caption:hover { color:#900; text-decoration:underline }
 #content .unavailable-card .card-caption { cursor:default; color:inherit; text-decoration:none }
-#content .card-tooltip { pointer-events: none; }
+#content .card-tooltip {
+  pointer-events: none;
+  display: none;
+}
+#content a.card:is(:hover,:focus) .card-tooltip { display: block; }
+@media (max-width: 700px) {
+  #content .card-tooltip {
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    box-sizing: border-box;
+    width: 140px;
+  }
+}
 
 /* Brück & Sohn, Budapest (1903). CC0. */
 .background{background-color:transparent}
