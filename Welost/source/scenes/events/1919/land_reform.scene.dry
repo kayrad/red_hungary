@@ -17,8 +17,7 @@ Károlyi has said that he will divide his own estate at Kápolna. The government
 @distribute
 on-arrival: center_strength += 5; peasants += 3; workers -= 1; land = 1; left_dissent += 6; center_dissent += 2
 
-Peasants who have never been to a party meeting come to our offices to register for a plot. Some of our comrades in the factories doubt that the new landowners will ever vote for socialism.
-
+Peasants who have never been to a party meeting line up at our offices for a plot. In the factories, comrades warn that these new smallholders will care more about grain prices than socialism.
 - @work: Continue
 
 @coop
@@ -26,7 +25,7 @@ choose-if: left_strength >= 30
 unavailable-subtitle: The Left lacks the support to carry this motion.
 on-arrival: left_strength += 5; peasants -= 1; workers += 1; land = 2; right_dissent += 4; left_dissent -= 3
 
-The farm workers’ unions welcome our plan to keep the estates together as cooperatives and state farms. In the villages the peasants ask what became of the land Károlyi promised them.
+The farm workers’ unions welcome our plan to keep the estates together as cooperatives and state farms. In the villages, the peasants denounce us as new landlords and vow to withhold their grain.
 
 - @work: Continue
 
