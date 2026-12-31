@@ -1,5 +1,6 @@
 title: A party crisis
 new-page: true
+face-image: history/faction_crisis.jpg
 subtitle: The executive meets in emergency session
 on-arrival: {!
 var fs = ['right', 'center', 'left'];

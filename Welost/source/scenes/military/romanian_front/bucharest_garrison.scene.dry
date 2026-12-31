@@ -9,7 +9,7 @@
 # Story_6: Our officers have asked for troop trains. The depot has no engines to spare.
 #
 # Choice_1: Support the workers' congress in Bucharest.
-# Result_1: At roll call the soldiers elect delegates to the congress. That evening the congress proclaims the Romanian Socialist Republic.
+# Result_1: The Bucharest garrison sides with the unions. The congress proclaims a socialist republic, but the royal army still holds Iași.
 # Blocked_1: Romanian troops hold Predeal Pass.
 # Blocked_1_2: The Whites still hold the crossing at Szolnok.
 # Blocked_1_3: We have no contact with the Romanian strike committee.
@@ -17,6 +17,7 @@
 # Blocked_1_5: The congress insists on an elected council in Transylvania.
 # Blocked_1_6: The Romanian organizers need a newspaper of their own.
 # Blocked_1_7: The delegates need a union train or an escort from Soviet Ukraine.
+# Blocked_1_9: Too few of our unions will back the strike in Bucharest.
 # Blocked_1_8: The delegates object to our demands in Transylvania.
 #
 # Choice_2: Send troops from Cluj through Predeal to Bucharest.
@@ -24,7 +25,7 @@
 # Blocked_2: The road through Predeal is cut.
 # Blocked_2_2: The garrison in Cluj cannot spare the men.
 # Blocked_2_3: We need a base in Transylvania.
-# Blocked_2_4: We have no Romanian railwaymen to guide the army.
+# Blocked_2_4: We have no local guides for the advance.
 # Blocked_2_5: We need army trains or supplies from Soviet Ukraine.
 # Blocked_2_6: The Whites have cut the railway at Szolnok.
 #
@@ -67,6 +68,6 @@ go-to: romanian_fields if ro >= 2 and ended = 0; danube_route if ro < 2 or ended
 # Decision rules
 bill('August 1921',F,'ro','red-soldiers-advance-2',story.bucharest_garrison.Heading,
 d<2?story.bucharest_garrison.Story_7:tr<2||q.passBattle&&!q.passHeld?story.bucharest_garrison.Story:q.annexed?story.bucharest_garrison.Story_2:(story.bucharest_garrison.Story_3+' ')+(rail===2?story.bucharest_garrison.Story_4:rail===3||q.kitchens?story.bucharest_garrison.Story_5:story.bucharest_garrison.Story_6),
-opt(story.bucharest_garrison.Choice_1,{ro:3,grain:g-3,r:r-1},story.bucharest_garrison.Result_1,q.passBattle&&!q.passHeld?story.bucharest_garrison.Blocked_1:d<2?story.bucharest_garrison.Blocked_1_2:!ro?story.bucharest_garrison.Blocked_1_3:q.partition===2?story.bucharest_garrison.Blocked_1_4:tr!==3?story.bucharest_garrison.Blocked_1_5:!press?story.bucharest_garrison.Blocked_1_6:!link&&rail!==3?story.bucharest_garrison.Blocked_1_7:hostile?story.bucharest_garrison.Blocked_1_8:bread(3)||troops()),
+opt(story.bucharest_garrison.Choice_1,{ro:3,grain:g-3,r:r-1},story.bucharest_garrison.Result_1,q.passBattle&&!q.passHeld?story.bucharest_garrison.Blocked_1:d<2?story.bucharest_garrison.Blocked_1_2:!ro?story.bucharest_garrison.Blocked_1_3:q.partition===2?story.bucharest_garrison.Blocked_1_4:tr!==3?story.bucharest_garrison.Blocked_1_5:!press?story.bucharest_garrison.Blocked_1_6:!link&&rail!==3?story.bucharest_garrison.Blocked_1_7:hostile?story.bucharest_garrison.Blocked_1_8:v<4?story.bucharest_garrison.Blocked_1_9:bread(3)||troops()),
 opt(story.bucharest_garrison.Choice_2,{ro:2,r:r-4,grain:g-2},story.bucharest_garrison.Result_2,q.passBattle&&!q.passHeld?story.bucharest_garrison.Blocked_2:q.annexed&&r<6?story.bucharest_garrison.Blocked_2_2:tr<2?story.bucharest_garrison.Blocked_2_3:!ro?story.bucharest_garrison.Blocked_2_4:!link&&rail!==2?story.bucharest_garrison.Blocked_2_5:d<2?story.bucharest_garrison.Blocked_2_6:troops(4)||bread(2)),
 opt(story.bucharest_garrison.Choice_3,{ro:0,eastTruce:1,r:r+(d<2||tr<2||q.passBattle&&!q.passHeld?0:2),grain:g+1},story.bucharest_garrison.Result_3))

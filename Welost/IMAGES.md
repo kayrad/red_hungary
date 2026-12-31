@@ -164,3 +164,43 @@ The Second Aster Revolution - [Karolyi-discurso--outlawsdiary00tormuoft.jpg](htt
 
 - [Hungarian Parliament, Budapest, 1909](https://commons.wikimedia.org/wiki/File:19091228_budapest_parlament.jpg). Unknown photographer.
 - [Parliament in Budapest](https://commons.wikimedia.org/wiki/File:Parlamento-budapest--outlawsdiary00tormuoft.jpg). Erdelyi, Budapest. Reproduced in Cécile Tormay’s *An Outlaw’s Diary*.
+
+
+## Historical images bundled with the game
+
+- [trianon.jpg](https://commons.wikimedia.org/wiki/File:4-6-20%2C_signature_de_la_Paix_avec_la_Hongrie%2C_d%C3%A9part_des_d%C3%A9l%C3%A9gu%C3%A9s_hongrois_(sur_les_marches_du_perron)_-_btv1b530372651.jpg), Public domain, Wikimedia Commons.
+- [ratification.jpg](https://commons.wikimedia.org/wiki/File:Trianon_elleni_t%C3%BCntet%C3%A9s_a_V%C3%A1rosh%C3%A1za_el%C5%91tt._Fortepan_15609.jpg), FOTO:FORTEPAN / Fődi Gábor, 15609 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- [sopron.jpg](https://commons.wikimedia.org/wiki/File:Hungarians_Protest_Trianon%2C_Sopron%2C_1921.jpg), Public domain, Wikimedia Commons.
+- [army_bill.jpg](https://commons.wikimedia.org/wiki/File:Arrival_of_Horthy_1920-03.jpg), Public domain, Wikimedia Commons.
+- [tenancy.jpg](https://commons.wikimedia.org/wiki/File:Agriculture%2C_harvest%2C_sickle%2C_barefoot%2C_attire_Fortepan_95187.jpg), FOTO:FORTEPAN / Magyar Földrajzi Múzeum / Kerekes J. Zoltán, 95187 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- [constitution_vote.jpg](https://commons.wikimedia.org/wiki/File:Divald_orsz%C3%A1gh%C3%A1z_1905-27.jpg), Public domain, Wikimedia Commons.
+- [housing_bill.png](https://commons.wikimedia.org/wiki/File:G%C3%B6r%C3%B6g_utca_1920-as_%C3%A9vek.png), Public domain, Wikimedia Commons.
+- [short_time.jpg](https://commons.wikimedia.org/wiki/File:AEGV_steam_railcar_on_the_transfer_table_of_the_Ganz_factory_in_Budapest_in_1902%2C_(Alf%C3%B6ldi_Els%C5%91_Gazdas%C3%A1gi_Vas%C3%BAt%2C_760_mm_gauge).jpg), Public domain, Wikimedia Commons.
+- [oath.jpg](https://commons.wikimedia.org/wiki/File:Divald_orsz%C3%A1gh%C3%A1z-_1896-23.jpg), Public domain, Wikimedia Commons.
+- [parish_schools.jpg](https://commons.wikimedia.org/wiki/File:Colegiul_din_Zal%C4%83u_1910.jpg), Public domain, Wikimedia Commons.
+- [electoral_roll.jpg](https://commons.wikimedia.org/wiki/File:Klauz%C3%A1l_utca._Fortepan_14402.jpg), FOTO:FORTEPAN, 14402 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- [second_campaign.jpg](https://commons.wikimedia.org/wiki/File:Morelli_Guszt%C3%A1v_Orsz%C3%A1gh%C3%A1z_1900.jpg), Public domain, Wikimedia Commons.
+- [bethlen_list-pact.jpg](https://commons.wikimedia.org/wiki/File:Bethlen-korm%C3%A1ny_1921-8.JPG), Public domain, Wikimedia Commons.
+- [bethlen_list-separate.jpg](https://commons.wikimedia.org/wiki/File:Istv%C3%A1n_Betlen_portrait.jpg), Public domain, Wikimedia Commons.
+- [assembly_vote-ministry.jpg](https://commons.wikimedia.org/wiki/File:Hungarian_government_1921.jpg), Public domain, Wikimedia Commons.
+- [assembly_vote-partner_bill.jpg](https://commons.wikimedia.org/wiki/File:Orsz%C3%A1gh%C3%A1z_1896.jpg), Public domain, Wikimedia Commons.
+- [eastern_railway.jpg](https://commons.wikimedia.org/wiki/File:Hunedoara's_Vest_Station.jpg), Public domain, Wikimedia Commons.
+- [officers_petition.png](https://commons.wikimedia.org/wiki/File:Csapatszemle.PNG), Public domain, Wikimedia Commons.
+- [military_strike.jpeg](https://commons.wikimedia.org/wiki/File:Armoured_train_of_the_Hungarian_Red_Army_(1919).jpeg), Public domain, Wikimedia Commons.
+- [slovak_districts.jpg](https://commons.wikimedia.org/wiki/File:Hungarian_Red_Army_in_Kassa.jpg), Public domain, Wikimedia Commons.
+- [slovak_stoppage.gif](https://commons.wikimedia.org/wiki/File:Vyhl%C3%A1%C5%A1en%C3%AD_Slovensk%C3%A9_republiky_rad.gif), Public domain, Wikimedia Commons.
+- [local_election.jpg](https://commons.wikimedia.org/wiki/File:%C3%89ljen_a_prolet%C3%A1r_diktat%C3%BAra.jpg), Public domain, Wikimedia Commons.
+- [independence_split.jpg](https://commons.wikimedia.org/wiki/File:K%C3%A1rolyi_Mih%C3%A1ly_kiki%C3%A1lt%C3%A1sa.jpg), Public domain, Wikimedia Commons.
+- [bread_cards.jpg](https://commons.wikimedia.org/wiki/File:Kenyerjegy1917.jpg), Public domain, Wikimedia Commons.
+- [foremen.jpg](https://commons.wikimedia.org/wiki/File:Picture%2C_railway%2C_factory_Fortepan_14457.jpg), FOTO:FORTEPAN, 14457 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- [leadership_election.jpg](https://commons.wikimedia.org/wiki/File:Manifestaci%C3%B3nPorElConsejoNacionalYK%C3%A1rolyiEnBudapest19181027.jpg), Public domain, Wikimedia Commons.
+- [party_split.png](https://commons.wikimedia.org/wiki/File:B%C3%A9la-kun-discurso-kassa--outlawsdiary02tormuoft.png), Public domain, Wikimedia Commons.
+- [border_towns.jpg](https://commons.wikimedia.org/wiki/File:Kolozsv%C3%A1r_1910%2C_M%C3%A1ty%C3%A1s_kir%C3%A1ly_t%C3%A9r%2C_p%C3%A1ros_portr%C3%A9._Fortepan_3614.jpg), FOTO:FORTEPAN, 3614 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- [republic_end.jpg](https://commons.wikimedia.org/wiki/File:A_N%C3%A9pk%C3%B6zt%C3%A1rsas%C3%A1g_kiki%C3%A1lt%C3%A1sa_-_1918.11.16.jpg), Public domain, Wikimedia Commons.
+- [faction_crisis.jpg](https://commons.wikimedia.org/wiki/File:Magyar_Nemzeti_Tan%C3%A1cs_(1918._november).jpg), Public domain, Wikimedia Commons.
+- [voter_register.jpg](https://commons.wikimedia.org/wiki/File:R%C3%A1k%C3%B3czi_%C3%BAt%2C_1919._m%C3%A1jus_1-i_felvonul%C3%A1s._Fortepan_75873.jpg), FOTO:FORTEPAN / Péchy László, 75873 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- [revolution_endings-appeal.jpg](https://commons.wikimedia.org/wiki/File:P%C3%A1lyaudvar%2C_h%C3%A1tt%C3%A9rben_a_vasgy%C3%A1r._Fortepan_17641.jpg), FOTO:FORTEPAN / Schoch Frigyes, 17641 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- [revolution_endings-terms.jpg](https://commons.wikimedia.org/wiki/File:1919_-_Trenul_regimentar_al_Batalionului_II_din_Regimentul_15_Infanterie_-_Divizia_7_Infanterie_Budapesta.jpg), Public domain, Wikimedia Commons.
+- [revolution_endings-failed.jpg](https://commons.wikimedia.org/wiki/File:Hungarian-Romanian_War_of_1919_(National_Military_Museum_Collection)_02.jpg), Public domain, Wikimedia Commons.
+- [local_election-returns.jpg](https://commons.wikimedia.org/wiki/File:S%C3%A1ndor_Garbai_B%C3%A9la_Kun.jpg), Public domain, Wikimedia Commons.
+- [trianon-sign.jpg](https://commons.wikimedia.org/wiki/File:1920_J%C3%BAnius_4._Trianon.jpg), Public domain, Wikimedia Commons.

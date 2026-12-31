@@ -1,38 +1,62 @@
 # Scene ID: walkout
 title: A split in the party
 new-page: true
+face-image: history/party_split.png
 
 = A split in the party
 
-[? if fringe = 1 : The Right ?][? if fringe = 2 : The Center ?][? if fringe = 3 : The Left ?] says it has too few seats on the executive.
+[? if rebellion = 0 : Our minority delegates want more seats on the executive. ?][? if rebellion = 1 and fringe = 3 : Our comrades on the Left have called a strike. The freight yards in Budapest are at a standstill. ?][? if rebellion = 1 and fringe = 2 : Our union secretaries have stopped sending dues to the party office. ?][? if rebellion = 1 and fringe = 1 : Our Right has pulled its speakers out of the district meetings. ?]
 
-[? if fringe = 1 : Several district secretaries are ready to set up a separate reformist party. ?][? if fringe = 2 : The union secretaries threaten to leave and take their members’ dues with them. ?][? if fringe = 3 : The factory delegates are voting on whether to break away. ?]
+[? if rebellion = 1 and fringe = 3 and repBranch = 4 and officers = 2 : We let Horthy keep his officers. The railwaymen refuse to carry their troops. ?][? if rebellion = 1 and fringe = 3 and repBranch = 5 and strikeLaw = 2 : At Csepel our own shop stewards have posted the names of the men we voted to dismiss. ?][? if rebellion = 1 and fringe = 3 and repBranch = 6 and rolls = 2 : The pickets have brought the new electoral rolls. We can see where the clerks crossed out their names. ?][? if rebellion = 1 and fringe = 3 and repBranch = 8 and publicHousing = 2 : The men want us to bring back rent controls. ?][? if rebellion = 1 and fringe = 3 and danube = 1 and skStrike = 3 : Our crews refuse to take another battalion north. ?][? if rebellion = 1 and fringe = 3 and danube = 1 and skStrike != 3 and skRule = 1 : Our Slovak branches have sent us the county orders. They want to know when we voted to annex their country. ?][? if rebellion = 1 and fringe = 3 and danube = 1 and skStrike != 3 and skRule != 1 and rail = 2 : The crews want the officers out of the depots. ?]
+
+[? if hardBreak = 0 and fringe = 1 : Several district secretaries are ready to set up a separate reformist party. ?][? if hardBreak = 0 and fringe = 2 : The unions have called a vote on leaving the party. ?][? if hardBreak = 0 and fringe = 3 : Our factory branches are meeting to decide whether to stay in the party. ?]
+
+[? if hardBreak = 1 : Their delegates have voted to leave. We sent a new offer to the hall, but the meeting had already broken up. ?][? if rebellion = 1 and hardBreak = 0 and repBranch > 0 : To keep the branches open we would have to borrow money for wages. ?]
 
 - @seats: Guarantee them seats on the executive.
 - @recall: Let the branches elect a new executive.
 - @split: Accept their resignations.
 
 @seats
-choose-if: chapter != 2 or sd_influence > 1
-unavailable-subtitle: Our delegates have too little influence.
+choose-if: hardBreak = 0 and (chapter != 2 or sd_influence > 1)
+unavailable-subtitle: [? if hardBreak = 1 : The vote is final. ?][? if hardBreak = 0 : Our delegates have too little influence. ?]
 on-arrival: {! window.Caucus.reconcile(Q,'seats'); !}
 
-The delegates withdraw their resignations and take their seats.
+We have made room for their delegates on the executive. [? if rebellion = 1 and fringe = 3 : The first freight train left at six. ?][? if rebellion = 1 and repBranch > 0 : We have borrowed the money for the branches. ?]
 
-- @resume_party: Continue
+- @return: Continue
 
 @recall
-choose-if: workers > 1
-unavailable-subtitle: We have too little support among the workers.
+choose-if: hardBreak = 0 and workers > 1
+unavailable-subtitle: [? if hardBreak = 1 : They refuse another vote. ?][? if hardBreak = 0 : We have too little support among the workers. ?]
 on-arrival: {! window.Caucus.reconcile(Q,'recall'); !}
 
-They will stay until the branches vote. The chair is vacant in the meantime.
+We have agreed to hold fresh elections. [? if rebellion = 1 and fringe = 3 : The railwaymen have gone back to work. ?][? if rebellion = 1 and repBranch > 0 : We have borrowed the money for the branches. ?]
 
-- @resume_party: Continue
+- @return: Continue
 
 @split
 on-arrival: {! window.Caucus.leave(Q,Q.fringe); !}
 
 [? if fringe = 1 : The Right leaves. The liberals and the Entente now deal directly with the reformists. ?][? if fringe = 2 : The Center leaves. Several unions set up a separate committee to distribute bread. ?][? if fringe = 3 : The Left leaves. Many factory delegates join the Communists. ?]
 
-- @resume_party: Continue
+- @return: Continue
+
+@return
+go-to: after_land if repBranch = 4; after_layoffs if repBranch = 5; after_roll if repBranch = 6; after_housing if repBranch = 8; resume_party if repBranch = 0
+
+@after_land
+on-arrival: repBranch = 0
+go-to: trianon
+
+@after_layoffs
+on-arrival: repBranch = 0
+go-to: sopron
+
+@after_roll
+on-arrival: repBranch = 0
+go-to: bethlen_list
+
+@after_housing
+on-arrival: repBranch = 0
+go-to: oath

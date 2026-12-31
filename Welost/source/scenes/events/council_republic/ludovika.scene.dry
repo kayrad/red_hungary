@@ -17,14 +17,14 @@ At the next meeting our delegates demand a vote on the arrests.
 @harsh
 choose-if: left_strength >= 35
 unavailable-subtitle: The Left lacks the support to carry this motion.
-on-arrival: left_strength += 5; order += 1; legitimacy -= 1; sd_influence -= 1; workers -= 1; terror_hard = 1; right_dissent += 8; center_dissent += 4
+on-arrival: junePolicy = 1; left_strength += 5; order += 1; legitimacy -= 1; sd_influence -= 1; workers -= 1; terror_hard = 1; right_dissent += 8; center_dissent += 4
 
 The streets are quiet for a few days. Our ministers share the blame for the arrests, and both the Right and the Center protest.
 
 - @work: Continue
 
 @mod
-on-arrival: right_strength += 5; legitimacy += 1; sd_influence += 1; order -= 1; terror_hard = 0; left_dissent += 8; right_dissent -= 4
+on-arrival: junePolicy = 2; right_strength += 5; legitimacy += 1; sd_influence += 1; order -= 1; terror_hard = 0; left_dissent += 8; right_dissent -= 4
 
 The unions secure an amnesty for many of the prisoners. Some of the men who put down the rising are furious to see the cadets go free.
 
@@ -34,7 +34,7 @@ The unions secure an amnesty for many of the prisoners. Some of the men who put 
 view-if: trade_union_gov = 0
 choose-if: center_strength >= 25
 unavailable-subtitle: The Center lacks the support to carry this motion.
-on-arrival: center_strength += 5; trade_union_gov = 1; kmp -= 1; center_dissent -= 5; center_strength += 2; left_dissent += 2
+on-arrival: junePolicy = 3; center_strength += 5; trade_union_gov = 1; kmp -= 1; center_dissent -= 5; center_strength += 2; left_dissent += 2
 
 Union leaders prepare a list of men who can take over the administration if the Council collapses.
 

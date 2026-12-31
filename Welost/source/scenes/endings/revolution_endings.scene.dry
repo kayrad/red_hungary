@@ -4,10 +4,12 @@ new-page: true
 on-arrival: {!
 var e = 0;
 Q.rally = 0;
+Q.refusedTerms = 0; Q.lastStand = ""; Q.julyRecord = "";
+var strongDefense = Q.stance == 1 && Q.army >= 9 && Q.workers >= 7 && Q.order >= 4;
 if (Q.stance == 4) { e = 4; } else if (Q.path_sd == 1) {
     if (Q.entente >= 6 && Q.legitimacy >= 6 && Q.order >= 4 && Q.army >= 3 && Q.unity >= 6) {
         e = 1;
-    } else if (Q.army >= 7 && Q.workers >= 7 && Q.order >= 5 && Q.legitimacy >= 5 && Q.unity >= 4) {
+    } else if ((Q.army >= 7 && Q.workers >= 7 && Q.order >= 5 && Q.legitimacy >= 5 && Q.unity >= 4) || (strongDefense && Q.legitimacy >= 4 && Q.unity >= 4)) {
         e = 1;
         Q.rally = 1;
     } else if ((Q.workers >= 4 || Q.trade_union_gov === 1) && Q.unity >= 4) {
@@ -18,7 +20,7 @@ if (Q.stance == 4) { e = 4; } else if (Q.path_sd == 1) {
         e = 5;
     }
 } else {
-    if (Q.stance == 1 && Q.army >= 7 && Q.workers >= 7 && Q.peasants >= 5 && Q.order >= 3) {
+    if ((Q.stance == 1 && Q.army >= 7 && Q.workers >= 7 && Q.peasants >= 5 && Q.order >= 3) || (strongDefense && Q.peasants >= 4)) {
         e = 2;
     } else if (Q.stance == 1 && Q.sd_influence >= 6 && Q.peasants >= 4 && Q.entente >= 3 && Q.army >= 5) {
         e = 2;
@@ -32,6 +34,7 @@ if (Q.stance == 4) { e = 4; } else if (Q.path_sd == 1) {
         e = 5;
     }
 }
+Q.heldByArmy = (Q.army>=7 && Q.workers>=7 && Q.peasants>=5 && Q.order>=3 || strongDefense && Q.peasants>=4) ? 1 : 0;
 Q.ending = e;
 Q.offerTerms = 0;
 Q.talksFailed = 0;
@@ -55,16 +58,18 @@ go-to: terms if offerTerms = 1; appeal if lastAppeal = 1; failed if talksFailed 
 
 @appeal
 new-page: true
+face-image: history/revolution_endings-appeal.jpg
 
 = A message from the French mission
 
-Our men are falling back on Budapest. The French mission can still get a train through to the Romanian lines. They have asked us to send someone with authority to sign an armistice.
+Our troops are falling back on Budapest. The French mission offers to arrange a meeting with the Romanian command. We must decide whether to give our delegates the power to sign an armistice.
 
-- @terms: Send two of our delegates on the train.
-- @outcome: Let the train leave without us.
+- @terms: Authorize our delegates to sign.
+- @outcome: Refuse the offer.
 
 @terms
 new-page: true
+face-image: history/revolution_endings-terms.jpg
 on-arrival: lastAppeal = 0; offerTerms = 1; ending = 0
 
 = The terms from Bucharest
@@ -86,16 +91,17 @@ go-to: end_sdrep
 
 @refuse_terms
 on-arrival: {!
-Q.offerTerms=0;
+Q.refusedTerms=1;Q.offerTerms=0;
 Q.ending=Q.withoutTreaty || (Q.workers>=4 && Q.unity>=4 ? 3 : Q.exile_prep ? 4 : 5);
 !}
 
-[? if ending = 1 and rally = 0 : We send the draft back unsigned. Two days later our delegates in Paris wire us that the Allies have secured a halt to the advance. The frontier will be settled at the peace conference. ?][? if ending = 1 and rally = 1 : We turn down the offer. By evening our railwaymen have brought up enough men to hold the crossings. ?][? if ending != 1 : We refuse to sign. The Romanian command orders the advance to resume. Our last companies fall back on Budapest. ?]
+[? if ending = 1 and rally = 0 : We send the draft back unsigned. Two days later our delegates in Paris wire us that the Allies have secured a halt to the advance. The frontier will be settled at the peace conference. ?][? if ending = 1 and rally = 1 : We turn down the offer. By evening our reinforcements have reached the crossings. ?][? if ending != 1 : We refuse to sign. The Romanian command orders the advance to resume. Our last companies fall back on Budapest. ?]
 
 - @outcome: Report back to the party executive.
 
 @failed
 new-page: true
+face-image: history/revolution_endings-failed.jpg
 
 = The talks break down
 
@@ -106,6 +112,62 @@ We ask the Allies to guarantee a ceasefire. The French mission will pass on our 
 - @outcome: Report back to the party executive.
 
 @outcome
+on-arrival: {!
+var council = Q.path_sd == 0;
+var e = Q.ending;
+Q.julyRecord = '';
+Q.lastStand = '';
+if(e>=3){
+    if(Q.stance===4){
+        Q.lastStand = 'In July we decided to move the executive to Vienna. We had seen what happened to the district branches in towns the army had already evacuated. We sent the organizers across the frontier first, while they still had time to take the membership records with them.';
+        Q.julyRecord = 'We gave up our place in the government to keep the party together in exile. The unions in Budapest had to make their own arrangements with the occupying authorities.';
+    }else if(council && Q.stance===2){
+        Q.lastStand = 'At the last meeting of the Governing Council we voted to resign. We thought the Allies would be more willing to deal with the trade unions once Kun and the other Communist commissars had left office.';
+        Q.julyRecord = 'We handed the ministries over before we had a promise from Bucharest. The Romanian command had agreed to neither a ceasefire nor a withdrawal. Its troops continued towards Budapest.';
+    }else{
+        var shortage = Q.order < (council ? 3 : (Q.army>=9 ? 4 : 5));
+        if(Q.army<5){
+            Q.lastStand = Q.withdrewNorth ? 'When we accepted Clemenceau’s offer we withdrew our army from Slovakia. Many of the volunteers went home. The Romanians stayed on the Tisza, and in July we had to defend the crossings without the men we had sent back.' :
+                'Once the Romanian army crossed the Tisza we had to defend several roads into Budapest. We could hold the main road, but every company we sent to cover a second crossing left a gap somewhere else. We had no reserves left to relieve the men at the front.';
+        }else if(shortage){
+            Q.lastStand = 'We still had enough men to defend Budapest, but we could no longer feed them. The army drew its flour from the same stores as the capital. By the end of July the mills could no longer supply both.';
+        }else if(council && Q.peasants<4){
+            Q.lastStand = Q.land===2?'We kept the large estates intact. The farm workers welcomed the elected boards, but the families who had expected plots of their own refused to sell us grain. When the fighting reached the Tisza, our men could get neither food nor horses in the villages.':
+                Q.land===1?'We gave the peasants land, but by July few were willing to part with their horses or their grain. The army needed both to move its guns and supplies back from the river. Several units had to leave their equipment behind.':
+                'The peasants were still waiting for us to divide the estates when we asked them for grain and horses. In village after village our officials came back empty-handed. We could no longer supply the troops on the Tisza.';
+        }else if(Q.workers<7){
+            Q.lastStand = 'After the retreat in July we asked the unions to raise fresh companies of factory guards. Too few branches answered our appeal to bring the depleted companies back to strength.';
+        }else if(!council && Q.unity<4){
+            Q.lastStand = 'The unions were ready to defend Budapest. We could not agree on who was to command them. Some of our branches waited for instructions from the party executive while others took their orders from the local councils. By the time we agreed on a plan the crossings were lost.';
+        }else if(!council && Q.legitimacy<5){
+            Q.lastStand = 'Our factory guards were willing to fight, but outside Budapest the authority of the government was in doubt. Local officials would not put their men at our disposal. The guards had to fall back as the Romanian army advanced on the capital.';
+        }else if(Q.army<7){
+            Q.lastStand = 'Our volunteers held the approaches to Budapest for several days. We had lost too many regular troops in July to relieve them. When the Romanian army brought up fresh units, we had to abandon the crossings.';
+        }else{
+            Q.lastStand = 'We stopped the first Romanian units on the west bank. Keeping the army there meant bringing up fresh supplies from the countryside every day. The deliveries fell behind, and we had to shorten the line until the road to Budapest lay open.';
+        }
+        if(shortage && Q.army>=5){
+            Q.julyRecord = (Q.peasants<4?'Few villages would sell us grain. ':Q.peasants>=7?'The villages were still sending wheat, but our supply offices could no longer distribute it regularly. ':'')+
+                (Q.stance===1?'Our last call for volunteers brought more men to the front. We had to divide the same ration among them. ':'')+
+                'When the next issue of bread failed to arrive, whole companies left their positions to look for food. We lost the crossings before the next delivery reached them.';
+        }else if(council){
+            Q.julyRecord = Q.sd_influence<6?'We asked the Governing Council to put the unions in charge of the retreat. We could not carry the motion. Our instructions reached only the units raised by our own branches.':
+                Q.entente<3?'Our influence in the Council was enough to change the government’s orders. It carried little weight in Paris. The Allies still treated us as part of Kun’s government and would not intervene on our behalf.':
+                'We still had a voice in the Council, but the units falling back on Budapest could no longer hold a continuous front. We called the union secretaries together to decide who would take over the ministries.';
+        }
+        if(!council){
+            var diplomacy = Q.talksFailed?'Our delegates could obtain no Allied guarantee. Bucharest had no reason to delay the advance while the talks continued.':
+                Q.lastAppeal?'We turned down the French offer to arrange a meeting. No armistice was in force when the Romanian troops reached Budapest.':
+                Q.refusedTerms?'We refused the Romanian terms over Transylvania. With no agreement in place, the fighting resumed.':
+                Q.entente<6?'We had little support in Paris. The Allies would not ask Bucharest to stop its advance.':
+                Q.unity<6?'Our divisions also weakened our case abroad. The Allies doubted that our ministers could carry out an agreement.':
+                Q.legitimacy<6?'The Allies doubted that our cabinet could speak for the country. They gave us no guarantee of a ceasefire.':
+                'We had no armistice in place when the Romanian army reached the capital.';
+            Q.julyRecord += (Q.julyRecord?' ':'')+diplomacy;
+        }
+    }
+}
+!}
 go-to: end_sdrep if ending = 1; end_sovsurvive if ending = 2; end_peyer if ending = 3; end_exile if ending = 4; end_terror if ending = 5
 
 @end_sdrep
@@ -116,9 +178,9 @@ face-image: https://upload.wikimedia.org/wikipedia/commons/e/e3/Declaration_of_t
 
 [? if path = 4 : The caretaker cabinet agrees to hold elections. Our delegates return to the unions to start the campaign. ?]
 
-[? if augustTreaty = 1 : We sign in August. The Romanian columns halt outside Budapest. At the Eastern Station we watch the reservists board the trains home. The Allied officers have already asked us for the keys to the depots. ?][? if augustTreaty = 0 and rally = 0 : The republic survives the summer. The Allies have recognized our government and the Romanian army has stayed out of Budapest. ?][? if rally = 1 : We have held Budapest through the summer. We still have no word of recognition from Paris. ?]
+[? if augustTreaty = 1 : We gave up our claim to Transylvania and agreed to disband the reserves. In return, Romania halted its advance and the Allies recognized the republic. ?][? if augustTreaty = 0 and rally = 0 : Our ministers remained in Budapest throughout the retreat. The local authorities still took orders from the cabinet, and we kept the capital supplied. Our delegates could assure the Allies that the army would obey a ceasefire order. Paris finally persuaded Bucharest to halt the advance. ?][? if rally = 1 : We held Budapest with the help of the factory guards. The unions kept the mills open and sent fresh companies to the crossings. By the time the Romanian army reached our last positions we had a second line ready behind them. We are still waiting for recognition from the Allies. ?]
 
-[? if mayPolicy = 1 : The printing office asks whether we still mean to hold the election on the date we gave them in May. ?][? if mayPolicy != 1 : The county offices are at last ready to hold elections to the Constituent Assembly. ?]
+[? if mayPolicy = 1 : We can now hold the election we promised in May. ?][? if mayPolicy != 1 : The county offices are at last ready to hold elections to the Constituent Assembly. ?]
 
 - @parish_schools: Meet our district secretaries.
 
@@ -128,14 +190,16 @@ face-image: https://upload.wikimedia.org/wikipedia/commons/f/f8/Bela-kun--outlaw
 
 = The Council Republic Stands
 
-It is August 1919. The Red Army has stopped the Romanian advance on the Tisza. [? if land = 1 : The families on the former estates have kept their plots. ?][? if land = 2 : The cooperatives are preparing for the harvest. ?] The Entente still refuses to recognize the Council Republic.
+In July we decided to keep fighting after the retreat across the Tisza. By the beginning of August the Romanian advance had stopped. [? if heldByArmy = 1 and north = 1 : The northern campaign had brought new volunteers into the Red Army. When our first offensive across the river failed, we still had enough men to defend the west bank. ?][? if heldByArmy = 1 and north != 1 : Our appeal to the unions brought out enough of the factory guards to replace the men we had lost in the retreat. We could relieve the units on the river without leaving Budapest undefended. ?][? if heldByArmy = 0 : We could not afford a second offensive. With the backing of the unions we persuaded the Council to give up the offensive. While our delegates kept the talks with the Entente open, we brought the scattered units back under one command. ?]
 
-[? if congressOutcome = 1 : The union majority elected in June has held together through the retreat. ?][? if congressOutcome = 2 : The Communists and Social Democrats still share the commissariats under the June agreement. ?][? if congressOutcome = 3 : Kun controls the executive. We still run the War Commissariat. ?]
+[? if land = 1 : When we merged with the Communists, the peasants feared they would lose the land we had given them. They have kept their farms. ?][? if land = 1 and peasants >= 5 : We were able to buy grain from the new smallholders throughout the fighting. ?][? if land = 1 and peasants < 5 : Even so, we had difficulty persuading the new owners to sell their grain for paper money. ?][? if land = 2 : The estates are still worked in common. The agricultural unions have a say in the harvest, but the peasants who wanted farms of their own have little to thank us for. ?][? if land = 0 : We still have to settle the land question. The village delegates want to know who will own the fields they are about to sow. ?] [? if junePolicy = 1 : After the rising at the military academy we backed the arrests. Our ministers now share responsibility for the actions of the revolutionary tribunals. ?][? if junePolicy = 2 : After the rising at the military academy we secured an amnesty for many of the prisoners and limited the powers of the revolutionary tribunals. ?][? if junePolicy = 3 : In June we had even drawn up a list of trade union ministers to replace the Council if it fell. We have had no need of it. ?]
 
-The railwaymen in Vienna have asked whether it is safe to send their delegation.
+[? if congressOutcome = 1 : We won a majority at the Congress of Councils in June. Garbai still chairs the executive, and our unions control the food depots. ?][? if congressOutcome = 2 : Under the agreement we made in June, Kun kept Foreign Affairs and we took charge of supplies. ?][? if congressOutcome = 2 and kunMajority = 1 : The Communists have the casting vote on appointments. ?][? if congressOutcome = 2 and kunMajority = 0 : Neither group can appoint a commissar without the other’s consent. ?][? if congressOutcome = 3 : We left the executive to Kun in June and kept the War Commissariat. The orders to defend Budapest went out under our signatures. ?] [? if sd_influence >= 6 : We now have enough influence in the Governing Council to insist on a say in policy. Kun has to come to terms with us before he can act. ?][? if sd_influence >= 3 and sd_influence < 6 : Our position in the Council still depends on the unions. On questions outside our own ministries we have to bargain with the Communists for every vote. ?][? if sd_influence < 3 : We have kept our posts, but most decisions are taken without us. In the factories our members are beginning to ask what we gained by merging with the Communists. ?]
 
-- @autumn: Tell them to come.
-- @root.start_menu: Play again.
+We have saved the Hungarian Soviet Republic, but we govern a much smaller country than we did last October. The Entente still refuses to recognize us. [? if path = 2 : At home we have yet to hold the elections Kun promised us when we agreed to the merger. ?] The Austrian unions have asked whether they can send a delegation to Budapest. For the first time since July we can tell them it is safe to come.
+
+- @autumn: Receive the Austrian delegation.
+- @root.start_menu: End the game.
 
 @end_peyer
 new-page: true
@@ -143,7 +207,11 @@ face-image: https://upload.wikimedia.org/wikipedia/commons/3/34/Peidl_Cabinet.jp
 
 = The Counterrevolution
 
-[? if path_sd = 0 : On August 1 the Council resigns. ?][? if path = 1 : With the Romanian army approaching Budapest, our government resigns. ?][? if path = 4 : With the Romanian army approaching Budapest, the union committees ask Peidl to take office. ?] Gyula Peidl has agreed to form a cabinet drawn largely from the trade unions. Some of us hope the Allies might be willing to deal with him.
+[+ lastStand +]
+
+[+ julyRecord +]
+
+On August 1, Gyula Peidl formed a government made up largely of trade union leaders. We hoped the Allies would agree to negotiate with him.
 
 By August 6, with Romanian troops in Budapest, Peidl is out of office. The men who force his resignation have come to the cabinet meeting armed. István Friedrich forms a government with the backing of Archduke Joseph.
 
@@ -163,9 +231,13 @@ face-image: https://upload.wikimedia.org/wikipedia/commons/1/14/RomanianCavalryB
 
 = Exile in Vienna
 
-By the time the Romanian army enters Budapest in August, most of the executive has reached Vienna. The money and travel papers we put aside have served us well.
+[+ lastStand +]
 
-Horthy's White Terror begins. Thousands of people are killed or imprisoned. From Vienna, the exiled Social Democrats report on the terror to the foreign press and to the socialist parties of Europe. The comrades who stayed in Hungary rely on the couriers and the printing presses that we left behind.
+[+ julyRecord +]
+
+By the time the Romanian army enters Budapest in August, most of the executive has reached Vienna. We used the party funds we had set aside to find rooms for the families who followed us.
+
+Horthy's White Terror begins. Thousands of people are killed or imprisoned. From Vienna we report on the terror to the foreign press and to the socialist parties of Europe. The comrades who stayed in Hungary rely on the couriers and the printing presses that we left behind.
 
 When the Bethlen-Peyer pact allows us to work openly again in 1921, many of the old branches are still there.
 
@@ -177,9 +249,13 @@ face-image: https://upload.wikimedia.org/wikipedia/commons/a/a9/Horthy_bevonul%C
 
 = The White Terror
 
-It is August 1919. The Romanian army enters Budapest, and Horthy's army follows in the autumn. We have made no plans for an evacuation. Within days we lose contact with most of the party executive. Some of our comrades manage to cross the border. Others are arrested or killed.
+[+ lastStand +]
 
-The unions are closed and the newspapers are banned. Thousands of workers, intellectuals and peasants are killed in the White Terror. Hungary is entering a long period of authoritarian rule.
+[+ julyRecord +]
+
+In August 1919 the Romanian army enters Budapest, and Horthy's army follows in the autumn. We have no arrangements in place to get the executive out of Budapest. Within days we lose contact with most of the party executive. Some of our comrades manage to cross the border. Others are arrested or killed.
+
+Our local branches are raided and our newspapers are banned. Thousands of workers, intellectuals and peasants are killed in the White Terror. Hungary is entering a long period of authoritarian rule.
 
 - @root.start_menu: Play again.
 

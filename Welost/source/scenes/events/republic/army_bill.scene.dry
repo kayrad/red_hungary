@@ -1,5 +1,6 @@
 title: The officers from Szeged
 new-page: true
+face-image: history/army_bill.jpg
 on-arrival: repStage = 3
 
 = The officers from Szeged
@@ -50,7 +51,7 @@ The National Army takes over the southern garrisons. Several of our branch secre
 @inquiry
 on-arrival: {! window.Ballot.policy(Q,3,3); !}
 
-The hearings run on for weeks. Three railwaymen identify an officer who had them beaten at Szeged. His appointment is held up. [? if justiceLovaszy = 1 : We get the other officers’ files from Lovászy at the Justice Ministry. ?] [? if foreignPartner = 1 : Károlyi obtains copies of the French reports on the other officers. ?]
+We have delayed the appointment of an officer accused of beating prisoners at Szeged. [? if justiceLovaszy = 1 : We get the other officers’ files from Lovászy at the Justice Ministry. ?] [? if foreignPartner = 1 : Károlyi obtains copies of the French reports on the other officers. ?]
 
 - @tenancy: Continue
 

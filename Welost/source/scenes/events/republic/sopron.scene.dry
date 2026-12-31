@@ -1,0 +1,53 @@
+title: The Venice talks
+new-page: true
+face-image: history/sopron.jpg
+on-arrival: {! window.Line.venice(Q); !}
+
+= Western Hungary
+
+[? if danube = 1 : Vienna wants our border guards out of the western districts. ?][? if danube != 1 : Armed bands have stopped the Austrian police at the frontier. Vienna wants us to carry out the treaty. ?] The Italians have invited both sides to Venice.
+
+Our branches in Sopron want a vote in the town and the eight nearby villages. [? if austrianTrust >= 2 : The Austrian unions will back us at the conference. ?][? if austrianTrust < 2 and austrianOffer = 0 : The Austrian unions have asked us for winter supplies. ?]
+
+[? if austrianOffer = 1 : Our relief train has reached Vienna. ?]
+
+- @offer: Send a winter relief train to Vienna.
+- @vote: Accept a local vote in Sopron and the surrounding villages.
+- @keep: Offer duty-free grain and a demilitarized border to keep all the districts.
+- @cede: Accept the Austrian frontier without a vote.
+
+@offer
+view-if: austrianOffer = 0
+choose-if: {! return Q.danube?Q.grain>=1:Q.order>=2; !}
+unavailable-subtitle: We have no food to spare.
+on-arrival: {! if(Q.danube){Q.grain--;Q.bread=Q.grain}else Q.order--; Q.austrianOffer=1;Q.austrianTrust+=2; !}
+go-to: sopron
+
+@vote
+choose-if: austrianTrust >= 1
+unavailable-subtitle: Vienna refuses a vote without an agreement on supplies.
+on-arrival: {! window.Line.west(Q,1); !}
+go-to: result
+
+@keep
+choose-if: {! return Q.austrianTrust>=3&&(Q.danube?Q.grain>=2&&Q.r>=1:Q.cabinet!==6&&Q.repDebt<4); !}
+unavailable-subtitle: [? if austrianTrust < 3 : Vienna has refused a permanent settlement on these terms. ?][? if austrianTrust >= 3 and danube = 1 : We need grain and a battalion to take over the inland posts. ?][? if austrianTrust >= 3 and danube != 1 : The cabinet cannot guarantee the payments. ?]
+on-arrival: {! window.Line.west(Q,2); !}
+go-to: result
+
+@cede
+on-arrival: {! window.Line.west(Q,3); !}
+go-to: result
+
+@result
+new-page: true
+
+= December 1921
+
+[? if westDeal = 1 : We have the count from Sopron. The majority voted to stay in Hungary. The Austrian police have taken over the rest of Burgenland. Our first train from Vienna came through this morning. ?][? if westDeal = 2 : We have kept the old frontier. The first duty-free wheat wagons are on their way to Vienna. Our troops have pulled back to Győr. ?][? if westDeal = 3 : We have handed over the districts, Sopron included. Our local branches have asked the Austrian Social Democrats to take them in. ?]
+
+- @leave: Continue
+
+@leave
+on-arrival: {! Q.peaceDate=''; !}
+go-to: danube_route if danube = 1; electoral_roll if danube != 1

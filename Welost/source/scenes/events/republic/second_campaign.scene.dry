@@ -1,5 +1,6 @@
 title: The May election
 new-page: true
+face-image: history/second_campaign.jpg
 on-arrival: repStage = 7; pollOpen = 1
 
 = The May election

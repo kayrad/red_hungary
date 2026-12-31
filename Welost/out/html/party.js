@@ -33,6 +33,8 @@ window.Caucus = (() => {
   const affiliations={garami:'right',peidl:'right',kunfi:'left',landler:'left',bohm:'center',weltner:'center'};
   function reset(q) {
     q.massMeetings=0;
+    q.repBranch=0;q.hardBreak=0;q.rebellion=0;q.leftStrike=0;q.brokenWing=0;
+    for(const f of wings){q[f+'_breaches']=0;q[f+'_pacts']=0;q[f+'_crises']=0;}
     for(const id of Object.keys(affiliations))q[id+'_dismissed']=0;
     for(const f of wings)q[f+'_exitDissent']=0;
     wings.forEach(f=>{q[f+'_out']=0; q[f+'_stood']=0; q[f+'_stay']=0;});
@@ -40,6 +42,48 @@ window.Caucus = (() => {
     q.crisis=0; q.contest=0; q.fringe=0; q.chapter=0;
     q.bread=0; q.vienna=0; q.track=0; q.slovak=0; q.session=0;
     settle(q);
+  }
+  function react(q,right,center,left){
+    [right,center,left].forEach((n,i)=>{
+      const f=wings[i];if(!active(q,f)||!n)return;
+      const b=f+'_breaches';
+      q[b]=Math.max(0,(q[b]||0)+(n>=15?1:n<=-12?-1:0));
+      q[f+'_dissent']=(q[f+'_dissent']||0)+n;
+    });
+    settle(q);
+  }
+  function dispute(q){
+    const live=wings.filter(f=>active(q,f));
+    if(live.length<2)return false;
+    const finalVote=x=>Number(q[x+'_dissent']>=92||(q[x+'_breaches']>=2&&q[x+'_pacts']>0)||q[x+'_pacts']>=2);
+    const f=live.filter(x=>{
+      const anger=q[x+'_dissent'],hits=q[x+'_breaches']||0;
+      return anger>=80 || (anger>=54&&hits>=2) || (hits>=3&&anger>=42);
+    }).sort((a,b)=>finalVote(b)-finalVote(a)||q[b+'_dissent']-q[a+'_dissent'])[0];
+    if(!f)return false;
+    q.fringe=wings.indexOf(f)+1;
+    q.rebellion=1;
+    q.hardBreak=finalVote(f);
+    if(f==='center'){
+      q.workers=Math.max(0,q.workers-1);
+      if(q.repBranch)q.repTrust--;
+    }
+    if(f==='right'){
+      q.legitimacy=Math.max(0,q.legitimacy-1);
+      if(q.danube)q.vienna=Math.max(0,q.vienna-1);
+    }
+    if(f==='left'){
+      q.leftStrike=(q.leftStrike||0)+1;
+      q.order=Math.max(0,q.order-1);
+      if(q.danube)q.bread=Math.max(0,q.bread-1);
+      else if(q.repBranch)q.repTrust--;
+    }
+    return true;
+  }
+  function branches(q,stage){
+    q.repBranch=stage;
+    q.hardBreak=q.rebellion=0;
+    if(!dispute(q))q.repBranch=0;
   }
   function review(q) {
     settle(q);
@@ -65,6 +109,8 @@ window.Caucus = (() => {
     }
     normalize(q);
     if(q.mandate && q.mandate!==q.chair)q.mandate=0;
+    q.hardBreak=q.rebellion=0;
+    if(dispute(q)){q.party_case=2;return}
     const weak=ranked.slice().reverse().find(f=>{
       const share=q[f+'_strength'], anger=q[f+'_dissent'];
       return date>(q[f+'_stay']||0) && (share<=10 || (share<=18 && anger>=35));
@@ -108,6 +154,10 @@ window.Caucus = (() => {
   function leave(q,code){
     const f=wings[code-1];
     if(!f||!active(q,f))return;
+    if(q.rebellion){
+      q.brokenWing=code;
+      if(q.repBranch)q.repTrust--;
+    }
     q[f+'_exitDissent']=q[f+'_dissent']||0;
     for(const id of Object.keys(affiliations))if(affiliations[id]===f&&q[id+'_advisor'])q[id+'_dismissed']=0;
     q[f+'_out']=1;
@@ -118,6 +168,13 @@ window.Caucus = (() => {
   }
   function reconcile(q,deal){
     const f=wings[q.fringe-1];
+    if(q.rebellion)q[f+'_pacts']=(q[f+'_pacts']||0)+1;
+    q[f+'_breaches']=Math.max(0,(q[f+'_breaches']||0)-1);
+    if(q.rebellion){
+      if(q.repBranch)q.repDebt++;
+      for(const x of wings)if(x!==f&&active(q,x))q[x+'_dissent']+=8;
+      q[f+'_dissent']-=15;
+    }
     if(deal==='seats'){
       q[f+'_strength']+=12; q[f+'_dissent']-=35;
       if(q.chapter===2)q.sd_influence--;
@@ -157,5 +214,5 @@ window.Caucus = (() => {
     const f=affiliations[id];
     return !!f&&q[f+'_out']===1&&q[f+'_exitDissent']>=35&&q[id+'_dismissed']===1&&!q[id+'_advisor'];
   }
-  return {opponent,releaseAdvisor,reset,settle,review,chair,leave,reconcile,draw,limits};
+  return {react,branches,opponent,releaseAdvisor,reset,settle,review,chair,leave,reconcile,draw,limits};
 })();

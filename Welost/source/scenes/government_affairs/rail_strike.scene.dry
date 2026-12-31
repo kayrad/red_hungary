@@ -5,7 +5,7 @@ face-image: https://upload.wikimedia.org/wikipedia/commons/6/66/M%C3%81V_Class_6
 
 = The railwaymen’s strike
 
-Railwaymen at the Eastern Station have stopped a troop train. Passenger trains and food shipments are still getting through.
+[? if shopStrike = 1 : Our Left has called the railway branches out on strike. ?] Railwaymen at the Eastern Station have stopped a troop train. Passenger trains and food shipments are still getting through.
 
 [? if depotPledge = 1 and rail = 2 : Two timetables hang in the station. The crews follow the one their committee signed. The officers insist on the one from the War Commissariat. ?][? if strikeLeader = 1 : Landler and the men who left the party with him are on the picket line. ?][? if petition = 3 : The strikers want the police out of the union offices. ?][? if massMeetings = 1 : The crews have called a mass meeting. During the revolution our own paper urged them to do just that. ?]
 

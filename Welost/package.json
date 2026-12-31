@@ -1,6 +1,6 @@
 {
   "name": "red-hungary",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "scripts": {
     "dendrynexus": "node -r ./prepare-scenes.cjs ./node_modules/dendrynexus/lib/cli/main.js",
     "build": "npm run dendrynexus -- make-html --pretty --force && node finish-build.cjs"

@@ -1,17 +1,19 @@
 # Scene ID: slovak_terms
 title: Orders from Košice
 new-page: true
-face-image: https://upload.wikimedia.org/wikipedia/commons/6/61/Kassa_-_R%C3%A1k%C3%B3czi_%C3%BAt_1899.jpg
+face-image: history/slovakia.jpg
 
 = Orders from Košice
+
+We have invited Prague and Košice to sign a joint charter. Košice will sign only if Prague signs too. [? if skRule = 2 : We have agreed to leave the new border in place. ?][? if at = 4 : We can also reach Brno through Vienna. ?]
 
 Our draft charter gives the joint army command of all frontier posts. The Slovak delegates have crossed out that clause. They will sign if the guards in Slovakia take orders from Košice.
 
 [? if sk = 2 : The commander of our garrison offers to replace the Slovak delegates. ?] [? if cuts > 0 : Košice also asks us to lift the suspensions. ?]
 
-- @admit: Let Košice command the guards and admit Slovakia.
+- @admit: Let Košice command the guards and take the draft to Brno.
 - @force: Let the commander choose delegates who will sign our draft.
-- @decline: Leave Slovakia outside the federation.
+- @decline: End the talks with the Slovak council.
 
 @admit
 choose-if: {! return !window.Line.obstacle(Q,'sk'); !}

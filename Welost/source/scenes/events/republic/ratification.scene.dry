@@ -1,0 +1,40 @@
+title: The ratification vote
+new-page: true
+face-image: history/ratification.jpg
+on-arrival: {! Q.peaceDate='November 1920'; !}
+
+= The ratification vote
+
+We have voted to ratify the treaty. Outside the Assembly a crowd is tearing down the notices in Slovak and Romanian. Our printers have brought the next issue of Népszava to the party office for safekeeping.
+
+Lovászy wants us to sign a pledge to recover the lost districts. [? if cabinet = 9 : He has told us his ministers will resign if we refuse. ?][? if cabinet = 2 or cabinet = 5 : Jászi will leave the cabinet if we let the police close the minority papers. ?][? if cabinet = 7 : The Communists have offered to guard the print shops with us. ?]
+
+- @police: Sign the pledge and give the police power to close minority papers.
+- @pledge: Sign the pledge. Insist on keeping the papers open.
+- @printers: Refuse the pledge and guard the print shops with our union.
+
+@police
+view-if: cabinet != 6
+on-arrival: {! window.Ballot.pledge(Q,1); !}
+
+The first paper to close is a Slovak weekly printed at our own works. We have to find jobs for twelve printers.
+
+[? if pressBreak = 3 : Jászi resigns. ?][? if pressBreak = 5 : The Communist ministers have resigned. ?][? if pressBreak > 0 and cabinet = 6 : We have lost our majority. ?]
+
+- @short_time: Continue
+
+@pledge
+on-arrival: {! window.Ballot.pledge(Q,2); !}
+
+Our signatures appear beside Lovászy’s in the morning papers. Vienna has asked whether we still intend to carry out the treaty.
+
+- @short_time: Continue
+
+@printers
+on-arrival: {! window.Ballot.pledge(Q,3); !}
+
+We spend the night at the presses. By dawn the first bundles are on the trains.
+
+[? if pressBreak = 6 : Lovászy has left the cabinet. ?][? if pressBreak = 6 and cabinet = 6 : We have lost the confidence vote. ?]
+
+- @short_time: Continue

@@ -1,10 +1,13 @@
 title: The oath
 new-page: true
+face-image: history/oath.jpg
 on-arrival: repStage = 9
 
 = The oath
 
 [? if cabinet = 6 and rightSeats >= 101 and unityList = 1 and officers = 2 : We have learnt that Bethlen’s monarchists are canvassing the officers we admitted from Szeged. ?]
+
+[? if pressPolicy = 1 : The officers are using the powers we gave the police after Trianon. Our printers found soldiers at the doors of Népszava this morning. ?]
 
 Parliament has ordered every officer to swear allegiance to the republic. [? if officers = 2 : The regiments we took over from Horthy refuse as a body. ?][? if officers != 2 : Several officers in the southern garrisons say their old oath to the king still binds them. ?]
 
@@ -21,8 +24,8 @@ Parliament has ordered every officer to swear allegiance to the republic. [? if 
 - @guarantee: Ask the Allied missions to recognize only officers who take the oath.
 
 @army
-choose-if: {! return !Q.augustTreaty || !!Q.reservePermit; !}
-unavailable-subtitle: We have no reserve units authorized under the armistice.
+choose-if: {! return !Q.reduction && (!Q.augustTreaty || !!Q.reservePermit); !}
+unavailable-subtitle: [? if reduction = 1 : We disbanded the reserves at Trianon. ?][? if reduction != 1 : We have no reserve units authorized under the armistice. ?]
 on-arrival: {! window.Ballot.policy(Q,9,1); !}
 
 The orders go out over the army telegraph. The regimental committees have until morning to reply.
@@ -32,7 +35,7 @@ The orders go out over the army telegraph. The regimental committees have until 
 @unions
 on-arrival: {! window.Ballot.policy(Q,9,2); !}
 
-The tramwaymen stop work at noon. The railwaymen have sent a delegation to the barracks.
+We ask the unions to stop work until the officers submit to the Assembly.
 
 - @republic_end: Continue
 

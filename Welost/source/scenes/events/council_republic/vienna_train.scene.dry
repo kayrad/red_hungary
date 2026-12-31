@@ -14,7 +14,7 @@ window.Line.start(Q);
 
 = The Vienna train
 
-The first Austrian delegation to reach Budapest since the fighting includes three railwaymen. They have brought soap to exchange for flour and want to arrange regular deliveries.
+Vienna is short of flour. The Austrian unions have offered to supply us with soap in exchange for regular deliveries of Hungarian wheat.
 
 [? if path = 2 : The Austrians ask about the assembly Kun promised us. So far only the councils have met. ?][? if path = 3 : Kun has arranged to receive our visitors on behalf of the whole party. It was our union that invited them. ?]
 

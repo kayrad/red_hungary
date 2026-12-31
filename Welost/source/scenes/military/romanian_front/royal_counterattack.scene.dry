@@ -8,7 +8,7 @@ face-image: https://upload.wikimedia.org/wikipedia/commons/1/1b/Romanian_troops_
 
 Three trains carrying royal troops have left Iași. The first is due tonight at Ploiești, the junction on the line to Bucharest.
 
-[? if kitchens = 1 : The women from our relief kitchens are serving soup to the pickets at the station. ?][? if kitchens = 0 and ro = 3 : The engine crews ask how their families will get bread during a strike. ?][? if ro = 2 : When our officers ask the railwaymen for help, the men ask how long we intend to occupy Bucharest. ?]
+[? if ro = 3 and kitchens = 1 : Our relief kitchens can feed the pickets. We still need flour for their families. ?][? if ro = 3 and kitchens = 0 : We have to feed the pickets and their families for as long as the strike lasts. ?][? if ro = 2 : The unions in Bucharest refuse to call a strike while our troops occupy the capital. ?][? if spent = 1 and ro = 3 : We must relieve the men who fought on the Tisza before we can guard the roads. ?]
 
 [? if clujGuard = 0 : The commander at Cluj has no men to send to the passes. ?][? if clujGuard = 1 : Local guards have taken up positions in the passes leading to Cluj. ?]
 

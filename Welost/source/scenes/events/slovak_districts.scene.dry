@@ -1,0 +1,85 @@
+title: The Slovak districts
+new-page: true
+face-image: history/slovak_districts.jpg
+
+= The Slovak districts
+
+We hold the railway from Košice to Žilina. The Nationalists have brought us the old county seals. They want us to send Hungarian officials back with the next train.
+
+Our Slovak comrades have asked for elections. [? if sk = 3 : We promised them the right to choose their own government. ?][? if sk = 2 : Our officers have already drawn up a list of men they can rely on. ?]
+
+- @whole: Annex Slovakia and restore the county offices.
+- @south: Annex the southern districts. Leave the rest to an elected council.
+- @client: Keep the Slovak flag. Let Budapest appoint the commissars.
+- @free: Let the Slovak councils govern themselves.
+
+@whole
+choose-if: r >= 2 and votes >= 3 and grain >= 1 and northPeace = 0
+unavailable-subtitle: [? if northPeace > 0 : We have agreed to leave the border guards under Slovak command. ?][? if northPeace = 0 : We need two battalions, food for the garrisons and enough union votes to survive a walkout. ?]
+on-arrival: {! window.Line.slovakia(Q,1); !}
+
+We have ordered the courts to take petitions in Hungarian. The clerks at Žilina have gone home with the tax rolls.
+
+[? if cz >= 2 : Our comrades in Brno fear we mean to annex Moravia as well. They demand an extra shipment of flour for the towns before they will sign a charter with us. ?]
+
+- @prague: Read the dispatch from Prague.
+- @resume: Continue
+
+@resume
+view-if: cz >= 2
+go-to: danube_route
+
+@prague
+view-if: cz < 2
+new-page: true
+
+= Prague calls up the reserves
+
+Since we annexed Slovakia, the Czech government has called up its reserves. Our comrades in Brno tell us that the factories have begun turning out shells in place of farm machinery. Few people there believe we intend to stop at the Morava.
+
+[? if pragueAid = 1 : France has doubled its deliveries of field guns. ?][? if pragueAid = 0 : France has agreed to supply Prague with field guns and ammunition. ?] We have received word that Czech officers are offering arms to the Slovak opposition.
+
+- @reinforce: Send another battalion to the Morava.
+- @assure: Offer to withdraw our guns and accept neutral observers.
+- @risk: Leave the defense to the county guards.
+
+@reinforce
+choose-if: r >= 1
+unavailable-subtitle: We have no reserves left.
+on-arrival: {! window.Line.moravaAlert(Q,1); !}
+go-to: danube_route
+
+@assure
+choose-if: votes >= 2
+unavailable-subtitle: We would lose our last delegate.
+on-arrival: {! window.Line.moravaAlert(Q,2); !}
+go-to: danube_route
+
+@risk
+on-arrival: {! window.Line.moravaAlert(Q,3); !}
+go-to: danube_route
+
+@south
+choose-if: r >= 1 and votes >= 2 and northPeace = 0
+unavailable-subtitle: [? if northPeace > 0 : The armistice rules out a change of frontier. ?][? if northPeace = 0 : We cannot spare the guards or risk a union walkout. ?]
+on-arrival: {! window.Line.slovakia(Q,2); !}
+
+We have taken over the southern market towns. At Komárom we can run trains across the river again. The Slovak council wants the customs posts removed.
+
+- @danube_route: Continue
+
+@client
+choose-if: r >= 1 and votes >= 2 and northPeace = 0
+unavailable-subtitle: [? if northPeace > 0 : Our armistice guarantees local command of the frontier. ?][? if northPeace = 0 : We cannot spare a garrison or lose another delegate. ?]
+on-arrival: {! window.Line.slovakia(Q,3); !}
+
+We have sent the new commissars to Košice. Their first order gives our army the use of the mills. The millers refuse to deliver flour.
+
+- @danube_route: Continue
+
+@free
+on-arrival: {! window.Line.slovakia(Q,4); !}
+
+We have returned the seals to the county archives. The Nationalists walk out of the meeting.
+
+- @danube_route: Continue

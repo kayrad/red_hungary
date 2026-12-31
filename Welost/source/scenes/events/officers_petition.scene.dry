@@ -1,0 +1,29 @@
+title: The officers’ petition
+new-page: true
+face-image: history/officers_petition.png
+
+= The officers’ petition
+
+We have called the railway union to Budapest. The officers want the right to move troops without consulting the station committees. At Győr they have already locked our secretary out of his office.
+
+The Nationalists offer us two battalions if we put the army in charge of the railways.
+
+- @command: Give the officers control of the lines.
+- @dismiss: Disband the guard at Győr and reopen the union office.
+- @wait: Leave the timetable as it stands.
+
+@command
+choose-if: votes > 1
+unavailable-subtitle: We would lose our last union seat.
+on-arrival: {! window.Line.command(Q,1); !}
+go-to: danube_route
+
+@dismiss
+choose-if: r > 0
+unavailable-subtitle: We have no reserve to relieve the guard.
+on-arrival: {! window.Line.command(Q,2); !}
+go-to: danube_route
+
+@wait
+on-arrival: {! window.Line.command(Q,3); !}
+go-to: danube_route

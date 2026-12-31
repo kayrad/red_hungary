@@ -1,8 +1,11 @@
 title: The electoral register
 new-page: true
+face-image: history/electoral_roll.jpg
 on-arrival: repStage = 6
 
 = The electoral register
+
+[? if pressPolicy = 1 : We have had no Slovak paper in Budapest since the police closed the presses. Our branches now have to send canvassers from house to house. ?]
 
 The Assembly has called an election for May. In the industrial suburbs the clerks have struck the names of lodgers off the rolls. Some have lived in the same house since before the war.
 
@@ -18,7 +21,7 @@ on-arrival: {! window.Ballot.policy(Q,6,1); !}
 
 The court orders the clerks to put the lodgers back on the rolls. [? if interiorPartner = 1 : Jászi sends a copy of the order to every village in the country. ?] [? if mayPolicy = 2 : For the first time since the ban, the Communists have a place on the ballot. ?]
 
-- @bethlen_list: Continue
+- @branches: Continue
 
 @restrict
 on-arrival: {! window.Ballot.policy(Q,6,2); !}
@@ -27,7 +30,7 @@ Thousands of workers lose their vote. [? if rollSplit = 1 : The Radicals leave t
 
 [? if redBreak = 6 : The Communist ministers resign and join the protests outside the Assembly. ?][? if redBreak = 6 and cabinet = 6 : We lose the confidence vote and go into opposition. ?][? if redBreak = 6 and cabinet = 1 : We have enough seats to carry on alone. ?]
 
-- @bethlen_list: Continue
+- @branches: Continue
 
 @clerks
 view-if: interiorOurs = 1
@@ -35,11 +38,15 @@ on-arrival: {! window.Ballot.policy(Q,6,4); !}
 
 The clerks start in the tenements near the works. By Sunday they have run out of forms and the ministry has to pay the printers overtime.
 
-- @bethlen_list: Continue
+- @branches: Continue
 
 @appeal
 on-arrival: {! window.Ballot.policy(Q,6,3); !}
 
 The printers work through the night to get the forms out. By the deadline most of our members are back on the register.
 
-- @bethlen_list: Continue
+- @branches: Continue
+
+@branches
+on-arrival: {! window.Caucus.branches(Q,6); !}
+go-to: walkout if repBranch > 0; bethlen_list if repBranch = 0

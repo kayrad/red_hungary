@@ -1,0 +1,50 @@
+title: The Slovak stoppage
+new-page: true
+face-image: history/slovak_stoppage.gif
+
+= The Slovak stoppage
+
+[? if skRule = 1 : Our district officers have been driven out of Žilina. The railwaymen refuse to carry troops and the garrison has food for three days. ?][? if skRule = 2 : The market towns are on strike. Families on either side of our new customs line have to pay duty on the same cart of potatoes twice. ?][? if skRule = 3 : The men we appointed in Košice have lost control of the depots. Our own railway union is collecting money for the strikers. ?]
+
+[? if cz >= 2 : Our line to the Czech workshops runs through the strike district. ?][? if link = 1 : The trains from Soviet Ukraine have stopped at the pass. ?]
+
+[? if moravaWatch = 3 : The strikers have rifles from Brno. The county guards have abandoned two of the approaches to Žilina. ?][? if moravaWatch = 1 : Our battalion on the Morava has cut off the supply of Czech arms. ?][? if moravaWatch = 2 : The observers have persuaded Prague to keep its troops across the river. ?]
+
+- @settle: Recall our officials and recognize an elected Slovak government.
+- @concede: Let the towns keep their taxes and choose the language of the schools.
+- @force: Order the army to take the stations.
+- @leave: Pull out before the garrison is cut off.
+
+@settle
+choose-if: votes >= 2
+unavailable-subtitle: We would lose the last vote keeping us in office.
+on-arrival: {! window.Line.stoppage(Q,1); !}
+
+We have agreed to the old frontier between the two councils. Service resumes on Monday. The Nationalists have recalled a delegate.
+
+- @danube_route: Continue
+
+@concede
+choose-if: grain >= 2 and skRule != 3
+unavailable-subtitle: [? if skRule = 3 : The unions refuse to negotiate with our appointees. ?][? if grain < 2 and skRule != 3 : We cannot feed the towns while the mills are closed. ?]
+on-arrival: {! window.Line.stoppage(Q,2); !}
+
+The local committees have agreed to reopen the line. We still hold the districts, though we collect very little tax there.
+
+- @danube_route: Continue
+
+@force
+choose-if: r >= 1 and votes >= 2
+unavailable-subtitle: We need a reserve battalion and the support of more than one delegate.
+on-arrival: {! window.Line.stoppage(Q,3); !}
+
+[? if slovakLoss = 1 : Our men have joined the strikers. We have lost the junctions and the road to the pass. ?][? if slovakLoss = 0 : We have the stations back. The engine crews have gone over the mountains. We can no longer count on supplies from the east. ?]
+
+- @danube_route: Continue
+
+@leave
+on-arrival: {! window.Line.stoppage(Q,4); !}
+
+We bring the last of the garrison home on coal wagons. The Slovak railwaymen take charge of the line. We have lost our bases north of the frontier.
+
+- @danube_route: Continue

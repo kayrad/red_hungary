@@ -5,10 +5,11 @@ go-to: pact if unityList = 1; separate if unityList = 0
 
 @separate
 new-page: true
+face-image: history/bethlen_list-separate.jpg
 
 = The county lists
 
-We have the first nominations for May. Bethlen has failed to bring the National Conservatives and Lovászy onto the same ticket. We shall face both in the county towns.
+We have the first nominations for May. Bethlen has failed to bring the Party of National Union and Lovászy onto the same ticket. We shall face both in the county towns.
 
 [? if land = 1 and landBill != 5 : Our branches report that the new farmers have insisted on keeping their own candidates. ?]
 
@@ -16,16 +17,17 @@ We have the first nominations for May. Bethlen has failed to bring the National 
 
 @pact
 new-page: true
+face-image: history/bethlen_list-pact.jpg
 
 = Bethlen’s list
 
-Our county secretaries have sent us the same leaflet from a dozen towns. Bethlen has brought the National Conservatives and Lovászy together in the Unity Party.
+Our county secretaries have sent us the same leaflet from a dozen towns. Bethlen has brought the Party of National Union and Lovászy together in the Unity Party.
 
 [? if coalitionRed = 1 : Our agreement with Kun is on the front page. ?][? if repDebt >= 3 :  We are still paying off last year’s bills. Bethlen has had the accounts printed in full. ?]
 
 [? if farmList = 1 : We hear that nearly half the Smallholder branches intend to join him. ?][? if farmList = 2 : We have heard from the Smallholders. They intend to run all their candidates on Bethlen’s list. ?][? if farmList = 0 : We can still count on the Smallholders to run their own list. ?]
 
-[? if churchList = 1 : Since we took over the parish schools, the Christian Socialists have been campaigning for a joint list too. ?]
+[? if churchList = 1 : Since we took over the parish schools, the Christian Social People’s Party has been campaigning for a joint list too. ?]
 
 - @credit: Guarantee the village banks a loan for the harvest.
 - @schools: Offer to return the schools to the parishes.
@@ -43,7 +45,7 @@ We get the guarantee through the budget committee. The Smallholders file their o
 view-if: churchList = 1
 on-arrival: {! Q.ruralDeal=2; Q.churchPolicy=1; Q.left_dissent+=9; Q.legitimacy--; Q.churchList=0; window.Caucus.settle(Q); !}
 
-We persuade the Christian Socialists to stand separately. Our teachers refuse to distribute our leaflets.
+We persuade the Christian Social People’s Party to stand separately. Our teachers refuse to distribute our leaflets.
 
 - @second_campaign: Begin our campaign.
 

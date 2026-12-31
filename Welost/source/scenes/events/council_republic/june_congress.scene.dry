@@ -7,7 +7,7 @@ on-arrival: {! window.Ballot.congress(Q); !}
 
 On June 14 the delegates take their seats in Parliament. The unions have counted the votes for the new executive. For every hundred delegates, [+ unionDelegates +] back us and [+ kunDelegates +] back Kun.
 
-[? if unionDelegates > 50 : We can elect the executive on our own. Kun offers to keep the Communists in the government if we share the appointments. ?][? if unionDelegates = 50 : The two lists have exactly the same support. Neither side can elect a chairman. ?][? if unionDelegates < 50 : Kun has the votes. He still needs the railwaymen to move troops, and their delegates have offered to bargain for us. ?]
+[? if unionDelegates > 50 : We can elect the executive on our own. Kun offers to keep the Communists in the government if we share the appointments. ?][? if unionDelegates = 50 : The two lists have exactly the same support. Neither side can elect a chairman. ?][? if unionDelegates < 50 : Kun has the votes. We still have enough support in the unions to negotiate a place in the government. ?]
 
 - @union: Elect an executive led by the unions.
 - @share: Divide the commissariats between the two groups.

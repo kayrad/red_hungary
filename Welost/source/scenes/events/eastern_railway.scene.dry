@@ -1,0 +1,22 @@
+title: The eastern railway
+new-page: true
+face-image: history/eastern_railway.jpg
+
+= The eastern railway
+
+We have an application from Bucharest. Our trains to Bucharest run through Transylvania. Its council has turned down the charter.
+
+Our eastern branches have agreed to bring the two delegations back to Budapest if we give them a seat at the talks.
+
+- @meet: Reopen talks with the Transylvanian council.
+- @defer: Leave both republics outside the federation.
+
+@meet
+choose-if: votes > 1
+unavailable-subtitle: We cannot give up our last seat.
+on-arrival: {! Q.votes--;Q.trTreaty='';Q.trTalks=0;Q.reopened=1;Q.party_case=0; !}
+go-to: danube_route
+
+@defer
+on-arrival: {! Q.roTreaty='deferred';Q.party_case=0; !}
+go-to: danube_route

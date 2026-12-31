@@ -1,10 +1,11 @@
 # Scene ID: leadership
 title: A vote for the chair
 new-page: true
+face-image: history/leadership_election.jpg
 
 [? if contest = 1 : **The district secretaries** ?][? if contest = 2 : **The union vote** ?][? if contest = 3 : **The factory delegates** ?]
 
-[? if contest = 1 : The printers have endorsed the district secretaries’ list for the executive. The reformists want a vote today. ?][? if contest = 2 : The printers have joined the metalworkers and railwaymen in backing Weltner’s list. ?][? if contest = 3 : The factory delegates have drawn up their own list. The outgoing executive has lost its majority. ?]
+[? if contest = 1 : The printers have endorsed the district secretaries’ list for the executive. The reformists want a vote today. ?][? if contest = 2 : Most of our trade union delegates now support Weltner’s list. ?][? if contest = 3 : The factory delegates have drawn up their own list. The outgoing executive has lost its majority. ?]
 
 [? if contest = 1 : The Right ?][? if contest = 2 : The Center ?][? if contest = 3 : The Left ?] has the votes to lead [? if chapter = 2 : the MSZDP delegation in the united party. ?][? if chapter != 2 : the MSZDP. ?]
 

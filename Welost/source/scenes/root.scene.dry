@@ -48,7 +48,7 @@ Q.exile_prep = 0;
 Q.smuts = 0;
 Q.sentDelegation = 0;
 Q.alliedSponsor = 0;
-Q.north = 0;
+Q.north = 0; Q.withdrewNorth = 0; Q.junePolicy = 0;
 Q.terror_hard = 0;
 Q.szeged_deal = 0;
 Q.ending = 0;

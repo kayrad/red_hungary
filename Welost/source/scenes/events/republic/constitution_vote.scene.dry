@@ -1,5 +1,6 @@
 title: The constitution
 new-page: true
+face-image: history/constitution_vote.jpg
 on-arrival: repStage = 10
 
 = The constitution
@@ -22,7 +23,7 @@ The Assembly elects the committee. Our deputies win the right to call the minist
 @powers
 on-arrival: {! window.Ballot.policy(Q,10,2); !}
 
-The president can now authorize a decree without consulting our deputies. The railwaymen ask whether a strike could be declared an emergency.
+The president can now authorize a decree without consulting our deputies. Our unions fear the government could use this power to ban strikes.
 
 - @army_bill: Read the officers’ petition.
 

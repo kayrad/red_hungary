@@ -33,7 +33,7 @@ We hold our positions while the talks continue. The long wait has done little fo
 @clemenceau
 choose-if: right_strength >= 25
 unavailable-subtitle: The Right lacks the support to carry this motion.
-on-arrival: right_strength += 5; entente += 1; army -= 2; workers -= 1; north = 0; left_dissent += 10; right_dissent -= 3
+on-arrival: right_strength += 5; entente += 1; withdrewNorth = 1; army -= 2; workers -= 1; north = 0; left_dissent += 10; right_dissent -= 3
 
 We order the army to withdraw from Slovakia. The soldiers are angry, and morale falls sharply. It is not clear whether the Romanians will withdraw from the Tisza as promised. The left wing of the party calls it a betrayal.
 

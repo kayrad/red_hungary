@@ -7,7 +7,7 @@ face-image: https://upload.wikimedia.org/wikipedia/commons/3/3b/Hermannstadt_-_K
 
 [? if partition > 0 : The council in Sibiu ?][? if partition = 0 : The council in Cluj ?] has sent two schoolteachers to Budapest to discuss the charter. Neither has drawn a salary in six months.
 
-The districts will join if we pay what the teachers are owed and leave future appointments to the local councils. [? if partition = 2 : The railwaymen also insist on the withdrawal of our guards. ?] [? if local_land = 3 : The tenants are still waiting for their deeds. ?]
+The districts will join if we pay what the teachers are owed and leave future appointments to the local councils. [? if partition = 2 : The district councils also want our troops withdrawn. ?] [? if local_land = 3 : The tenants are still waiting for their deeds. ?]
 
 [? if tr = 2 : Our commandant has sent a rival delegation. ?] [? if cuts > 0 : The teachers ask us to seat the suspended delegates. ?]
 

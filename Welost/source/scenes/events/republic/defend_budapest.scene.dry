@@ -6,7 +6,7 @@ new-page: true
 
 = July
 
-The Romanian army has crossed the Tisza. [? if talks_text = 1 : We have heard nothing more from Paris about a withdrawal. ?] Our railwaymen report that the road to Budapest is open. The factory guards are waiting for orders. [? if path = 4 : The caretaker cabinet wants us to speak to the unions before it acts. ?]
+The Romanian army has crossed the Tisza. [? if talks_text = 1 : We have heard nothing more from Paris about a withdrawal. ?] The road to Budapest is open. The factory guards are waiting for orders. [? if path = 4 : The caretaker cabinet wants us to speak to the unions before it acts. ?]
 
 - @stand: Keep fighting, and hold the front.
 - @transition: Ask the Allies to arrange an armistice with Romania.

@@ -1,9 +1,10 @@
 title: The parish schools
 new-page: true
+face-image: history/parish_schools.jpg
 
 = The parish schools
 
-We need classrooms for our evening courses. In many villages the only school belongs to the parish. The Christian Socialists will help us get the keys if we leave the schools in church hands.
+We need classrooms for our evening courses. In many villages the only school belongs to the parish. The Christian Social People’s Party will help us get the keys if we leave the schools in church hands.
 
 [? if right_out = 1 : Our former comrades on the Right have already booked several halls. We shall face them at the polls as Independent Social Democrats. ?]
 
@@ -21,7 +22,7 @@ We open our first classes after the harvest. Our teachers object to having to cl
 @public
 on-arrival: churchPolicy = 2; workers += 1; right_dissent += 6
 
-We win the teachers’ support. In the villages we now face joint meetings of the Christian Socialists and the National Conservatives.
+We win the teachers’ support. In the villages we now face joint meetings of the Christian Social People’s Party and the Party of National Union.
 
 - @campaign_vote: Start the campaign.
 

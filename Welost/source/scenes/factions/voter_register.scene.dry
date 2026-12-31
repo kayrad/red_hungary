@@ -1,6 +1,7 @@
 # Scene ID: roll
 title: The voter rolls
 new-page: true
+face-image: history/voter_register.jpg
 
 = The voter rolls
 

@@ -1,5 +1,6 @@
 title: Short time at the works
 new-page: true
+face-image: history/short_time.jpg
 on-arrival: repStage = 5
 
 = Short time at the works
@@ -22,7 +23,7 @@ on-arrival: {! window.Ballot.policy(Q,5,1); !}
 
 The men are back on full time. The railway has accepted delivery of the first cars on credit. [? if cabinet = 7 and laborOurs = 0 : The Communist labor minister gets the pickets to go back to work. ?]
 
-- @electoral_roll: Continue
+- @branches: Continue
 
 @savings
 on-arrival: {! window.Ballot.policy(Q,5,2); !}
@@ -31,14 +32,14 @@ The works balance their books. At the next union meeting the unemployed fill the
 
 [? if redBreak = 5 : The Communist ministers resign. ?][? if redBreak = 5 and cabinet = 6 : We lose the confidence vote and go into opposition. ?][? if redBreak = 5 and cabinet = 1 : We have enough seats to carry on alone. ?]
 
-- @electoral_roll: Continue
+- @branches: Continue
 
 @rotate
 on-arrival: {! window.Ballot.policy(Q,5,3); !}
 
 The engineers vote to take turns on short time. Each week a different crew draws relief from the union fund.
 
-- @electoral_roll: Continue
+- @branches: Continue
 
 @wages
 view-if: laborOurs = 1
@@ -48,7 +49,7 @@ on-arrival: {! window.Ballot.policy(Q,5,5); !}
 
 The foremen agree to keep all the men on the books. On Friday the pay clerk opens a second window for the state allowance.
 
-- @electoral_roll: Continue
+- @branches: Continue
 
 @out
 view-if: cabinet = 6
@@ -56,4 +57,8 @@ on-arrival: {! window.Ballot.policy(Q,5,4); !}
 
 The foundries join the strike. By the second week the minister agrees to receive a delegation of the unemployed.
 
-- @electoral_roll: Continue
+- @branches: Continue
+
+@branches
+on-arrival: {! window.Caucus.branches(Q,5); !}
+go-to: walkout if repBranch > 0; sopron if repBranch = 0

@@ -1,0 +1,29 @@
+title: The depot strike
+new-page: true
+face-image: history/military_strike.jpeg
+
+= The depot strike
+
+We gave the officers the railways last August. Now they have arrested the night shift at the grain depot for refusing to load a troop train. The railway union has called a strike.
+
+Our branch secretary is among the men under arrest.
+
+- @army: Suspend the strike delegates and let the army clear the depots.
+- @union: Dismiss the officers and return the lines to the union.
+- @town: Release the men and give the towns control of the depots.
+
+@army
+choose-if: votes > 2
+unavailable-subtitle: We have too few delegates left to survive the walkout.
+on-arrival: {! window.Line.showdown(Q,1); !}
+go-to: danube_route
+
+@union
+choose-if: r >= 2
+unavailable-subtitle: We cannot spare two battalions.
+on-arrival: {! window.Line.showdown(Q,2); !}
+go-to: danube_route
+
+@town
+on-arrival: {! window.Line.showdown(Q,3); !}
+go-to: danube_route

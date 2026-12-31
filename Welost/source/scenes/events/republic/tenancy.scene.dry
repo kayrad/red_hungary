@@ -1,5 +1,6 @@
 title: The spring sowing
 new-page: true
+face-image: history/tenancy.jpg
 on-arrival: repStage = 4
 
 = The spring sowing
@@ -23,15 +24,15 @@ on-arrival: {! window.Ballot.policy(Q,4,1); !}
 
 By harvest time the county offices have issued the first deeds. [? if farmMinister = 1 : Szabó has persuaded the county banks to accept the bonds at face value. ?] The unions lose some of their best organizers to the new small farms.
 
-- @short_time: Continue
+- @branches: Continue
 
 @boards
 view-if: land = 0 and cabinet != 6
 on-arrival: {! window.Ballot.policy(Q,4,2); !}
 
-The farm workers elect their boards. [? if brokePact = 1 : Szabó resigns that evening. We lose the confidence vote and return to the opposition benches. ?][? if farmExit = 1 and cabinet = 8 : We lose Szabó and keep a narrow majority with the Christian Socialists. ?][? if farmExit = 0 : The Smallholders begin collecting signatures for a new election. ?]
+The farm workers elect their boards. [? if brokePact = 1 : Szabó resigns that evening. We lose the confidence vote and return to the opposition benches. ?][? if farmExit = 1 and cabinet = 8 : We lose Szabó and keep a narrow majority with the Christian Social People’s Party. ?][? if farmExit = 0 : The Smallholders begin collecting signatures for a new election. ?]
 
-- @short_time: Continue
+- @branches: Continue
 
 @loans
 view-if: land != 0 and cabinet != 6
@@ -39,7 +40,7 @@ on-arrival: {! window.Ballot.policy(Q,4,3); !}
 
 With the treasury standing surety, the banks advance the money in time for sowing. [? if farmMinister = 1 : Szabó gets the banks to wait until harvest for the first payment. ?]
 
-- @short_time: Continue
+- @branches: Continue
 
 @seed
 view-if: agricultureOurs = 1
@@ -47,18 +48,22 @@ on-arrival: {! window.Ballot.policy(Q,4,6); !}
 
 The Agriculture Ministry lends the seed until harvest. The mills in Budapest have to wait another week for their grain.
 
-- @short_time: Continue
+- @branches: Continue
 
 @tenants
 on-arrival: {! window.Ballot.policy(Q,4,4); !}
 
 The farmhands agree to stay through the harvest for a share of the grain. In the next county the men have already asked for copies of the agreement.
 
-- @short_time: Continue
+- @branches: Continue
 
 @wait
 on-arrival: {! window.Ballot.policy(Q,4,5); !}
 
 The budget passes without a farm credit. Several villages have sent their petitions straight to the Smallholders.
 
-- @short_time: Continue
+- @branches: Continue
+
+@branches
+on-arrival: {! window.Caucus.branches(Q,4); !}
+go-to: walkout if repBranch > 0; trianon if repBranch = 0

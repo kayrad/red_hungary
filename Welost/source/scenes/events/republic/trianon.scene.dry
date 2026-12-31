@@ -1,0 +1,90 @@
+title: The peace terms
+new-page: true
+face-image: history/trianon.jpg
+on-arrival: {! window.Line.draft(Q); !}
+
+= The peace terms
+
+We have the map from Paris. At Komárom the frontier runs between the station and the shipyard. Further east, the railway through Nagyvárad goes to Romania.
+
+[? if cabinet = 6 : We are in opposition. The cabinet will take one amendment from our deputies. ?][? if cabinet != 6 : We can still send instructions to the delegation before the Allies give us their final answer. ?]
+
+- @claims: Draw up our reply.
+- @original: Accept the Allied draft.
+
+@claims
+new-page: true
+
+= The Hungarian delegation
+
+[? if cabinet = 6 : The cabinet will take one of our claims. ?][? if cabinet != 6 : We may ask for two districts. ?] [? if augustTreaty = 1 : We settled the Romanian border last August. ?]
+
+- @send: Send our terms to Paris.
+- @original: Sign the Allied draft without changes.
+
+@send
+on-arrival: {! window.Line.tallyClaims(Q); !}
+go-to: empty if bidCount = 0; counter if gap > 0; reply if gap = 0 and bidCount > 0
+
+@empty
+new-page: true
+
+= The draft
+
+We have asked for no change to the frontier. There is no reason to offer any concessions.
+
+- @claims: Review our instructions.
+- @original: Sign the original draft.
+
+@counter
+new-page: true
+
+= A telegram from Paris
+
+The Allies have refused our terms. Our offer fell short by [+ gap +] [? if gap = 1 : point. ?][? if gap > 1 : points. ?] We can still revise our instructions before the treaty is signed.
+
+[? if bidCount = 2 : Our delegates suggest we drop one of the claims. ?][? if railPact = 0 and repDebt < 4 and bidCount = 1 : The Allied railway commission has asked who will pay the freight on through trains. ?][? if grainPact = 0 and order >= 3 and bidCount = 1 : The Austrian delegates have asked us for flour. ?]
+
+- @claims: Change our offer.
+- @original: Accept the original frontier.
+
+@reply
+new-page: true
+
+= A telegram from Paris
+
+Our delegates have secured [? if komarno = 1 : Komárom ?][? if subotica = 1 and komarno = 1 : and ?][? if subotica = 1 : Szabadka ?][? if oradeaTown = 1 and bidCount = 2 : and ?][? if oradeaTown = 1 : Nagyvárad ?]. We have until Friday to sign.
+
+[? if railPact = 1 : The treasury must cover the freight on through trains. ?][? if reduction = 1 : We must disband the reserves. ?][? if grainPact = 1 : We must cut the bread ration to supply Vienna. ?]
+
+- @agreed: Sign the revised treaty.
+- @claims: Change our instructions.
+- @original: Sign the original draft instead.
+
+@agreed
+go-to: sign
+
+@original
+on-arrival: {! window.Line.concede(Q,'original'); !}
+go-to: sign
+
+@sign
+new-page: true
+face-image: history/trianon-sign.jpg
+on-arrival: {! window.Line.sign(Q); !}
+
+= The Treaty of Trianon
+
+We have just heard from Versailles. The treaty was signed this afternoon, June 4, at the Grand Trianon.
+
+[? if borderGain = 0 : Our delegation signed the original draft. Nagyvárad and its markets will be on the Romanian side of the border. ?][? if komarno = 1 : The men at Komárom can walk across the bridge to work without a passport. ?][? if oradeaTown = 1 : We have kept the junction at Nagyvárad. The grain trains can run straight through to Debrecen. ?][? if subotica = 1 : The farmers outside Szabadka can still sell their wheat in Szeged without paying customs duty. ?]
+
+[? if reduction = 1 : We have sent the reservists home. ?][? if railPact = 1 : The railways have sent their first bill to the treasury. ?][? if grainPact = 1 : We have cut the flour ration to meet the Vienna deliveries. ?]
+
+The treaty awards the western districts to Austria. Our officials are to stay until the handover.
+
+- @leave: Continue
+
+@leave
+on-arrival: {! Q.peaceDate=''; !}
+go-to: ratification

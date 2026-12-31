@@ -1,5 +1,6 @@
 title: Rooms to let
 new-page: true
+face-image: history/housing_bill.png
 on-arrival: repStage = 8
 
 = Rooms to let
@@ -22,7 +23,7 @@ on-arrival: {! window.Ballot.policy(Q,8,1); !}
 
 We begin work on the first block in Újpest. [? if educationHaller = 1 : We take up Haller’s offer and move twelve families into the school. ?] For the time being the conductor and his family are staying with his brother. [? if cabinet = 7 and laborOurs = 0 : The labor minister gets the building unions to take on the unemployed. ?][? if farmMinister = 1 : Szabó secures a market for the village sawmills supplying the site. ?]
 
-- @oath: Continue
+- @branches: Continue
 
 @release
 on-arrival: {! window.Ballot.policy(Q,8,2); !}
@@ -31,7 +32,7 @@ Vacant rooms appear in the papers again. The tenants’ association votes to bre
 
 [? if redBreak = 8 : The Communist ministers leave the cabinet to join the rent strike. ?][? if redBreak = 8 and cabinet = 6 : We lose the confidence vote and go into opposition. ?][? if redBreak = 8 and cabinet = 1 : We have enough seats to carry on alone. ?]
 
-- @oath: Continue
+- @branches: Continue
 
 @timber
 view-if: agricultureOurs = 1
@@ -39,7 +40,7 @@ on-arrival: {! window.Ballot.policy(Q,8,4); !}
 
 The Agriculture Ministry sends the first wagons to Újpest. The villages that ordered the timber for barn repairs have to wait until spring.
 
-- @oath: Continue
+- @branches: Continue
 
 @lodgings
 view-if: laborOurs = 1
@@ -47,11 +48,15 @@ on-arrival: {! window.Ballot.policy(Q,8,5); !}
 
 Our labor inspectors find two empty office buildings beside the depot. The tram company agrees to convert them after a day’s strike.
 
-- @oath: Continue
+- @branches: Continue
 
 @bailiffs
 on-arrival: {! window.Ballot.policy(Q,8,3); !}
 
 When the bailiff arrives, every tram on the street has stopped. The police commissioner asks the garrison for help.
 
-- @oath: Continue
+- @branches: Continue
+
+@branches
+on-arrival: {! window.Caucus.branches(Q,8); !}
+go-to: walkout if repBranch > 0; oath if repBranch = 0

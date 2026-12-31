@@ -1,13 +1,15 @@
 # Scene ID: austrian_terms
 title: The Vienna ballot
 new-page: true
-face-image: https://upload.wikimedia.org/wikipedia/commons/b/bc/19061219_wien_rathaus.jpg
+face-image: history/austria.jpg
 
 = The Vienna ballot
 
 Vienna insists on a secret ballot in the factories before Austria signs the charter. A few of our delegates have told us in private that they might lose their seats.
 
 [? if at = 2 : Our commandant in Vienna has already picked the men he means to send. ?] [? if cuts > 0 : Vienna also insists that we seat the suspended delegates. ?]
+
+[? if cz >= 2 and cz < 4 and sk != 4 and skRule != 1 and turn = 23 : If Austria joins, we can negotiate directly with Prague through Vienna. ?]
 
 - @admit: Hold the elections and admit Austria.
 - @force: Accept the commandant’s list and sign with his delegates.

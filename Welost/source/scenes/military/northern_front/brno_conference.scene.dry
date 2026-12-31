@@ -1,12 +1,12 @@
 # Scene ID: brno_conference
 # Heading: The armistice commission
 # Story: Hundreds of Slovak railwaymen and their families have come to Miskolc since Prague took over the railways. The Czech delegates offer an amnesty to those who go home. Many are still afraid to return.
-# Story_2: Slovak guards now patrol the Morava. The armistice allows civilian trains to cross the river, and the railwaymen in Košice want to resume service to Vienna.
+# Story_2: Slovak guards now patrol the Morava. The armistice allows civilian trains to cross the river, and the Slovak council wants to resume trade with Austria.
 #
 # Choice_1: Let the unions issue travel passes and feed the passengers.
 # Result_1: The unions open offices at the border stations. A pass entitles each passenger to a hot meal.
 #
-# Choice_2: Lend our spare engines to the Austrian railwaymen.
+# Choice_2: Lend our spare engines to Austria.
 # Result_2: The Austrians put the engines to work on the Vienna mail train. Our military couriers can go back to their units.
 #
 # Choice_3: Give the grain trains priority.
@@ -28,7 +28,7 @@
 # Choice_2_3: Send the delegates to Prague with a military escort.
 # Result_2_3: Our troops take up positions outside Prague. The engineers refuse to work under military orders and close the shops.
 # Blocked_2_2: Our troops have no way through Slovakia.
-# Blocked_2_3: Without the Brno railwaymen, we need guns from Soviet Ukraine.
+# Blocked_2_3: Without a strike in Brno we need artillery from Soviet Ukraine.
 # Blocked_2_4: We need the Czech strike committees, Slovak escorts and arms from Soviet Ukraine.
 # Blocked_2_5: We have too few reserves to face the reinforced Prague garrison.
 # Choice_3_2: Hold the crossings while the workers move their equipment to Vienna.

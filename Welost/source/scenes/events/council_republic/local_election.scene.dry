@@ -1,5 +1,6 @@
 title: The council elections
 new-page: true
+face-image: history/local_election.jpg
 
 = The council elections
 
@@ -27,6 +28,7 @@ go-to: returns
 
 @returns
 new-page: true
+face-image: history/local_election-returns.jpg
 
 = The local returns
 

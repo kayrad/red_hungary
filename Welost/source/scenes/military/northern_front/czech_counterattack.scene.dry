@@ -22,7 +22,7 @@
 # Story_5: The river guard has taken up positions alongside our artillery.
 # Story_6: Our gunners are the only troops left at the crossing.
 # Story_7: The Brno factory committee asks us to hold the bridge.
-# Story_8: Czech troops have crossed into Slovakia. The railwaymen in Žilina are handing out rifles at the station and have asked us for help.
+# Story_8: Czech troops have crossed into Slovakia. The Slovak council has called up the local militia and asked us for reinforcements.
 # Story_9: Czech troops have reached the border north of Miskolc. Our patrols along the railway are falling back toward the town.
 # Choice_1_2: Send the guns north by train.
 # Result_1_2: The crews unload the guns beside the tracks and open fire. The Czech infantry falls back.
@@ -35,7 +35,7 @@
 # Choice_3_2: Keep the railway open until the civilians are out.
 # Result_3_2: The last of our patrols returns to Miskolc. We have given up the northern line.
 # Result_3_3: Czech troops enter Prague as the last train pulls out for Budapest.
-# Result_3_4: The railwaymen leave Žilina on the last train to Budapest. Czech troops occupy the junction.
+# Result_3_4: We withdraw from Žilina. Czech troops occupy the town.
 #
 # Choice_4: Agree to a ceasefire and withdraw from Czechia.
 # Choice_4_2: Offer a ceasefire along the Morava.

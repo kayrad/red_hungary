@@ -1,10 +1,12 @@
 window.Ballot = (() => {
   'use strict';
-  const names=['MSZDP','Smallholders','Károlyi Party','Civic Radicals','Christian Socialists','KMP','Independence Party','National Conservatives','Unity Party','Independent Social Democrats'];
+  const names=['MSZDP','Smallholders','Party of Independence and 1848','Civic Radicals','Christian Social People’s Party','KMP','Independence Party','Party of National Union','Unity Party','Independent Social Democrats'];
   const colours=['#dc1017','#53924a','#4984b8','#dfc53a','#28231f','#860006','#715698','#80522b','#39454d','#da7589'];
   const cabinets=['Negotiations','MSZDP','Democratic Left','Republican Coalition','Workers’ and Peasants’ Coalition','National Council Coalition','Opposition','Workers’ Front','Social Reform Coalition','Frontier Defense Coalition','United Social Democrats','Town and Country Coalition'];
   const listFlags=['splitPolicy','churchPolicy','farmExit','unityList','farmList','churchList','churchDeal','nationalDeal','unionDeal','ruralDeal','coalitionRed','schoolBill','borderBill','reliefBill','monarchy'];
   function reset(q){
+    for(const k of ['peaceOpen','leverage','railPact','reduction','grainPact','komarno','oradeaTown','subotica','borderGain','ratified','westDeal','pressPolicy','pressBreak','viennaTalks','austrianOffer','austrianTrust','bidLimit','bidCost','bidCount','gap','revisions','commandVote','commandEnd','directorate','reopened'])q[k]=0;
+    q.peaceDate='';q.skOffer='';q.budgetVotes=0;q.budgetBreak=0;q.budgetCause=0;
     for(const k of listFlags)q[k]=0;
     q.justiceLovaszy=q.educationHaller=q.healthGarami=q.farmRefusal=0;
     clearTalks(q);
@@ -63,9 +65,9 @@ window.Ballot = (() => {
   function relations(q){
     const farms=q.land===2?-3:(q.land===1?1:0)+(q.ruralPact||0)+(q.landBill===3?1:q.landBill===5?-1:0);
     const independence=q.szeged_deal?-3:(q.joinedCabinet?1:0)+(q.smuts===1?1:0)-(q.officers===2?1:0);
-    const radicals=q.rolls===2?-3:(q.franchise||0)+(q.constitutionBill===1?1:0)+(q.joinedCabinet?1:0)-(q.constitutionBill===2?1:0);
+    const radicals=q.pressPolicy===1||q.rolls===2?-3:(q.franchise||0)+(q.constitutionBill===1?1:0)+(q.joinedCabinet?1:0)-(q.constitutionBill===2?1:0);
     const right=-2+(q.szeged_deal?1:0)+(q.officers===2?1:0)-(q.land===2?1:0);
-    let kun=-1+(q.kun_contact?1:0)+(q.kun_policy===0?1:q.kun_policy===2?-2:0)
+    let kun=-1-(q.pressPolicy===1?3:0)+(q.kun_contact?1:0)+(q.kun_policy===0?1:q.kun_policy===2?-2:0)
       +(q.mayPolicy===3?2:0)-(q.mayPolicy===2?2:0)-(q.raids?1:0)
       +(q.strikeLaw===1||q.strikeLaw===4?1:0)+(q.rolls===1?1:0)
       -(q.szeged_deal?1:0)-(q.constitutionBill===2?1:0);
@@ -98,7 +100,7 @@ window.Ballot = (() => {
     const towns=9+7*q.franchise+(q.entente>=6?4:0)+(second&&q.constitutionBill===1?3:0);
     const factory=extra=>clamp(52+3*w+2*o+2*trust-(q.banned?banBacklash:3*k)+5*q.hours+(q.mayPolicy===3?6:0)+(campaign===1?mills+extra:0),12,86);
     const village=extra=>clamp(10+2*p+(q.land===1?9:q.land===2?-5:0)+4*q.ruralBranch+3*q.ruralPact+trust+(campaign===2?farms+extra:0),4,67);
-    const town=clamp(19-(q.augustTreaty?(second?3:6):0)+2*l+2*o+3*q.franchise+trust+(q.mayPolicy===2?-4:0)+(q.army>=7?2:0)+(campaign===3?towns:0),6,72);
+    const town=clamp(19+(second?(q.borderGain||0)*2-(q.westDeal===3?3:0):0)-(q.augustTreaty?(second?3:6):0)+2*l+2*o+3*q.franchise+trust+(q.mayPolicy===2?-4:0)+(q.army>=7?2:0)+(campaign===3?towns:0),6,72);
     const restricted=second&&q.rolls===2;
     const layoffs=q.strikeLaw===2;
     const hiring=q.strikeLaw===1;
@@ -448,6 +450,23 @@ window.Ballot = (() => {
   function losePartner(q){
     distribute(q,6);q.brokePact=1;q.cabinet=6;q.cabinetSeats=q.oppSeats;q.repTrust-=2;
   }
+  function pledge(q,id){
+    if(id===1)Caucus.react(q,-7,16,26);
+    if(id===2)Caucus.react(q,-4,4,12);
+    if(id===3)Caucus.react(q,8,-6,-12);
+    q.pressPolicy=id;q.pressBreak=0;q.peaceDate='';
+    if(id===1){
+      q.entente=Math.max(0,q.entente-2);q.order++;q.legitimacy=Math.max(0,q.legitimacy-2);q.workers--;q.nationalDeal=(q.nationalDeal||0)+2;
+      if([2,5,7].includes(q.cabinet))q.pressBreak=q.cabinet===7?5:3;
+    }else if(id===2){
+      q.entente=Math.max(0,q.entente-1);q.nationalDeal=(q.nationalDeal||0)+1;q.repTrust--;
+    }else{
+      q.workers=Math.min(10,q.workers+1);q.order=Math.max(0,q.order-1);q.nationalDeal=(q.nationalDeal||0)-2;
+      if(q.cabinet===9)q.pressBreak=6;
+    }
+    if(q.pressBreak)withdraw(q,q.pressBreak);
+    Caucus.settle(q);
+  }
   function policy(q,stage,choice){
     const inOffice=q.cabinet!==6;
     if(inOffice){
@@ -470,6 +489,15 @@ window.Ballot = (() => {
       if(stage===8&&q.cabinet===10&&choice===2){q.unionDeal--;q.repTrust--;}
       if(stage===9&&q.cabinet===9&&[3,5].includes(choice)){q.nationalDeal--;q.repTrust--;}
     }
+    const reactions={
+      10:{2:[-6,12,10],3:[10,-9,-4]},
+      3:{1:[8,-5,-8],2:[-8,18,27],3:[-4,4,9],4:[18,-5,-12],5:[-8,3,10]},
+      4:{1:[-4,6,6],2:[18,-6,-12],4:[12,-6,-8],5:[-5,10,18]},
+      5:{1:[6,-7,-6],2:[-6,23,30],3:[4,-10,-12],4:[21,-6,-15],5:[7,-8,-8]},
+      6:{1:[8,-6,-12],2:[-7,18,24],3:[7,-6,-6]},
+      8:{1:[6,-7,-8],2:[-7,19,22],3:[20,-8,-12],5:[8,-6,-7]}
+    };
+    const change=reactions[stage]?.[choice];if(change)Caucus.react(q,...change);
     q.repStage=stage;
     if(q.cabinet===7&&choice===2&&[3,5,6,8].includes(stage)){
       q.redBreak=stage;
@@ -535,9 +563,16 @@ window.Ballot = (() => {
       if(choice===3){q.repSafety+=q.entente>=5?1:-1;q.repTrust++;q.legitimacy++;}
       if(choice===4){q.repSafety+=q.order>=4?2:0;q.order--;}
       if(choice===5){q.repSafety+=q.entente>=5?2:0;q.legitimacy--;}
-      const safe=q.repSafety+(q.repTrust>=3?1:0)-(q.order<3?1:0);
-      const crisis=q.repDebt>=4||q.repTrust<1||q.order<2;
-      q.repEnd=safe<1?1:q.cabinet===6?2:crisis?3:q.cabinet===1?4:5;
+      const safe=q.repSafety-(q.pressPolicy===1?1:0)+(q.repTrust>=3?1:0)-(q.order<3?1:0);
+      const partnersLost=inOffice&&q.cabinet!==1&&(q.repTrust<1||(q.repDebt>=4&&q.order<2));
+      q.budgetCause=partnersLost?(q.repDebt>=4&&q.order<2?1:3):0;
+      q.withdrawnSeats=partnersLost?Math.max(0,q.cabinetSeats-q.ourSeats):0;
+      q.budgetBreak=Number(partnersLost);
+      q.budgetVotes=!inOffice?0:partnersLost?q.ourSeats:Math.max(q.ourSeats,q.cabinetSeats||0);
+      q.repEnd=safe<1?1:!inOffice?2:q.budgetVotes<101?3:q.ourSeats>=101?4:5;
+      if(q.repEnd===4&&partnersLost){
+        q.cabinet=1;q.cabinetSeats=q.ourSeats;distribute(q,1);
+      }
     }
     Caucus.settle(q);
   }
@@ -652,16 +687,16 @@ window.Ballot = (() => {
     if(pacts.children('p').length>1)list.before(pacts);
   }
   const partyNotes=[
-    'Our party draws much of its support from the trade unions.',
+    'The MSZDP draws much of its support from the trade unions.',
     'Szabó wants the estates divided into family farms.',
     'Károlyi wants a parliamentary republic and an agreement with the Entente.',
     'Jászi favors a secret ballot and equal rights for the nationalities.',
-    'The Christian Socialists defend parish schools and support social insurance.',
+    'The Christian Social People’s Party defends parish schools and supports social insurance.',
     'Kun wants the workers’ councils to govern Hungary.',
     'Lovászy opposes territorial concessions and wants a stronger army.',
-    'The National Conservatives defend the estates and want the monarchy back.',
+    'The Party of National Union defends the estates and wants the monarchy back.',
     'Bethlen has brought the opposition together on a common list.',
-    'Our former right wing stands on its own union ticket.'
+    'The former MSZDP right wing stands on its own union ticket.'
   ];
   const order=[0,5,9,3,2,6,1,4,7,8];
   function visible(q,i){
@@ -683,7 +718,7 @@ window.Ballot = (() => {
     }
     const scores=relations(q);
     const leaders=[
-      null,['Agrarianism','Nagyatádi Szabó'],['Liberal Republicanism','Károlyi'],
+      null,['Agrarianism','Szabó'],['Liberal Republicanism','Károlyi'],
       ['Social Liberalism','Jászi'],['Social Catholicism','Haller'],['Communism','Kun'],
       ['National Liberalism','Lovászy'],['Monarchism','Bethlen'],
       ['National Conservatism','Bethlen'],['Reformist Social Democracy','Garami']
@@ -702,7 +737,7 @@ window.Ballot = (() => {
   }
   const voters=['Workers','New Middle Class','Petty Bourgeoisie','Rural','Landless Peasants','Unemployed'];
   const ink=['#b20f17','#356b32','#286497','#876305','#28231f','#760006','#674683','#80522b','#39454d','#a33861'];
-  const brief=['MSZDP','Smallholders','Károlyi','Radicals','Christian Socialists','KMP','Independence','Conservatives','Unity','Independent Socialists'];
+  const brief=['MSZDP','Smallholders','Independence (1848)','Radicals','Christian Social','KMP','Independence','National Union','Unity','Independent Socialists'];
   function returnsList(el,votes,parties){
     for(const i of parties){
       const value=(votes[i]/10).toFixed(1)+'%';
@@ -739,9 +774,10 @@ window.Ballot = (() => {
     }
     if(!q.repStage)return false;
     if(tab==='Main'){
-      head(dates[q.repStage]);
+      head(q.peaceDate||dates[q.repStage]);
       if(q.repEnd===1){line('The Assembly has been dissolved.');return true;}
       if(q.repEnd===3)line('A caretaker government holds office.');
+      if(q.repEnd>=3&&q.budgetVotes!=null)line('Budget: '+q.budgetVotes+' votes in favor (101 needed).');
       else line('MSZDP: '+(q.cabinet===6?'in opposition':q.cabinet?'in government':q.pollOpen?'campaigning':'in talks'));
       if(q.repEnd!==3&&q.cabinet&&q.cabinet!==6)line('Cabinet: '+cabinets[q.cabinet]+' ('+q.cabinetSeats+' seats)');
       if(q.cabinet===6)line(q.rightSeats>=101?'Right-wing majority: '+bloc(JSON.parse(q.returns).seats).map(i=>names[i]).join(', '):q.oppSeats>=101?'A non-socialist majority governs.':'A minority ministry holds office.');
@@ -769,14 +805,15 @@ window.Ballot = (() => {
       }
       if(q.repStage===1)line('Election: October 1919');
       if(q.pollYear===1919&&q.repStage>=6&&q.repStage<=7)line('Election: May 1922');
+      if(q.ratified&&!q.peaceDate){head('Frontiers');el.append(window.Line.peaceMap(q))}
       head('Public support');
       const rating=n=>window.dendryUI.dendryEngine._getQDisplay(n,'level');
       line('Labor support: '+rating(q.workers));line('Peasant support: '+rating(q.peasants));line('Public order: '+rating(q.order));
-      head('Republic');if(q.augustTreaty)line('Reserves: '+(q.reservePermit?'one brigade authorized':'call-up suspended'));line('Treasury: '+(q.repDebt>=3?'in arrears':q.repDebt?'borrowing':'balanced'));
+      head('Republic');if(q.reduction)line('Reserves: disbanded');if(q.augustTreaty)line('Reserves: '+(q.reservePermit?'one brigade authorized':'call-up suspended'));line('Treasury: '+(q.repDebt>=3?'in arrears':q.repDebt?'borrowing':'balanced'));
       line('Army loyalty: '+(q.repSafety>=3?'firm':q.repSafety>=1?'uncertain':'poor'));
       return true;
     }
     return false;
   }
-  return {lists,reset,local,congress,chair,open,count,form,bargain,submit,leaveTalks,decideBill,policy,panel,showResults,forecast,merged,restore};
+  return {pledge,lists,reset,local,congress,chair,open,count,form,bargain,submit,leaveTalks,decideBill,policy,panel,showResults,forecast,merged,restore};
 })();

@@ -65,6 +65,6 @@ go-to: danube_route
 bill('April 1922',D,'at','may-day-hungary',story.rent_strike.Heading,
 volunteers?story.rent_strike.Story:story.rent_strike.Story_2,
 opt(volunteers?story.rent_strike.Choice_1:story.rent_strike.Choice_1_2,{at:3,grain:g-(volunteers?0:1),votes:v-(volunteers?1:0)},story.rent_strike.Result_1,volunteers?(v<=1?story.rent_strike.Blocked_1:''):!at&&cz!==3?story.rent_strike.Blocked_1_2:bread()),
-opt(story.rent_strike.Choice_2,{at:3,grain:g-3},story.rent_strike.Result_2,bread(3)),
+opt(story.rent_strike.Choice_2,{at:3,grain:g-(q.westDeal===1?2:3)},story.rent_strike.Result_2,bread(q.westDeal===1?2:3)),
 opt(story.rent_strike.Choice_3,{at:0,r:r+1,grain:g+1},story.rent_strike.Result_3),
 opt(story.rent_strike.Choice_4,{at:2,r:r-2,grain:g-1,votes:v-1},story.rent_strike.Result_4,!at&&!volunteers?story.rent_strike.Blocked_4:troops(2)||bread()||(v<2?'The unions will bring us down.':'')))
