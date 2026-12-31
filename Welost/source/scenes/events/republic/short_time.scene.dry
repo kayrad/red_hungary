@@ -8,6 +8,8 @@ The engineering works at Csepel have orders for three days a week. On Friday the
 
 [? if cabinet = 7 and laborOurs = 1 : The Communist deputies have joined the pickets outside the works. ?][? if cabinet = 7 and laborOurs = 0 : The Communist Minister of Labor has promised the men that nobody will lose his job. ?][? if hours = 1 : We won the eight-hour day. The men ask what we can do about the three-day week. ?][? if cabinet = 6 : The ministry proposes to let the employers dismiss the newest hands first. ?]
 
+[? if cabinet = 10 : We need Garami’s votes in the Assembly. He wants us to rule out dismissals. ?]
+
 - @orders: Place a public order for railway equipment.
 - @savings: Back the employers’ plan to lay off men.
 - @rotate: Ask the unions to share the work among all the men.
@@ -41,6 +43,8 @@ The engineers vote to take turns on short time. Each week a different crew draws
 @wages
 view-if: laborOurs = 1
 on-arrival: {! window.Ballot.policy(Q,5,5); !}
+
+[? if healthGarami = 1 : We use the union clinics to pay the men on sick leave. ?]
 
 The foremen agree to keep all the men on the books. On Friday the pay clerk opens a second window for the state allowance.
 

@@ -5,7 +5,7 @@ new-page: true
 
 On April 7 the workers, soldiers and farm laborers elect their local councils. Women may vote on the same terms as men. Employers have been struck off the rolls.
 
-We have merged with the Communists. In the metalworkers’ hall the secretary reads out the party list. Someone asks who put it together.
+We have merged with the Communists. At the metalworkers’ meeting we get our first look at the joint list. We had no say in choosing the candidates.
 
 [? if hours = 1 : The men who led the campaign for the eight-hour day have brought a list of their own. ?][? if ruralBranch = 1 : The farm workers’ branches have sent in their nominations by post. ?]
 

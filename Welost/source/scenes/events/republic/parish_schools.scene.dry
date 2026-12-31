@@ -1,0 +1,33 @@
+title: The parish schools
+new-page: true
+
+= The parish schools
+
+We need classrooms for our evening courses. In many villages the only school belongs to the parish. The Christian Socialists will help us get the keys if we leave the schools in church hands.
+
+[? if right_out = 1 : Our former comrades on the Right have already booked several halls. We shall face them at the polls as Independent Social Democrats. ?]
+
+- @parish: Make an agreement with the parishes.
+- @public: Bring the parish schools under municipal control.
+- @rent: Rent rooms from the cooperatives.
+
+@parish
+on-arrival: churchPolicy = 1; left_dissent += 6; peasants += 1
+
+We open our first classes after the harvest. Our teachers object to having to clear the reading list with the priest.
+
+- @campaign_vote: Start the campaign.
+
+@public
+on-arrival: churchPolicy = 2; workers += 1; right_dissent += 6
+
+We win the teachers’ support. In the villages we now face joint meetings of the Christian Socialists and the National Conservatives.
+
+- @campaign_vote: Start the campaign.
+
+@rent
+on-arrival: churchPolicy = 3; order -= 1; legitimacy += 1
+
+We have to take the rent out of our relief fund.
+
+- @campaign_vote: Start the campaign.

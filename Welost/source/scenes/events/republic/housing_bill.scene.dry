@@ -6,7 +6,9 @@ on-arrival: repStage = 8
 
 A tram conductor in Budapest pays more for his room than he did for a whole flat before the war. The tenants’ association has sent him to speak for the families facing eviction.
 
-[? if cabinet = 7 : The Communist ministers have signed the tenants’ petition to keep rents down. ?][? if cabinet = 6 : The cabinet has refused to hear him. ?][? if cabinet = 4 : Szabó asks why the villages should pay to house the capital. ?]
+[? if cabinet = 7 : The Communist ministers have signed the tenants’ petition to keep rents down. ?][? if cabinet = 6 : The cabinet has refused to hear him. ?][? if cabinet = 4 or cabinet = 11 : Szabó asks why the villages should pay to house the capital. ?]
+
+[? if cabinet = 10 : We promised Garami a hearing for the tenants before any rent increase. ?][? if educationHaller = 1 : Haller offers us the parish schoolrooms for families waiting for a flat. ?]
 
 - @build: Build municipal flats with a loan from the treasury.
 - @release: Vote to lift the rent controls.
@@ -18,7 +20,7 @@ A tram conductor in Budapest pays more for his room than he did for a whole flat
 view-if: cabinet != 6
 on-arrival: {! window.Ballot.policy(Q,8,1); !}
 
-The city breaks ground on the first block in Újpest. For the time being the conductor and his family are staying with his brother. [? if cabinet = 7 and laborOurs = 0 : The labor minister gets the building unions to take on the unemployed. ?][? if cabinet = 4 and agricultureOurs = 0 : Szabó secures a market for the village sawmills supplying the site. ?]
+We begin work on the first block in Újpest. [? if educationHaller = 1 : We take up Haller’s offer and move twelve families into the school. ?] For the time being the conductor and his family are staying with his brother. [? if cabinet = 7 and laborOurs = 0 : The labor minister gets the building unions to take on the unemployed. ?][? if farmMinister = 1 : Szabó secures a market for the village sawmills supplying the site. ?]
 
 - @oath: Continue
 

@@ -15,4 +15,8 @@ new-page: true
 
 [? if augustTreaty = 1 and repEnd != 1 : The Allied inspectors leave at the end of December. Our branch in Cluj now sends its dues to Bucharest. ?][? if augustTreaty = 1 and repEnd = 1 and reservePermit = 0 : When we needed the reservists, their rifles were still under Allied seal. ?]
 
+[? if monarchy = 1 and repEnd = 1 : We hear from our printers that the monarchists have put the restoration of the crown on the order paper. ?][? if monarchy = 1 and repEnd != 1 : We have kept the question of the crown out of the Assembly for another year. ?]
+
+[? if repEnd = 5 and (cabinet = 8 or cabinet = 11) : We still need the Christian Socialists to pass the school budget. ?][? if repEnd = 5 and cabinet = 9 : We agree to put the frontier claims before the Assembly in January. ?][? if repEnd = 5 and cabinet = 10 : We sit beside our former comrades in the cabinet. At the union elections we still run separate lists. ?]
+
 - @root.start_menu: Play again.

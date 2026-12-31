@@ -10,6 +10,8 @@ Horthy offers to put his National Army at the disposal of the government. His of
 
 [? if cabinet = 7 : The Communist ministers refuse to sign an order admitting Horthy’s men. ?][? if szeged_deal = 1 : They have brought a copy of the terms we discussed with them last June. ?][? if cabinet = 6 and augustTreaty = 1 : We hear that the cabinet intends to ask for an exemption. ?][? if cabinet = 6 and augustTreaty != 1 : The cabinet has already agreed in principle. Our men in the railway yards know when the first train is due. ?][? if cabinet != 6 : The Budapest garrison refuses to admit them to the capital without a written order. ?]
 
+[? if cabinet = 9 : We have agreed with Lovászy to hear the officers in Budapest. He objects to calling in the Allies. ?]
+
 - @disband: Disband the units. Take men into the army one at a time.
 - @accept: Accept Horthy’s offer.
 - @brigade: Pay off the officers and register one reserve brigade.
@@ -48,7 +50,7 @@ The National Army takes over the southern garrisons. Several of our branch secre
 @inquiry
 on-arrival: {! window.Ballot.policy(Q,3,3); !}
 
-The hearings run on for weeks. Three railwaymen identify an officer who had them beaten at Szeged. His appointment is held up. [? if foreignPartner = 1 : Károlyi obtains copies of the French reports on the other officers. ?]
+The hearings run on for weeks. Three railwaymen identify an officer who had them beaten at Szeged. His appointment is held up. [? if justiceLovaszy = 1 : We get the other officers’ files from Lovászy at the Justice Ministry. ?] [? if foreignPartner = 1 : Károlyi obtains copies of the French reports on the other officers. ?]
 
 - @tenancy: Continue
 

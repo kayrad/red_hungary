@@ -4,11 +4,15 @@ on-arrival: repStage = 9
 
 = The oath
 
+[? if cabinet = 6 and rightSeats >= 101 and unityList = 1 and officers = 2 : We have learnt that Bethlen’s monarchists are canvassing the officers we admitted from Szeged. ?]
+
 Parliament has ordered every officer to swear allegiance to the republic. [? if officers = 2 : The regiments we took over from Horthy refuse as a body. ?][? if officers != 2 : Several officers in the southern garrisons say their old oath to the king still binds them. ?]
 
 [? if cabinet = 6 : The ministry needs our votes to dismiss the officers. ?][? if cabinet != 6 : The president asks whether he can rely on the Budapest garrison. ?]
 
 [? if augustTreaty = 1 and reservePermit = 1 : We still have the call-up papers for the brigade we formed at Szeged. ?][? if augustTreaty = 1 and reservePermit = 0 : We ask the Allied commission for permission to call up the reserves. They refuse. ?]
+
+[? if cabinet = 9 : We have Lovászy’s support as long as we keep foreign troops out of the dispute. ?]
 
 - @army: Vote to dismiss the officers. Call up the reserves.
 - @unions: Call a general strike until the officers resign.

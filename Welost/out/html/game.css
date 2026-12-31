@@ -484,11 +484,11 @@ img {
 .election-table tbody tr:first-child i,.delegate-key span:first-child i{outline:1px solid #250e0b}
 .ballot-results small{display:block;margin:.55em 0;font-style:italic}
 .pacts{margin:1.1em 0 1em}
-.pacts strong{display:block;margin-bottom:.5em}
-.pacts div{display:grid;grid-template-columns:1fr auto;gap:.04em .6em;margin:.58em 0}
-.pacts div span:last-of-type{font-variant-numeric:tabular-nums;text-align:right}
-.pacts small{grid-column:1/-1;font-size:.88em;color:#67543f}
-.election-table :is(th,td)+:is(td,th){padding-left:.48em}
+.pacts,.coalition-total{font-family:"Minion Pro",Georgia,serif;font-size:inherit;line-height:1.55}
+.pacts p{margin:0 0 1em;text-indent:1em}
+.pacts strong,.coalition-total strong{font-weight:bold}
+.coalition-total,.party-leaders p,.pacts p{overflow-wrap:anywhere}
+@media(max-width:480px){.election-table :is(th,td)+:is(td,th){padding-left:.48em}
 .election-table thead th{vertical-align:bottom}
 .vote-difference b{display:none}
 @media(max-width:440px){
@@ -501,7 +501,7 @@ img {
 }
 @media(max-width:480px){.pacts div{display:block}.pacts div span+span::before{content:": "}.pacts small{display:block}.election-table :is(th,td)+:is(td,th){padding-left:.23em}}
 .delegate-key{display:flex;flex-wrap:wrap;justify-content:space-around;font-size:.9em}
-@media(max-width:590px){.election-table{font-size:clamp(12px,3.4vw,17px)}.election-table th:first-child{max-width:9em}.pacts{font-size:.9em}}
+@media(max-width:590px){.election-table{font-size:clamp(12px,3.4vw,17px)}.election-table th:first-child{max-width:9em}}
 #qualities:empty{display:none}
 #stats_sidebar:has(#qualities:empty){display:none}
 
@@ -668,3 +668,6 @@ body.cover.plain-paper #content ul.choices{background:#f3f3f3}
 .cabinet-talks .portfolio-note{grid-column:1/-1;font-size:.87em;color:#67543f;font-style:italic;line-height:1.25;margin:-.25em 0 .35em}
 .cabinet-talks .portfolio-note.at-risk{color:#981c16}
 @media(max-width:500px){.cabinet-talks .portfolio-note{margin-top:.18em}}
+
+#content .election-table th:first-child{white-space:normal;overflow-wrap:anywhere;text-align:left}
+#content .election-table td{white-space:nowrap}

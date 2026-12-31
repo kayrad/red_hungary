@@ -120,7 +120,7 @@ face-image: https://upload.wikimedia.org/wikipedia/commons/e/e3/Declaration_of_t
 
 [? if mayPolicy = 1 : The printing office asks whether we still mean to hold the election on the date we gave them in May. ?][? if mayPolicy != 1 : The county offices are at last ready to hold elections to the Constituent Assembly. ?]
 
-- @campaign_vote: Start the campaign.
+- @parish_schools: Meet our district secretaries.
 
 @end_sovsurvive
 new-page: true

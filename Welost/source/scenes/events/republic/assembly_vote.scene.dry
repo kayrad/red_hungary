@@ -6,9 +6,13 @@ new-page: true
 - @alone: Form a Social Democratic government.
 - @socialists: Form a government with the KMP.
 - @radicals: Govern with the Civic Radicals.
-- @independence: Invite Károlyi’s Independence Party into the cabinet.
+- @independence: Invite the Károlyi Party into the cabinet.
 - @farms: Invite the Smallholders to join us.
 - @october: Bring the Radicals and Károlyi back into government together.
+- @christian: Invite the Christian Socialists to join us.
+- @national: Open talks with Lovászy’s Independence Party.
+- @unions: Ask our former comrades to form a cabinet with us.
+- @village: Approach the Smallholders and Christian Socialists together.
 - @oppose: Take our seats in opposition.
 
 @alone
@@ -18,36 +22,64 @@ go-to: ministry
 
 @socialists
 choose-if: redBlock = 0
-unavailable-subtitle: [? if redBlock = 1 : The KMP is banned. ?][? if redBlock = 2 : The KMP won no seats. ?][? if redBlock = 3 : Together we have only [+ redSeats +] seats. ?][? if redBlock = 4 : The Communists refuse to serve with Horthy’s officers in command. ?][? if redBlock = 5 : The KMP holds us responsible for striking workers off the rolls. ?][? if redBlock = 6 : The delegates from Csepel have vetoed the deal over the layoffs. ?][? if redBlock = 7 : The KMP still wants power to pass to the councils. Its deputies refuse to join a parliamentary government. ?]
+unavailable-subtitle: [? if redBlock = 1 : The KMP is banned. ?][? if redBlock = 2 : The KMP won no seats. ?][? if redBlock = 3 : We lack a majority. ?][? if redBlock = 4 : The Communists refuse to serve with Horthy’s officers in command. ?][? if redBlock = 5 : The KMP holds us responsible for striking workers off the rolls. ?][? if redBlock = 6 : The delegates from Csepel have vetoed the deal over the layoffs. ?][? if redBlock = 7 : We cannot reach an agreement with the KMP. ?]
 on-arrival: talks = 7
 go-to: talks_table
 
 @radicals
 view-if: majority = 0
 choose-if: radSeats >= 101 and radicalRefusal = 0
-unavailable-subtitle: [? if radSeats < 101 : We lack a majority. ?][? if radSeats >= 101 : The Radicals refuse to serve after we struck the lodgers off the rolls. ?]
+unavailable-subtitle: [? if radSeats < 101 : We lack a majority. ?] [? if radicalRefusal = 1 : The Radicals oppose our decision to strike lodgers off the rolls. ?] [? if radicalRefusal = 2 : Our relations with the Radicals are too poor. ?]
 on-arrival: talks = 2
 go-to: talks_table
 
 @independence
 view-if: majority = 0
 choose-if: indSeats >= 101 and karolyiRefusal = 0
-unavailable-subtitle: [? if indSeats < 101 : We lack a majority. ?][? if indSeats >= 101 : Károlyi refuses to work with the men who negotiated with Szeged. ?]
+unavailable-subtitle: [? if indSeats < 101 : We lack a majority. ?] [? if karolyiRefusal = 1 : Károlyi refuses to work with us after our talks with Szeged. ?] [? if karolyiRefusal = 2 : Our relations with the Károlyi Party are too poor. ?]
 on-arrival: talks = 3
 go-to: talks_table
 
 @farms
-view-if: majority = 0
-choose-if: smallSeats >= 101 and land != 2
-unavailable-subtitle: [? if land = 2 : The Smallholders refuse to serve while the estates are run as cooperatives. ?][? if land != 2 : We lack a majority. ?]
+view-if: majority = 0 and hasFarm = 1
+choose-if: smallSeats >= 101 and farmRefusal = 0
+unavailable-subtitle: [? if smallSeats < 101 : We lack a majority. ?] [? if farmRefusal = 1 : The Smallholders oppose the farm cooperatives. ?] [? if farmRefusal = 2 : Our relations with the Smallholders are too poor. ?]
 on-arrival: talks = 4
 go-to: talks_table
 
 @october
 view-if: majority = 0
 choose-if: liberalSeats >= 101 and radicalRefusal = 0 and karolyiRefusal = 0
-unavailable-subtitle: [? if liberalSeats < 101 : We lack a majority. ?][? if liberalSeats >= 101 and radicalRefusal = 1 : Jászi refuses to join us after the dispute over the electoral rolls. ?][? if liberalSeats >= 101 and karolyiRefusal = 1 : Károlyi has broken off talks over our dealings with Szeged. ?]
+unavailable-subtitle: [? if liberalSeats < 101 : We lack a majority. ?] [? if radicalRefusal = 1 : The Radicals oppose our decision to strike lodgers off the rolls. ?] [? if radicalRefusal = 2 : Our relations with the Radicals are too poor. ?] [? if karolyiRefusal = 1 : Károlyi refuses to work with us after our talks with Szeged. ?] [? if karolyiRefusal = 2 : Our relations with the Károlyi Party are too poor. ?]
 on-arrival: talks = 5
+go-to: talks_table
+
+@christian
+view-if: majority = 0 and hasChurch = 1
+choose-if: christianSeats >= 101 and churchRefusal = 0
+unavailable-subtitle: [? if christianSeats < 101 : We lack a majority. ?] [? if churchRefusal = 1 : We need the backing of our right wing to bring in the Christian Socialists. ?] [? if churchRefusal = 2 : The Christian Socialists want the parish schools back. ?] [? if churchRefusal = 3 : We need closer ties with the Christian Socialists. ?]
+on-arrival: talks = 8
+go-to: talks_table
+
+@national
+view-if: majority = 0 and hasNational = 1
+choose-if: nationalSeats >= 101 and nationalRefusal = 0
+unavailable-subtitle: [? if nationalSeats < 101 : We lack a majority. ?] [? if nationalRefusal = 1 : Lovászy opposes the August armistice. ?] [? if nationalRefusal = 2 : We have fallen out with the Independence Party. ?]
+on-arrival: talks = 9
+go-to: talks_table
+
+@unions
+view-if: majority = 0 and hasUnion = 1
+choose-if: unionSeats >= 101 and unionRefusal = 0
+unavailable-subtitle: [? if unionSeats < 101 : We lack a majority. ?] [? if unionRefusal = 1 : Our former comrades object to our dealings with the Communists. ?] [? if unionRefusal = 2 : Our former comrades no longer trust us. ?]
+on-arrival: talks = 10
+go-to: talks_table
+
+@village
+view-if: majority = 0 and hasFarm = 1 and hasChurch = 1
+choose-if: villageSeats >= 101 and churchRefusal = 0 and farmRefusal = 0
+unavailable-subtitle: [? if villageSeats < 101 : We lack a majority. ?] [? if farmRefusal = 1 : The Smallholders oppose the farm cooperatives. ?] [? if farmRefusal = 2 : Our relations with the Smallholders are too poor. ?] [? if churchRefusal = 1 : Our Right cannot secure the support of the Christian Socialists. ?] [? if churchRefusal = 2 : The Christian Socialists want the parish schools back. ?] [? if churchRefusal = 3 : We need closer ties with the Christian Socialists. ?]
+on-arrival: talks = 11
 go-to: talks_table
 
 @oppose
@@ -93,7 +125,7 @@ new-page: true
 
 = The new cabinet
 
-[? if cabinet = 1 : The president has accepted our list of ministers. ?][? if cabinet = 6 and oppSeats >= 101 : The parties of the center and right have agreed on a cabinet. Our parliamentary group moves to the opposition benches. ?][? if cabinet = 6 and oppSeats < 101 : The president appoints a minority cabinet. It will have to bargain with us over every budget. ?]
+[? if cabinet = 1 : The president has accepted our list of ministers. ?][? if cabinet = 6 and oppSeats >= 101 : We take our seats in opposition. The new cabinet has the support of [+ oppSeats +] deputies. ?][? if cabinet = 6 and oppSeats < 101 : The president appoints a minority cabinet. It will have to bargain with us over every budget. ?]
 
 [? if cabinet != 6 : The ministry can count on [+ cabinetSeats +] votes in the Assembly. ?][? if pollYear = 1922 and previousCabinet = 6 and cabinet != 6 : Our deputies cross the floor to take their seats on the government benches. ?][? if pollYear = 1922 and previousCabinet != 6 and cabinet = 6 : Our ministers hand in their keys. ?]
 
@@ -105,10 +137,10 @@ go-to: partner_bill if sponsor > 0; constitution_vote if sponsor = 0 and pollYea
 @partner_bill
 new-page: true
 
-= [? if sponsor = 1 : The Smallholders ?][? if sponsor = 2 : The Independence Party ?][? if sponsor = 3 : The Civic Radicals ?][? if sponsor = 5 : The Communists ?]
+= [? if sponsor = 1 : The Smallholders ?][? if sponsor = 2 : The Károlyi Party ?][? if sponsor = 4 : The Christian Socialists ?][? if sponsor = 6 : The Independence Party ?][? if sponsor = 9 : The Independent Social Democrats ?][? if sponsor = 3 : The Civic Radicals ?][? if sponsor = 5 : The Communists ?]
 
 - @support: Vote for the bill.
-- @amend: [? if sponsor = 1 and pollYear = 1919 : Limit relief to farms facing foreclosure. ?][? if sponsor = 1 and pollYear = 1922 : Exempt only the smallest farms. ?][? if sponsor = 2 and pollYear = 1919 : Allow inspections at the freight yards only. ?][? if sponsor = 2 and pollYear = 1922 : Lift the duty on spare parts. ?][? if sponsor = 3 and pollYear = 1919 : Let the boards hear complaints but leave dismissals to the minister. ?][? if sponsor = 3 and pollYear = 1922 : Start with the first year of school. ?][? if sponsor = 5 and pollYear = 1919 : Give committees two weeks to review dismissals. ?][? if sponsor = 5 and pollYear = 1922 : Supply the union kitchens first. ?]
+- @amend: [? if sponsor = 4 and pollYear = 1919 : Pay the teachers until Easter. ?][? if sponsor = 4 and pollYear = 1922 : Let the bakeries stay open until noon. ?][? if sponsor = 6 and pollYear = 1919 : Offer the clerks the next vacancies. ?][? if sponsor = 6 and pollYear = 1922 : Start with the widows. ?][? if sponsor = 9 and pollYear = 1919 : Cover the unemployed for the winter. ?][? if sponsor = 9 and pollYear = 1922 : Start at the docks. ?][? if sponsor = 1 and pollYear = 1919 : Limit relief to farms facing foreclosure. ?][? if sponsor = 1 and pollYear = 1922 : Exempt only the smallest farms. ?][? if sponsor = 2 and pollYear = 1919 : Allow inspections at the freight yards only. ?][? if sponsor = 2 and pollYear = 1922 : Lift the duty on spare parts. ?][? if sponsor = 3 and pollYear = 1919 : Let the boards hear complaints but leave dismissals to the minister. ?][? if sponsor = 3 and pollYear = 1922 : Start with the first year of school. ?][? if sponsor = 5 and pollYear = 1919 : Give committees two weeks to review dismissals. ?][? if sponsor = 5 and pollYear = 1922 : Supply the union kitchens first. ?]
 - @reject_bill: Vote against the bill.
 
 @support

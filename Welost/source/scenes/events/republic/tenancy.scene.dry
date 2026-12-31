@@ -8,7 +8,7 @@ on-arrival: repStage = 4
 
 [? if landPromise = 1 : The delegates have brought the minutes of the Peasant Congress. Our promise to divide the estates is on the first page. ?]
 
-[? if cabinet = 4 and land = 0 : Szabó will take the Smallholders out of the cabinet if we turn the estates into cooperatives. ?][? if cabinet = 6 : Our deputies can still amend the farm bill in committee. ?]
+[? if (cabinet = 4 or cabinet = 11) and land = 0 : Szabó will take the Smallholders out of the cabinet if we turn the estates into cooperatives. ?][? if cabinet = 6 : Our deputies can still amend the farm bill in committee. ?]
 
 - @deeds: Divide the estates and compensate the owners in bonds.
 - @boards: Hand the estates to elected cooperatives.
@@ -21,7 +21,7 @@ on-arrival: repStage = 4
 view-if: land = 0 and cabinet != 6
 on-arrival: {! window.Ballot.policy(Q,4,1); !}
 
-By harvest time the county offices have issued the first deeds. [? if cabinet = 4 and agricultureOurs = 0 : Szabó has persuaded the county banks to accept the bonds at face value. ?] The unions lose some of their best organizers to the new small farms.
+By harvest time the county offices have issued the first deeds. [? if farmMinister = 1 : Szabó has persuaded the county banks to accept the bonds at face value. ?] The unions lose some of their best organizers to the new small farms.
 
 - @short_time: Continue
 
@@ -29,7 +29,7 @@ By harvest time the county offices have issued the first deeds. [? if cabinet = 
 view-if: land = 0 and cabinet != 6
 on-arrival: {! window.Ballot.policy(Q,4,2); !}
 
-The farm workers elect their boards. [? if brokePact = 1 : Szabó resigns that evening. We lose the confidence vote and return to the opposition benches. ?][? if brokePact = 0 : The Smallholders begin collecting signatures for a new election. ?]
+The farm workers elect their boards. [? if brokePact = 1 : Szabó resigns that evening. We lose the confidence vote and return to the opposition benches. ?][? if farmExit = 1 and cabinet = 8 : We lose Szabó and keep a narrow majority with the Christian Socialists. ?][? if farmExit = 0 : The Smallholders begin collecting signatures for a new election. ?]
 
 - @short_time: Continue
 
@@ -37,7 +37,7 @@ The farm workers elect their boards. [? if brokePact = 1 : Szabó resigns that e
 view-if: land != 0 and cabinet != 6
 on-arrival: {! window.Ballot.policy(Q,4,3); !}
 
-With the treasury standing surety, the banks advance the money in time for sowing. [? if cabinet = 4 and agricultureOurs = 0 : Szabó gets the banks to wait until harvest for the first payment. ?]
+With the treasury standing surety, the banks advance the money in time for sowing. [? if farmMinister = 1 : Szabó gets the banks to wait until harvest for the first payment. ?]
 
 - @short_time: Continue
 

@@ -1,0 +1,31 @@
+title: The split in the Independence Party
+new-page: true
+
+= The split in the Independence Party
+
+We used to share a platform with Károlyi and Lovászy. Now we have two invitations for Sunday. Lovászy and his friends have left Károlyi over our place in the government.
+
+- @karolyi: Send our speakers to Károlyi’s meeting.
+- @lovaszy: Meet Lovászy to discuss the defense of the frontier.
+- @branches: Hold our own meetings in the factories.
+
+@karolyi
+on-arrival: splitPolicy = 1; legitimacy += 1; left_dissent += 3
+
+We agree to campaign together for the republic.
+
+- @e_land: Take up the land question.
+
+@lovaszy
+on-arrival: splitPolicy = 2; army += 1; entente -= 1; left_dissent += 5
+
+We agree to help recruit volunteers. We refuse to give up our seats in the cabinet.
+
+- @e_land: Take up the land question.
+
+@branches
+on-arrival: splitPolicy = 3; workers += 1; right_dissent += 4
+
+We spend Sunday in the factory districts recruiting new members.
+
+- @e_land: Take up the land question.

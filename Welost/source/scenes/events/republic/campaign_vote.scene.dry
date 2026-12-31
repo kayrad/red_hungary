@@ -5,7 +5,7 @@ on-arrival: {! window.Ballot.open(Q); !}
 
 = The first campaign
 
-[? if augustTreaty = 1 : In the market towns we can hardly get a meeting under way before someone asks who signed away Transylvania. We have had to borrow to pay the men we sent home. ?]
+[? if augustTreaty = 1 : In every market town we have to explain why we gave up Transylvania. We have had to borrow to pay the men we sent home. ?]
 
 For the first time most of the men and women at our meetings have a vote. The county branches have asked for every speaker we can spare. The Budapest unions want them for the factories.
 

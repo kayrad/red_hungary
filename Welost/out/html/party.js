@@ -140,7 +140,7 @@ window.Caucus = (() => {
     const tips=['The Right favors cooperation with the Entente and wants to govern with the liberals.','The Center wants the unions to lead the party and keep its two wings together.','The Left wants workers’ councils to run the factories and favors working with the Communists.'];
     wings.forEach((wing,i)=>describe(wing[0].toUpperCase()+wing.slice(1),ratings[i],q[wing+'_dissent']||0,tips[i],!active(q,wing)));
     if(q.chapter===2&&q.national>0)describe('Nationalists',q.national,q.nationalDissent||0,'The Nationalists want Hungary to rule the lands taken by the Red Army.');
-    box.append($('<div class="party-chair">').text((q.chapter===2?'MSZDP delegation':'Party leadership')+': '+(['No single faction','Right','Center','Left'][q.chair||0])));
+    box.append($('<div class="party-chair">').text((q.chapter===2?'MSZDP delegation':'MSZDP leadership')+': '+(['No single faction','Right','Center','Left'][q.chair||0])));
   }
 
   function releaseAdvisor(q) {
