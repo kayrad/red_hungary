@@ -23,7 +23,7 @@ Peasants who have never been to a party meeting line up at our offices for a plo
 @coop
 choose-if: left_strength >= 30
 unavailable-subtitle: The Left lacks the support to carry this motion.
-on-arrival: left_strength += 5; peasants -= 1; workers += 1; land = 2; right_dissent += 4; left_dissent -= 3
+on-arrival: left_strength += 5; peasants -= 2; workers += 1; land = 2; right_dissent += 4; left_dissent -= 3
 
 The farm workers’ unions welcome our plan to keep the estates together as cooperatives and state farms. In the villages, the peasants denounce us as new landlords and vow to withhold their grain.
 
