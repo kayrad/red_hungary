@@ -488,7 +488,7 @@ img {
 .pacts p{margin:0 0 1em;text-indent:1em}
 .pacts strong,.coalition-total strong{font-weight:bold}
 .coalition-total,.party-leaders p,.pacts p{overflow-wrap:anywhere}
-@media(max-width:480px){.election-table :is(th,td)+:is(td,th){padding-left:.48em}
+.election-table :is(th,td)+:is(td,th){padding-left:.48em}
 .election-table thead th{vertical-align:bottom}
 .vote-difference b{display:none}
 @media(max-width:440px){
@@ -499,7 +499,7 @@ img {
   .election-table th:first-child{white-space:nowrap}
   .election-table td,.election-table th{padding-top:.4em;padding-bottom:.4em}
 }
-@media(max-width:480px){.pacts div{display:block}.pacts div span+span::before{content:": "}.pacts small{display:block}.election-table :is(th,td)+:is(td,th){padding-left:.23em}}
+@media(max-width:480px){.election-table :is(th,td)+:is(td,th){padding-left:.23em}}
 .delegate-key{display:flex;flex-wrap:wrap;justify-content:space-around;font-size:.9em}
 @media(max-width:590px){.election-table{font-size:clamp(12px,3.4vw,17px)}.election-table th:first-child{max-width:9em}}
 #qualities:empty{display:none}
