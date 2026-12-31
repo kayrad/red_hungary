@@ -18,6 +18,7 @@ Károlyi has said that he will divide his own estate at Kápolna. The rest remai
 on-arrival: center_strength += 5; peasants += 3; workers -= 1; land = 1; left_dissent += 6; center_dissent += 2
 
 Peasants who have never been to a party meeting line up at our offices for a plot. In the factories, comrades warn that these new smallholders will care more about grain prices than socialism.
+
 - @work: Continue
 
 @coop
