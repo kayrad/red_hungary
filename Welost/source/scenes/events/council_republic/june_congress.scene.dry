@@ -32,6 +32,6 @@ The unions keep the supply offices. Kun stays at Foreign Affairs. [? if kunMajor
 @kun
 on-arrival: {! window.Ballot.chair(Q,3); !}
 
-Kun’s supporters take charge of the executive. The first order they sign gives the army priority on the railways. Our commissars are to see that it goes through.
+Kun’s supporters take charge of the executive. Their first order gives the army priority on the railways, and our commissars are left to push it through.
 
 - @v_summer: Hear the news from the military academy.
