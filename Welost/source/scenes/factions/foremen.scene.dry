@@ -5,9 +5,9 @@ face-image: history/foremen.jpg
 
 = Who appoints the foreman?
 
-The men at the railway works have voted to dismiss their foreman, an old party member. He has brought us his letter of appointment. It bears our own seal.
+The men at the railway works have voted to remove their foreman, an old party member. He has brought us his letter of appointment. It carries our own seal.
 
-- @p0: Uphold the workers’ vote.
+- @p0: Accept the workers’ vote.
 - @p1: Let the metalworkers’ union decide.
 - @p2: Keep him until the army gets its freight cars.
 
@@ -27,7 +27,7 @@ Q.center_strength+=5; Q.center_dissent-=8; Q.left_dissent+=9; Q.sd_influence++;
 window.Caucus.settle(Q);
 !}
 
-The union finds the foreman a desk job and names his successor.
+The union finds the foreman a desk job and names his replacement.
 
 - @resume_party: Continue
 
