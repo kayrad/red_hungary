@@ -21,7 +21,7 @@ Tibor Szamuely's detachment, the "Lenin Boys", travels through the provinces wit
 view-if: land != 0 and left_strength < 30 and right_strength < 25
 on-arrival: sd_influence += 1; order -= 1
 
-The shop stewards begin hearing appeals from the mills. Several of the men sent to take charge have never worked there, and disputes over the decrees continue.
+Shop stewards begin hearing appeals from the mills. Several of the delegates sent to take charge have never worked a loom, and disputes over the decrees continue to stall production.
 
 - @local_election: Turn to the council elections.
 
@@ -36,9 +36,9 @@ Workers' committees take over the management of the factories. Output falls, and
 
 @landcall
 view-if: land = 0
-on-arrival: center_strength += 5; peasants += 2; sd_influence += 1; kmp -= 1; left_dissent += 6; right_dissent -= 3
+on-arrival: center_strength += 5; peasants += 3; sd_influence += 1; kmp -= 1; left_dissent += 7; right_dissent -= 4
 
-The peasant delegates back us. In the Council the Communists ask how we propose to build socialism on small private farms.
+Peasant delegates back our demand. In the Council, the Communists warn that dividing the estates will fracture the revolution and they ask how we propose to build socialism on small private farms.
 
 - @local_election: Turn to the council elections.
 
