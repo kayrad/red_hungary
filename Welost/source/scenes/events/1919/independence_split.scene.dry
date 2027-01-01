@@ -4,7 +4,7 @@ face-image: history/independence_split.jpg
 
 = The split in the Independence Party
 
-In January 1919, the Party of Independence and 1848 splits over our participation in the government. Károlyi favors continued cooperation with us. Lovászy and his supporters want the Social Democrats out of the cabinet.
+In January 1919, the Party of Independence and 1848 fractures under the pressure of the collapsing frontier and the deepening economic crisis. Károlyi’s wing insists on maintaining the coalition with us to defend the republic. Lovászy and the right flank break away, arguing that Social Democratic participation in the cabinet is driving away conservative support and weakening the national defense.
 
 - @karolyi: Send our speakers to Károlyi’s meeting.
 - @lovaszy: Meet Lovászy to discuss the defense of the frontier.
@@ -13,20 +13,20 @@ In January 1919, the Party of Independence and 1848 splits over our participatio
 @karolyi
 on-arrival: splitPolicy = 1; legitimacy += 1; left_dissent += 3
 
-We agree to campaign together for the republic.
+Our speakers share the platform with Károlyi, pledging to defend the republic together. The coalition holds for now, though the left wing of our party grumbles that we are tying our fate too closely to bourgeois politicians.
 
 - @e_land: Take up the land question.
 
 @lovaszy
 on-arrival: splitPolicy = 2; army += 1; entente -= 1; left_dissent += 5
 
-We agree to help recruit volunteers. We refuse to give up our seats in the cabinet.
+We agree to aid in recruiting volunteers for the frontier, but flatly refuse to surrender our cabinet seats. Lovászy remains unconvinced, while our left wing is furious at the compromise and Entente observers view the mobilization with growing suspicion.
 
 - @e_land: Take up the land question.
 
 @branches
 on-arrival: splitPolicy = 3; workers += 1; right_dissent += 4
 
-We spend Sunday in the factory districts recruiting new members.
+We bypass the parliamentary and spend Sunday in the factory districts, rallying the workers and signing up new members. The rank and file welcome the move, though our moderates warn that ignoring our coalition partners risks leaving the government.
 
 - @e_land: Take up the land question.
