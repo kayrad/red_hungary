@@ -15,7 +15,7 @@ Károlyi leads the Hungarian National Council, which includes his own party, the
 - @strike: Call a general strike, and organize workers' and soldiers' councils in the factories and barracks.
 
 @republic
-on-arrival: center_strength += 5; workers += 1; right_dissent += 8; right_strength -= 2; left_strength += 2
+on-arrival: center_strength += 5; right_strength -= 2; left_strength += 2; workers += 1; right_dissent += 8
 
 The unions send delegates to the National Council to support our demand for a republic. Most of the crowd outside agrees with us. Garami thinks we are moving too fast.
 
@@ -24,14 +24,14 @@ The republic is proclaimed on November 16.
 - @work: Continue
 
 @council
-on-arrival: joinedCabinet = 1; right_strength += 5; legitimacy += 2; entente += 1; left_dissent += 6; right_dissent -= 3; right_strength += 2
+on-arrival: joinedCabinet = 1; right_strength += 5; legitimacy += 2; entente += 1; left_dissent += 6; right_dissent -= 3
 
 We take several ministries in Károlyi's cabinet, giving the new authority immediate standing before the Entente missions in Budapest. On the Left, factory delegates ask what workers have won in exchange for our signatures.
 
 - @work: Continue
 
 @strike
-on-arrival: left_strength += 5; right_strength -= 3 workers += 2; order -= 1; kmp += 1; legitimacy -= 1; right_dissent += 10; center_dissent += 4; left_dissent -= 6
+on-arrival: left_strength += 5; right_strength -= 3, workers += 2; order -= 1; kmp += 1; legitimacy -= 1; right_dissent += 10; center_dissent += 4; left_dissent -= 6
 
 A general strike halts the city, and councils spring up across factories and barracks—many led by veterans returning from Russian captivity. Ministers blame us for the breakdown of order, while our own Right demands to stop strikes.
 - @work: Continue
