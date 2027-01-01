@@ -4,11 +4,11 @@ new-page: true
 
 = A mutiny at Cegléd
 
-The replacements have refused to board their train. Their last pay was in notes which the market traders no longer accept. The men have detained an officer who tried to arrest their leaders.
+The replacements refuse to board their train. Market traders no longer take their last pay notes. The men hold an officer who tried to arrest their leaders.
 
 - @a0: Pay the men in flour.
-- @a1: Elect a soldiers’ council and hear the grievances.
-- @a2: Give the men their discharge.
+- @a1: Elect a soldiers’ council and hear their complaints.
+- @a2: Discharge the men.
 
 @a0
 new-page: true
@@ -16,7 +16,7 @@ choose-if: bread >= 2
 unavailable-subtitle: We have too little food in reserve.
 on-arrival: bread -= 2; army += 2; front -= 1
 
-The officer is released. The men insist on carrying their flour home before entraining.
+The officer goes free. The men haul their flour home before boarding, leaving the line thin while they argue.
 
 - @interval: Continue
 
@@ -24,7 +24,7 @@ The officer is released. The men insist on carrying their flour home before entr
 new-page: true
 on-arrival: guard = 1; sd_influence += 1; workers += 1; front += 1
 
-The regiment elects a metalworker as its delegate. The meeting lasts three days. The Whites take advantage of the delay.
+The regiment picks a metalworker as delegate. Talks run three days, and the Whites use the gap to press forward.
 
 - @interval: Continue
 
@@ -32,6 +32,6 @@ The regiment elects a metalworker as its delegate. The meeting lasts three days.
 new-page: true
 on-arrival: army -= 1; bread += 2; slovak += 1
 
-The Slovak railwaymen find work for most of the discharged men.
+Slovak rail crews take on most of the discharged men, easing local stock pressure while units thin out.
 
 - @interval: Continue
