@@ -11,7 +11,7 @@ new-page: true
 
 = The credentials committee
 
-Kun has secured a majority and expelled us from the party. Our passes to the party offices are no longer valid.
+Kun has won a majority and kicked us out of the party. Our passes to the party offices no longer work, and the guards turn us back at the door. Our years inside the movement end with a vote we never saw coming.
 
 - @final.credits_end: End the game
 
@@ -20,7 +20,7 @@ new-page: true
 
 = The general strike
 
-The strike began in the municipal bakeries and has spread throughout the city. The unions have recalled their representatives on the Council, ourselves among them.
+The strike began in the city bakeries and spread across Budapest. The unions have called back their delegates on the Council, including us. By nightfall the trams stop, the ministry phones go dead, and we have no base left to govern.
 
 - @final.credits_end: End the game
 
@@ -29,7 +29,7 @@ new-page: true
 
 = Three delegations
 
-The first joint congress of the councils of Budapest, Vienna and Košice opens in December 1923. Each delegation has arrived with a draft constitution. By Christmas we have agreed on a common railway tariff.
+The first joint congress of the councils of Budapest, Vienna and Košice opens in December 1923. Each delegation brings its own plan for a constitution. By Christmas we agree on shared railway rates.
 
 - @report: Read the party report.
 
@@ -38,7 +38,7 @@ new-page: true
 
 = Red Vienna
 
-The Vienna council has survived its first vote of confidence. Outside the city the Austrian government still collects the taxes. The two authorities deal with one another through our railwaymen.
+The Vienna council survives its first vote of confidence. Outside the city, the Austrian government still collects the taxes. The two sides talk to each other through our railwaymen.
 
 - @report: Read the party report.
 
@@ -47,7 +47,7 @@ new-page: true
 
 = The Slovak councils
 
-Once again the Slovak councils have made their own arrangements for fuel. [? if partner = 2 : Under the new treaty their delegates sit with ours on the joint defense council. ?] Prague still refuses to receive them.
+Once again the Slovak councils have made their own deals for fuel. [? if partner = 2 : Under the new treaty their delegates sit with ours on the joint defense council. ?] Prague still refuses to meet them.
 
 - @report: Read the party report.
 
@@ -56,7 +56,7 @@ new-page: true
 
 = The eastern line
 
-The railway now carries regular consignments from Budapest to Soviet Ukraine. Our comrades abroad have made little progress of their own.
+The railway now carries regular shipments from Budapest to Soviet Ukraine. Our comrades abroad have made little progress of their own.
 
 - @report: Read the party report.
 
@@ -65,7 +65,7 @@ new-page: true
 
 = Socialism in Hungary
 
-The foreign delegates to our December congress have all gone home to opposition parties. Four years ago most of them expected to be receiving us in exile by now.
+The foreign delegates to our December congress have all gone home to opposition parties. Four years ago most of them expected to meet us in exile by now.
 
 - @report: Read the party report.
 
@@ -74,10 +74,10 @@ new-page: true
 
 = December 1923
 
-[? if relief = 3 : For the first time the Slovak army is represented at our congress. Its delegates receive a standing ovation. ?][? if relief = 4 : The former White regiments have elected delegates of their own. ?][? if relief = 5 : The White general staff is awaiting trial in Szeged. ?][? if front = 1 : Both sides still keep a guard on the bridge at Szolnok. ?]
+[? if relief = 3 : For the first time the Slovak army has delegates at our congress. The hall rises and claps for them. ?][? if relief = 4 : The former White regiments have elected delegates of their own. ?][? if relief = 5 : The White general staff is waiting for trial in Szeged. ?][? if front = 1 : Both sides still keep a guard on the bridge at Szolnok. ?]
 
-[? if link = 1 : We share a frontier with Soviet Ukraine. [? if russian = 1 : Kun can count on the Russian delegation at every congress. ?] ?][? if link = 0 : Freight from Russia still has to cross a third country to reach us. ?]
+[? if link = 1 : We share a border with Soviet Ukraine. ?][? if link = 1 and russian = 1 : Kun can count on the Russian delegation at every congress. ?][? if link = 0 : Goods from Russia still have to cross a third country to reach us. ?]
 
-[? if sd_influence >= 6 : The old Social Democratic delegates now elect the chairman of the executive. Kun has asked for proportional representation. ?][? if sd_influence < 6 : Kun retains the chair. The unions have secured two places on the executive for the former MSZDP. ?]
+[? if sd_influence >= 6 : The old Social Democratic delegates now elect the chairman of the executive. Kun asks for a fair share of seats on the board. ?][? if sd_influence < 6 : Kun keeps the chair. The unions have won two places on the executive for the former MSZDP. ?]
 
 - @final.credits_end: End the game
