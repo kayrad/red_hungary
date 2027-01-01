@@ -4,19 +4,19 @@ new-page: true
 
 = The eastern timetable
 
-An engine from the north brings a handwritten timetable for the line over the mountains. One of the tunnels has fallen in. The engineers say they can get the line open by August if we let them have every available wagon.
+A northern engine brings a written timetable for the mountain line. A tunnel has collapsed. Engineers say they can clear it by August if they take every spare wagon.
 
-For a crossing we need 3 railway, 2 Slovak support, 5 army and 2 food.
+A crossing takes 3 rail, 2 Slovak support, 5 army, and 2 food.
 
-- @a0: Give the engineers the wagons.
-- @a1: Bring in the Slovak volunteer battalion.
-- @a2: Keep the wagons on the southern line.
+- @a0: Hand over the wagons to the engineers.
+- @a1: Call up the Slovak volunteer unit.
+- @a2: Keep the wagons on the south line.
 
 @a0
 new-page: true
 on-arrival: track += 2; slovak += 1; bread -= 1
 
-The engineers reopen the line.
+Crews open the tunnel by August, leaving southern depots short before the next push.
 
 - @interval: Continue
 
@@ -24,7 +24,7 @@ The engineers reopen the line.
 new-page: true
 on-arrival: slovak += 2; army += 2; track += 1
 
-The battalion arrives with trained engine drivers among its volunteers.
+The unit arrives with trained drivers, though local posts cannot feed them without strain.
 
 - @interval: Continue
 
@@ -32,6 +32,7 @@ The battalion arrives with trained engine drivers among its volunteers.
 new-page: true
 on-arrival: front -= 1; bread += 2; army += 1
 
-For the first time in months every company on the Tisza draws its full ration.
+Companies on the Tisza draw full rations for the first time in months, even as the line gives way.
 
 - @interval: Continue
+
