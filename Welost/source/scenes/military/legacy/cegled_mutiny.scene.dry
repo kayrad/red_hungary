@@ -6,9 +6,9 @@ new-page: true
 
 The replacements refuse to board their train. Market traders no longer take their last pay notes. The men hold an officer who tried to arrest their leaders.
 
-- @a0: Pay the men in flour.
-- @a1: Elect a soldiers’ council and hear their complaints.
-- @a2: Discharge the men.
+- @a0: Pay in flour; hold the draft, lose ground.
+- @a1: Form a council; risk delay and White pressure.
+- @a2: Discharge the men; cut army size, ease stock drain.
 
 @a0
 new-page: true
@@ -16,7 +16,7 @@ choose-if: bread >= 2
 unavailable-subtitle: We have too little food in reserve.
 on-arrival: bread -= 2; army += 2; front -= 1
 
-The officer goes free. The men haul their flour home before boarding, leaving the line thin while they argue.
+The officer goes free. Stores drop, the draft rolls move, and the front still gives ground while the men haul sacks home.
 
 - @interval: Continue
 
@@ -24,7 +24,7 @@ The officer goes free. The men haul their flour home before boarding, leaving th
 new-page: true
 on-arrival: guard = 1; sd_influence += 1; workers += 1; front += 1
 
-The regiment picks a metalworker as delegate. Talks run three days, and the Whites use the gap to press forward.
+The regiment picks a metalworker as delegate. Three days of talk build guard and union sway, while the Whites take the gap.
 
 - @interval: Continue
 
@@ -32,6 +32,6 @@ The regiment picks a metalworker as delegate. Talks run three days, and the Whit
 new-page: true
 on-arrival: army -= 1; bread += 2; slovak += 1
 
-Slovak rail crews take on most of the discharged men, easing local stock pressure while units thin out.
+Units thin out, but fewer mouths and rail jobs across the border lift food and Slovak ties.
 
 - @interval: Continue
