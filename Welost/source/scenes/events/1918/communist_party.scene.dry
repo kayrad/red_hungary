@@ -6,7 +6,7 @@ new-page: true
 
 = The Communist Party
 
-On November 24, the Communist Party of Hungary (KMP) is founded in Budapest. Béla Kun leads them, a former journalist who spent the war in Russian captivity and joined the Bolsheviks there. He returned with several hundred other former prisoners of war. Their newspaper, *Vörös Újság*(Red Newspaper), starts publication in December.
+On November 24, the Communist Party of Hungary (KMP) is founded in Budapest. Béla Kun leads them, a former journalist who spent the war in Russian captivity and joined the Bolsheviks there. He returned with several hundred other former prisoners of war. Their newspaper, *Vörös Újság* (Red Newspaper), starts publication in December.
 
 The Communists are recruiting among the unemployed, disabled veterans and soldiers coming home from the front. Most of them are not members of us, but that does not change the fact that they can be a threat.
 
@@ -15,16 +15,16 @@ The Communists are recruiting among the unemployed, disabled veterans and soldie
 - @coopt: Give the unemployed jobs on public works projects, and let the Communists speak at union meetings.
 
 @debate
-on-arrival: center_strength += 5; legitimacy += 1; kmp += 1; kun_policy = 1; center_strength += 2; center_dissent -= 3
+on-arrival: center_strength += 6; legitimacy += 1; kmp += 1; kun_policy = 1; center_dissent -= 3
 
-At the union meetings our secretaries can generally carry a vote against the Communists. Among the unemployed Kun gets a much better hearing.
+At the union meetings our secretaries can generally carry a vote against the Communists. In the factory committees and among the unemployed, Kun’s agitators still getting powerful.
 
 - @work: Continue
 
 @suppress
 choose-if: right_strength >= 30
 unavailable-subtitle: The Right lacks the support to carry this motion.
-on-arrival: raids = 1; right_strength += 5; kmp -= 1; order += 1; workers -= 1; legitimacy -= 1; kun_policy = 2; left_dissent += 10; right_dissent -= 5; left_strength -= 2; right_strength += 2
+on-arrival: raids = 1; right_strength += 6; kmp -= 1; order += 1; workers -= 1; legitimacy -= 1; kun_policy = 2; left_dissent += 10; right_dissent -= 5; left_strength -= 2
 
 The police break up several Communist meetings and seize copies of *Vörös Újság*. Word soon gets around the factories that we asked them to do it. Several branches on the Left pass resolutions against the raids.
 
@@ -33,8 +33,8 @@ The police break up several Communist meetings and seize copies of *Vörös Újs
 @coopt
 choose-if: left_strength >= 25
 unavailable-subtitle: The Left lacks the support to carry this motion.
-on-arrival: left_strength += 5; kmp += 2; workers += 1; entente -= 1; publicWorks = 1; kun_policy = 0; right_dissent += 12; left_dissent -= 6; left_strength += 3; right_strength -= 2
+on-arrival: left_strength += 7; kmp += 2; workers += 1; entente -= 1; publicWorks = 1; kun_policy = 0; right_dissent += 12; left_dissent -= 6; right_strength -= 2
 
-The city takes on some of the unemployed for public works. At their first union meeting a Communist speaks from our platform, much to Garami’s disgust.
+The city takes on some of the unemployed for public works. At their first union meeting a Communist speaks from our platform, much to Garami’s disgust and Allied observers already treat any concession to Kun’s side as a sign of weakness.
 
 - @work: Continue
