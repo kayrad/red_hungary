@@ -24,7 +24,7 @@ We protest the beating of prisoners and demand a public trial for the Communist 
 @crack
 choose-if: right_strength >= 35
 unavailable-subtitle: The Right lacks the support to carry this motion.
-on-arrival: right_strength += 5; kmp -= 1; order += 1; workers -= 1; kun_policy = 2; right_dissent -= 4; left_dissent += 10; left_strength -= 2; right_strength += 2
+on-arrival: right_strength += 5; left_strength -= 2; kmp -= 1; order += 1; workers -= 1; kun_policy = 2; right_dissent -= 4; left_dissent += 10 
 
 We ask the government to ban the Communist Party, and the police arrest more of its organizers. The Communists lose most of their organization in Budapest. In the working-class districts, people are saying that the Social Democrats have sided with the police. The Communists will remember it, and the left wing of the party is outraged.
 
