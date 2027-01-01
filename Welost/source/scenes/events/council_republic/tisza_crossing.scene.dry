@@ -6,7 +6,7 @@ new-page: true
 
 = The Tisza Is Crossed
 
-Our offensive across the Tisza began on July 20. Within days our troops were back on the west bank. The Romanians have now crossed in pursuit. Soldiers are leaving the front. The Governing Council meets in Budapest.
+Our attack across the Tisza began on July 20. Within days, our troops broke and fell back to the west bank. Now the Romanian army is crossing after them, soldiers are leaving the front, and supplies are running out. The Governing Council meets in Budapest to decide what is left to save.
 
 - @resist: Keep fighting, and defend the city.
 - @resign: Let the Council government resign, and hand power to a trade union government.
@@ -15,7 +15,7 @@ Our offensive across the Tisza began on July 20. Within days our troops were bac
 @resist
 on-arrival: left_strength += 5; stance = 1; army += 1; order -= 1; left_dissent -= 3; right_dissent += 4
 
-We issue a last call for resistance and send the remaining units to the Tisza.
+We make a last call to defend the city and send the remaining units back toward the Tisza. In the factories, tired workers ask if there is any real chance left to stop the Romanians.
 
 - @work: Continue
 
@@ -24,13 +24,13 @@ choose-if: center_strength >= 25
 unavailable-subtitle: The Center lacks the support to carry this motion.
 on-arrival: center_strength += 5; stance = 2; legitimacy += 1; order += 1; right_dissent -= 4; left_dissent += 6
 
-Kun and the other commissars prepare to leave for Vienna. The unions are ready to take over the administration as a trade union government.
+Kun and the other commissars pack to leave for Vienna. The unions step forward to take over as a trade union government, hoping to save Budapest from a battle in the streets.
 
 - @work: Continue
 
 @flee
 on-arrival: stance = 4; exile_prep = 1; workers -= 1; center_dissent -= 3
 
-We prepare funds, papers and routes to Vienna in secret.
+We gather money, papers, and escape routes to Vienna in secret. Word spreads quickly that the leadership is leaving, and many workers feel abandoned.
 
 - @work: Continue
