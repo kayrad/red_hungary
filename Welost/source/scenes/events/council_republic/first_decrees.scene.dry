@@ -28,7 +28,7 @@ Shop stewards begin hearing appeals from the mills. Several of the delegates sen
 @nationalize
 choose-if: left_strength >= 30
 unavailable-subtitle: The Left lacks the support to carry this motion.
-on-arrival: left_strength += 5; workers += 1; order -= 1; peasants -= 1; kmp += 1; right_dissent += 8; left_dissent -= 5; left_strength += 2
+on-arrival: left_strength += 6; workers += 1; order -= 1; peasants -= 1; kmp += 1; right_dissent += 8; left_dissent -= 5
 
 Workers' committees take over the management of the factories. Output falls, and the peasants refuse to send food to the cities for paper money. The Right calls for a halt to further takeovers.
 
@@ -45,7 +45,7 @@ Peasant delegates back our demand. In the Council, the Communists warn that divi
 @limit
 choose-if: right_strength >= 25
 unavailable-subtitle: The Right lacks the support to carry this motion.
-on-arrival: right_strength += 5; legitimacy += 1; sd_influence += 2; order -= 1; left_dissent += 8; right_dissent -= 5; right_strength += 2
+on-arrival: right_strength += 6; legitimacy += 2; sd_influence += 2; left_dissent += 8; right_dissent -= 5
 
 Kun refuses to limit the powers of the tribunals. The unions take up the cases of the men already under arrest.
 
