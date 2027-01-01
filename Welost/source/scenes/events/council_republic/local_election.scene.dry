@@ -4,7 +4,7 @@ face-image: history/local_election.jpg
 
 = The council elections
 
-On April 7 the workers, soldiers and farm laborers elect their local councils. Women may vote on the same terms as men. Employers have been struck off the rolls.
+On April 7 the workers, soldiers and farm laborers elect their local councils. Women may vote on the same terms as men. Employers are not allowed to vote.
 
 We have merged with the Communists. At the metalworkers’ meeting we get our first look at the joint list. We had no say in choosing the candidates.
 
@@ -34,7 +34,7 @@ face-image: history/local_election-returns.jpg
 
 Our secretaries have been going over the names. Of every hundred delegates elected, about [+ councilShare +] will vote with the Social Democrats.
 
-[? if localVote = 1 : At the busiest works the men voted at the change of shift. The night crew insisted on hearing all the speeches again. ?][? if localVote = 2 and land = 1 : In the villages our organizers found a ready audience among the families who got land this winter. ?][? if localVote = 2 and land != 1 : At several estates the first question was when the men could expect plots of their own. ?][? if localVote = 3 : The joint list went through in time for the soldiers to leave for the front. Several of Kun’s men now sit for districts where we used to have every seat. ?]
+[? if localVote = 1 : At the busiest works the men voted at the change of shift. The night crew insisted on hearing all the speeches again. ?][? if localVote = 2 and land = 1 : In the villages our organizers found a ready audience among the families who got land this winter. ?][? if localVote = 2 and land != 1 : At several estates the first question was when the men could expect plots of their own. ?][? if localVote = 3 : The joint list went through in time for the soldiers to leave for the front. Several of Kun’s men now hold seats in districts we used to control. ?]
 
 The town and county councils must still choose their delegates to the national congress.
 
