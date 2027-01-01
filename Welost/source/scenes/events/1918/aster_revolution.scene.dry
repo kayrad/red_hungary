@@ -26,13 +26,12 @@ The republic is proclaimed on November 16.
 @council
 on-arrival: joinedCabinet = 1; right_strength += 5; legitimacy += 2; entente += 1; left_dissent += 6; right_dissent -= 3; right_strength += 2
 
-We enter Károlyi's government and take several ministries. The Entente missions in Budapest treat this government as Hungary's legal authority. Several factory delegates on the Left ask what the workers have gained by our taking office.
+We take several ministries in Károlyi's cabinet, giving the new authority immediate standing before the Entente missions in Budapest. On the Left, factory delegates ask what workers have won in exchange for our signatures.
 
 - @work: Continue
 
 @strike
-on-arrival: left_strength += 5; workers += 2; order -= 1; kmp += 1; legitimacy -= 1; right_dissent += 10; center_dissent += 4; left_dissent -= 6; left_strength += 3; right_strength -= 3
+on-arrival: left_strength += 5; right_strength -= 3 workers += 2; order -= 1; kmp += 1; legitimacy -= 1; right_dissent += 10; center_dissent += 4; left_dissent -= 6
 
-We call a general strike, and workers' and soldiers' councils form in the factories and barracks. Many of them are organized by men who have returned from Russian captivity. The government blames us for the disorder. The Right wants us to call off the strike.
-
+A general strike halts the city, and councils spring up across factories and barracks—many led by veterans returning from Russian captivity. Ministers blame us for the breakdown of order, while our own Right demands to stop strikes.
 - @work: Continue
