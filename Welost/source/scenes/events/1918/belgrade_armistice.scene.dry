@@ -19,7 +19,7 @@ choose-if: right_strength >= 25
 unavailable-subtitle: The Right lacks the support to carry this motion.
 on-arrival: right_strength += 5; army -= 1; entente += 2; legitimacy += 1; left_dissent += 5; right_dissent -= 2
 
-The Entente welcomes the news that we are sending the men home. As the Czechs move into Slovakia and the Romanians into Transylvania, delegates on the Left ask who is to defend the frontier.
+Allied diplomats welcome the demobilization as proof of good faith, yet faith in Wilson's promises buys little time. As Czech units push into Slovakia and Romanian forces gather along Transylvania, the Left demands to know who is left to hold the line.
 
 - @work: Continue
 
