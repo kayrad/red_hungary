@@ -8,7 +8,7 @@ new-page: true
 
 The Hungarian Soviet Republic has been proclaimed. Béla Kun is Commissar for Foreign Affairs, and in practice the most powerful man in it. Social Democrats hold most of the ministries and control the unions. The Council nationalizes the banks and large firms, takes over the church schools and bans the sale of alcohol. [? if land = 1 : The new smallholders keep their land. ?][? if land = 2 : The cooperatives keep their elected boards. ?][? if land = 0 : The Council has yet to decide what to do with the estates. ?]
 
-Tibor Szamuely's detachment, the "Lenin Boys", travels through the provinces with revolutionary tribunals.
+Tibor Szamuely's group, the "Lenin Boys", travels through the provinces with revolutionary tribunals.
 
 [? if path = 2 : The conditions in our merger agreement are still on paper, but it is getting harder to enforce them. ?][? if path = 3 : We merged without conditions, so our objections carry little weight at the table. ?]
 
@@ -38,7 +38,7 @@ Workers' committees take over the management of the factories. Output falls, and
 view-if: land = 0
 on-arrival: center_strength += 5; peasants += 3; sd_influence += 1; kmp -= 1; left_dissent += 7; right_dissent -= 4
 
-Peasant delegates back our demand. In the Council, the Communists warn that dividing the estates will fracture the revolution and they ask how we propose to build socialism on small private farms.
+Peasant delegates back our demand. In the Council, the Communists warn that dividing the estates will break the revolution and they ask how we propose to build socialism on small private farms.
 
 - @local_election: Turn to the council elections.
 
