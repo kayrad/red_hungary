@@ -6,7 +6,7 @@ new-page: true
 
 = Summer
 
-On June 23, the Soviet Republic adopts a constitution. The next day, cadets of the Ludovika Academy rise in Budapest, and the uprising is put down. Most of the villages are hostile to the Council. Shortages, paper money and the black market make everyday life difficult.
+On June 23, the Soviet Republic adopts a constitution. The next day, cadets of the Ludovika Academy rise in Budapest, and the uprising is put down. Most of the villages are against to the Council. Shortages, paper money and the black market make everyday life difficult.
 
 At the next meeting our delegates demand a vote on the arrests.
 
@@ -34,8 +34,8 @@ The unions secure an amnesty for many of the prisoners. Some of the men who put 
 view-if: trade_union_gov = 0
 choose-if: center_strength >= 25
 unavailable-subtitle: The Center lacks the support to carry this motion.
-on-arrival: junePolicy = 3; center_strength += 5; trade_union_gov = 1; kmp -= 1; center_dissent -= 5; center_strength += 2; left_dissent += 2
+on-arrival: junePolicy = 3; center_strength += 6; trade_union_gov = 1; kmp -= 1; center_dissent -= 5; left_dissent += 2
 
-Union leaders prepare a list of men who can take over the administration if the Council collapses.
+Union leaders quietly prepare a list of men who can take over the government if the Council falls. They know Kun would treat the plan as treason.
 
 - @work: Continue
