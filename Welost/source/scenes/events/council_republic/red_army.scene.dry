@@ -17,16 +17,16 @@ On June 13, a note arrives from French Prime Minister Clemenceau. If the Hungari
 @north
 choose-if: left_strength >= 25
 unavailable-subtitle: The Left lacks the support to carry this motion.
-on-arrival: left_strength += 5; army += 1; workers += 1; entente -= 2; peasants -= 1; north = 1; right_dissent += 4; left_dissent -= 3
+on-arrival: left_strength += 5; army += 1; workers += 1; entente -= 2; peasants -= 1; north = 1; right_dissent += 7; left_dissent -= 6
 
-We continue the offensive. The Red Army's victories are celebrated in the Budapest factories. The Entente says that this is Bolshevik expansionism.
+We keep up the attack. Factory workers in Budapest celebrate the Red Army's wins, while the Entente calls it Bolshevik expansion.
 
 - @work: Continue
 
 @hold
-on-arrival: center_strength += 5; entente += 1; north = 0
+on-arrival: center_strength += 5; entente += 1; center_dissent +=1; right_dissent +=2; left_dissent +=2; north = 0
 
-We hold our positions while the talks continue. The long wait has done little for morale.
+We hold our lines while the talks drag on. Waiting this long hurts morale, and neither side in the party is happy with the pause.
 
 - @work: Continue
 
