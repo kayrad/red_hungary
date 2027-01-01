@@ -3,7 +3,7 @@ title: August 1919
 new-page: true
 on-arrival: {!
 var e = 0;
-Q.rally = 0;
+Q.rally = 0; Q.heldByArmy = 0; Q.localRelief = 0;
 Q.refusedTerms = 0; Q.lastStand = ""; Q.julyRecord = "";
 var strongDefense = Q.stance == 1 && Q.army >= 9 && Q.workers >= 7 && Q.order >= 4;
 if (Q.stance == 4) { e = 4; } else if (Q.path_sd == 1) {
@@ -20,7 +20,10 @@ if (Q.stance == 4) { e = 4; } else if (Q.path_sd == 1) {
         e = 5;
     }
 } else {
-    if ((Q.stance == 1 && Q.army >= 7 && Q.workers >= 7 && Q.peasants >= 5 && Q.order >= 3) || (strongDefense && Q.peasants >= 4)) {
+    var shortfall = Math.max(0,7-Q.army) + Math.max(0,7-Q.workers) + Math.max(0,5-Q.peasants) + Math.max(0,3-Q.order);
+    if (Q.stance == 1 && shortfall <= 1) {
+        Q.heldByArmy = 1;
+        Q.localRelief = Q.order===2 ? 1 : Q.army===6 ? 2 : Q.workers===6 ? 3 : 0;
         e = 2;
     } else if (Q.stance == 1 && Q.sd_influence >= 6 && Q.peasants >= 4 && Q.entente >= 3 && Q.army >= 5) {
         e = 2;
@@ -34,7 +37,7 @@ if (Q.stance == 4) { e = 4; } else if (Q.path_sd == 1) {
         e = 5;
     }
 }
-Q.heldByArmy = (Q.army>=7 && Q.workers>=7 && Q.peasants>=5 && Q.order>=3 || strongDefense && Q.peasants>=4) ? 1 : 0;
+
 Q.ending = e;
 Q.offerTerms = 0;
 Q.talksFailed = 0;
@@ -190,9 +193,9 @@ face-image: https://upload.wikimedia.org/wikipedia/commons/f/f8/Bela-kun--outlaw
 
 = The Council Republic Stands
 
-In July we decided to keep fighting after the retreat across the Tisza. By the beginning of August the Romanian advance had stopped. [? if heldByArmy = 1 and north = 1 : The northern campaign had brought new volunteers into the Red Army. When our first offensive across the river failed, we still had enough men to defend the west bank. ?][? if heldByArmy = 1 and north != 1 : Our appeal to the unions brought out enough of the factory guards to replace the men we had lost in the retreat. We could relieve the units on the river without leaving Budapest undefended. ?][? if heldByArmy = 0 : We could not afford a second offensive. With the backing of the unions we persuaded the Council to give up the offensive. While our delegates kept the talks with the Entente open, we brought the scattered units back under one command. ?]
+In July we decided to keep fighting after the retreat across the Tisza. By the beginning of August the Romanian advance had stopped. [? if heldByArmy = 1 and localRelief = 0 and north = 1 : The northern campaign had brought new volunteers into the Red Army. When our first offensive across the river failed, we still had enough men to defend the west bank. ?][? if heldByArmy = 1 and localRelief = 0 and north != 1 : Our appeal to the unions brought out enough of the factory guards to replace the men we had lost in the retreat. We could relieve the units on the river without leaving Budapest undefended. ?][? if localRelief = 1 : Our depots ran short of flour almost at once. The village councils agreed to supply the companies billeted on them, leaving us just enough bread in Budapest for the factory guards. ?][? if localRelief = 2 : We had too few regulars to defend the whole line. The unions took over the defense of Budapest, freeing the last of the garrison for the crossings. ?][? if localRelief = 3 : Fewer volunteers came forward than we had hoped. We left the defense of the villages to the local councils and concentrated our regulars at the crossings. ?][? if heldByArmy = 0 : We could not afford a second offensive. With the backing of the unions we persuaded the Council to give up the offensive. While our delegates kept the talks with the Entente open, we brought the scattered units back under one command. ?]
 
-[? if land = 1 : When we merged with the Communists, the peasants feared they would lose the land we had given them. They have kept their farms. ?][? if land = 1 and peasants >= 5 : We were able to buy grain from the new smallholders throughout the fighting. ?][? if land = 1 and peasants < 5 : Even so, we had difficulty persuading the new owners to sell their grain for paper money. ?][? if land = 2 : The estates are still worked in common. The agricultural unions have a say in the harvest, but the peasants who wanted farms of their own have little to thank us for. ?][? if land = 0 : We still have to settle the land question. The village delegates want to know who will own the fields they are about to sow. ?] [? if junePolicy = 1 : After the rising at the military academy we backed the arrests. Our ministers now share responsibility for the actions of the revolutionary tribunals. ?][? if junePolicy = 2 : After the rising at the military academy we secured an amnesty for many of the prisoners and limited the powers of the revolutionary tribunals. ?][? if junePolicy = 3 : In June we had even drawn up a list of trade union ministers to replace the Council if it fell. We have had no need of it. ?]
+[? if land = 1 : When we merged with the Communists, the peasants feared they would lose the land we had given them. They have kept their farms. ?][? if land = 1 and peasants >= 5 and localRelief != 1 : We were able to buy grain from the new smallholders throughout the fighting. ?][? if land = 1 and peasants < 5 : Even so, we had difficulty persuading the new owners to sell their grain for paper money. ?][? if land = 2 : The estates are still worked in common. The agricultural unions have a say in the harvest, but the peasants who wanted farms of their own have little to thank us for. ?][? if land = 0 : We still have to settle the land question. The village delegates want to know who will own the fields they are about to sow. ?] [? if junePolicy = 1 : After the rising at the military academy we backed the arrests. Our ministers now share responsibility for the actions of the revolutionary tribunals. ?][? if junePolicy = 2 : After the rising at the military academy we secured an amnesty for many of the prisoners and limited the powers of the revolutionary tribunals. ?][? if junePolicy = 3 : In June we had even drawn up a list of trade union ministers to replace the Council if it fell. We have had no need of it. ?]
 
 [? if congressOutcome = 1 : We won a majority at the Congress of Councils in June. Garbai still chairs the executive, and our unions control the food depots. ?][? if congressOutcome = 2 : Under the agreement we made in June, Kun kept Foreign Affairs and we took charge of supplies. ?][? if congressOutcome = 2 and kunMajority = 1 : The Communists have the casting vote on appointments. ?][? if congressOutcome = 2 and kunMajority = 0 : Neither group can appoint a commissar without the other’s consent. ?][? if congressOutcome = 3 : We left the executive to Kun in June and kept the War Commissariat. The orders to defend Budapest went out under our signatures. ?] [? if sd_influence >= 6 : We now have enough influence in the Governing Council to insist on a say in policy. Kun has to come to terms with us before he can act. ?][? if sd_influence >= 3 and sd_influence < 6 : Our position in the Council still depends on the unions. On questions outside our own ministries we have to bargain with the Communists for every vote. ?][? if sd_influence < 3 : We have kept our posts, but most decisions are taken without us. In the factories our members are beginning to ask what we gained by merging with the Communists. ?]
 

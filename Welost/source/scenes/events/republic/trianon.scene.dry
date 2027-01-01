@@ -15,9 +15,9 @@ We have the map from Paris. At Komárom the frontier runs between the station an
 @claims
 new-page: true
 
-= The Hungarian delegation
+= The Treaty of Trianon
 
-[? if cabinet = 6 : The cabinet will take one of our claims. ?][? if cabinet != 6 : We may ask for two districts. ?] [? if augustTreaty = 1 : We settled the Romanian border last August. ?]
+[? if cabinet = 6 : The cabinet will take one of our claims. ?][? if cabinet != 6 : We may claim up to two districts. ?] [? if augustTreaty = 1 : We settled the Romanian border last August. ?]
 
 - @send: Send our terms to Paris.
 - @original: Sign the Allied draft without changes.

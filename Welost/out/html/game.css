@@ -710,26 +710,45 @@ body.cover.plain-paper #content ul.choices{background:#f3f3f3}
 .peace-map .plate.west-plate text{stroke-width:1px}
 
 
-#content .exchange{font: .94em/1.25 Georgia,serif;background:linear-gradient(100deg,#faf5e8,#f3ecdb 56%,#faf5e9);border:1px solid #9e8c70;box-shadow:0 2px 5px #49331323,inset 0 0 12px #ad844317;padding:.62em .8em;margin:.7em auto 1em;color:#493720}
-.exchange .docket,.exchange .reckoning,.terms-sheet h3,.terms-sheet button span{display:flex;align-items:center;justify-content:space-between;gap:.25em}
-.exchange .docket{font-variant:small-caps;letter-spacing:.055em;padding:0 0 .55em;font-weight:bold}
-.exchange .docket b{color:#305348;letter-spacing:.015em}
-#content .exchange .peace-map{margin:0 auto;width:100%;max-width:none}
+#content .exchange{font: .95em/1.22 Georgia,serif;background:linear-gradient(103deg,#f5edd9,#fbf6e9 45%,#f6edd8);border:1px solid #897654;box-shadow:0 3px 6px #47321226,inset 0 0 14px #99713724;padding:.6em;margin:.6em auto .9em;color:#47351d;container-type:inline-size}
+.exchange .docket,.exchange .reckoning,.terms-sheet h3,.terms-sheet button span{display:flex;align-items:center;justify-content:space-between;gap:.24em}
+.exchange .docket{background:#283f39;color:#fff4d8;letter-spacing:.07em;font-variant:small-caps;padding:.43em .65em;border-bottom:3px double #d7bc84}
+.exchange .docket b{letter-spacing:.035em;color:#f1d69b}
+#content .exchange .peace-map{margin:0 auto;width:100%;max-width:none;line-height:0}
+#content .exchange .plate.treaty{border-color:#514939;border-top:0}
+.claim-pin{cursor:pointer;outline:none}
+.claim-pin[aria-disabled=true]{opacity:.6;cursor:default}
+.claim-pin[aria-disabled=false]:hover .pin-face,.claim-pin:focus-visible .pin-face{stroke:#ffec89;stroke-width:4}
 .terms-sheet{display:grid;grid-template-columns:1fr 1fr;gap:1.3em;margin:.55em 0;background:linear-gradient(to right,transparent calc(50% - .5px),#b7a386 50%,transparent calc(50% + .5px))}
 .terms-sheet section{display:grid;grid-template-rows:auto repeat(3,1fr);min-width:0}
-#content .terms-sheet h3{margin:0;padding:.18em 0 .3em;font:small-caps bold 1.05em Georgia,serif;letter-spacing:.045em;border-bottom:3px double #9d8867}
-#content .terms-sheet button{display:block;width:100%;font:inherit;text-align:left;color:#911d15;background:transparent;border:0;padding:.42em 0;cursor:pointer}
+#content .terms-sheet h3{margin:0;padding:.15em .18em .34em;font:small-caps bold 1.03em Georgia,serif;letter-spacing:.06em;border-bottom:3px double #9d8867}
+#content .terms-sheet button{display:grid;grid-template-columns:1.45em 1fr;align-content:center;align-items:center;gap:.1em .38em;width:100%;font:inherit;text-align:left;color:#8c2119;background:transparent;border:0;padding:.47em .22em;cursor:pointer}
 #content .terms-sheet button+button{border-top:1px dotted #bbaa90}
-.terms-sheet button b{font-weight:normal}
-.terms-sheet button small{display:block;font-size:.86em;color:#695942;font-style:italic}
-.terms-sheet button span:before{content:'';width:.66em;height:.66em;border-radius:50%;border:1px solid currentColor;flex:none}
-.terms-sheet button strong{margin-left:auto;font-size:.95em;font-weight:normal}
-#content .terms-sheet button[aria-pressed=true]{color:#215440}
-.terms-sheet button[aria-pressed=true] b,.terms-sheet button[aria-pressed=true] strong{font-weight:bold}
-.terms-sheet button[aria-pressed=true] span:before{background:currentColor;box-shadow:inset 0 0 0 2px #faf5e9}
+.terms-sheet button i{display:grid;place-items:center;font:normal .79em Georgia,serif;width:1.68em;height:1.68em;border:1px solid #9c8362;border-radius:50%;color:#674d2b;box-sizing:border-box}
+.terms-sheet button i svg{width:78%}
+.terms-sheet button b{font-weight:normal;overflow-wrap:anywhere}
+.terms-sheet button small{grid-column:2;font-size:.84em;color:#675337;font-style:italic}
+.terms-sheet button strong{margin-left:auto;font-size:.95em;font-variant-numeric:lining-nums}
+#content .terms-sheet button[aria-pressed=true]{color:#20463b;background:linear-gradient(to right,#4566491a,transparent)}
+.terms-sheet button[aria-pressed=true] b{font-weight:bold}
+.terms-sheet button[aria-pressed=true] i{background:#294c42;border-color:#294c42;color:#fff5d8}
+.terms-sheet section:first-child button[aria-pressed=true] i{background:#932a20;border-color:#932a20}
 #content .terms-sheet button:disabled,#content .terms-sheet button:disabled small{color:#827868;cursor:default}
 #content .terms-sheet button:enabled:hover b{text-decoration:underline}
-.reckoning{border-top:3px double #9d8867;padding:.6em 0 0}
-.reckoning strong{color:#2e5445;border:1px solid currentColor;font-variant:small-caps;letter-spacing:.04em;padding:.15em .48em;white-space:nowrap}
-.reckoning .short{color:#942d1b}
-@media(max-width:610px){#content .exchange{font-size:.91em;padding:.5em}.exchange .docket,.exchange .reckoning{font-size:.9em;letter-spacing:0}.terms-sheet{gap:.85em}.terms-sheet button span{align-items:baseline}.terms-sheet button strong{flex:none}.terms-sheet button span:before{display:none}.terms-sheet button[aria-pressed=true] b{text-decoration:underline;text-underline-offset:.13em}.terms-sheet button small{font-size:.92em}#content .terms-sheet h3{font-size:1em;letter-spacing:0}.terms-sheet button b{overflow-wrap:anywhere}}
+.reckoning{border-top:3px double #9d8867;padding:.52em .35em .1em}
+.reckoning span{margin-right:auto;font-size:.9em}
+.reckoning svg{width:4.2em;margin-right:.55em;color:#695032}
+.reckoning strong{color:#2e5445;border:3px double currentColor;transform:rotate(-3deg);font-variant:small-caps;letter-spacing:.06em;padding:.19em .7em;white-space:nowrap}
+.reckoning .short{color:#942d1b}.reckoning .draft{color:#765c3c}
+@container(max-width:440px){
+.exchange .docket{font-size:.89em;letter-spacing:.015em;padding:.45em}
+.terms-sheet{gap:.78em;font-size:.91em}
+#content .terms-sheet h3{letter-spacing:0;font-size:1em;padding-inline:0}
+#content .terms-sheet button{grid-template-columns:1fr;padding:.42em .1em;gap:.17em}
+.terms-sheet button span{align-items:baseline}
+.terms-sheet button i{display:none}
+.terms-sheet button[aria-pressed=true] b{text-decoration:underline;text-underline-offset:.16em}
+.terms-sheet button small{grid-column:1;font-size:.93em}
+.reckoning{font-size:.92em;padding:.45em 0 .1em}.reckoning svg{width:3em;margin-right:.15em}.reckoning strong{padding:.19em .35em;letter-spacing:.02em}}
+@container(max-width:295px){.reckoning svg{width:2.45em}.terms-sheet button span{align-items:start}.reckoning strong{font-size:.91em;padding:.15em .24em}.exchange .docket{letter-spacing:0;font-size:.8em}.exchange .docket b{white-space:nowrap}.terms-sheet{font-size:.85em}}
+@container(max-width:255px){.reckoning svg{display:none}.exchange .docket{display:block;text-align:center}.exchange .docket b{display:block}.terms-sheet button span{flex-wrap:wrap}}
