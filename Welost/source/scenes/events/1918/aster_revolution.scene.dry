@@ -34,4 +34,5 @@ We take several ministries in Károlyi's cabinet, giving the new authority immed
 on-arrival: left_strength += 5; right_strength -= 3; workers += 2; order -= 1; kmp += 1; legitimacy -= 1; right_dissent += 10; center_dissent += 4; left_dissent -= 6
 
 A general strike halts the city, and councils spring up across factories and barracks, many led by veterans returning from Russian captivity. Ministers blame us for the breakdown of order, while our own Right demands to stop strikes.
+
 - @work: Continue
